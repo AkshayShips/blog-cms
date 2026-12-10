@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/* Palette: clean SaaS neutrals with an indigo primary, a teal secondary and a
+   coral reserved for urgent things (emergencies). */
+:root {
+  --background: #f7f8fc;
+  --foreground: #0f1729;
+  --surface: #ffffff;
+  --accent: #4f46e5;
+  --accent-soft: #eef0ff;
+  --teal: #0d9488;
+  --teal-soft: #e6f7f5;
+  --coral: #e5484d;
+  --coral-soft: #fff0f0;
+  --line: #e4e7f1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-coral: var(--coral);
+  --color-coral-soft: var(--coral-soft);
+  --color-line: var(--line);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-jakarta);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0f1f;
+    --foreground: #e8ecf8;
+    --surface: #111833;
+    --accent: #8f94ff;
+    --accent-soft: #1c2250;
+    --teal: #2dd4bf;
+    --teal-soft: #0f2f33;
+    --coral: #ff7a7f;
+    --coral-soft: #3a1a22;
+    --line: #242d4d;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Styles for rendered markdown post bodies (see components/Markdown.tsx).
+   Colors derive from the foreground color, so dark mode works automatically. */
+.post-content {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+.post-content > * + * {
+  margin-top: 1.25em;
+}
+.post-content h1,
+.post-content h2,
+.post-content h3,
+.post-content h4 {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.post-content h1 {
+  font-size: 1.875rem;
+}
+.post-content h2 {
+  font-size: 1.5rem;
+  margin-top: 2em;
+}
+.post-content h3 {
+  font-size: 1.25rem;
+  margin-top: 1.75em;
+}
+.post-content a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.post-content ul {
+  list-style: disc;
+  padding-left: 1.5em;
+}
+.post-content ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+}
+.post-content li + li {
+  margin-top: 0.4em;
+}
+.post-content blockquote {
+  border-left: 3px solid color-mix(in srgb, var(--foreground) 25%, transparent);
+  padding-left: 1em;
+  font-style: italic;
+  color: color-mix(in srgb, var(--foreground) 75%, transparent);
+}
+.post-content code {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.9em;
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+  padding: 0.15em 0.35em;
+  border-radius: 0.25rem;
+}
+.post-content pre {
+  overflow-x: auto;
+  padding: 1em;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+.post-content pre code {
+  background: none;
+  padding: 0;
+}
+.post-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+.post-content hr {
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--foreground) 15%, transparent);
+  margin-block: 2em;
+}
+.post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+.post-content th,
+.post-content td {
+  border: 1px solid color-mix(in srgb, var(--foreground) 15%, transparent);
+  padding: 0.5em 0.75em;
+  text-align: left;
+}

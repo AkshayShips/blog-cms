@@ -1,0 +1,217 @@
+// A single blog post at /blog/[slug].
+// generateStaticParams prebuilds every published post at deploy time. Posts
+// published later are rendered on first visit and then cached.
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { AdSlot } from "@/components/AdSlot";
+import { Markdown } from "@/components/Markdown";
+import { formatDate } from "@/lib/format";
+import { getPostBySlug, getPublishedSlugs } from "@/lib/posts";
+import { SITE_NAME, siteUrl } from "@/lib/site";
+import { ShieldCheck } from "lucide-react";
+
+function absolute(url: string, base: string): string {
+  return url.startsWith("/") ? `${base}${url}` : url;
+}
+
+export async function generateStaticParams() {
+  const slugs = await getPublishedSlugs();
+  return slugs.map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/blog/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getPostBySlug(slug);
+  if (!post) return {};
+
+  // Dedicated SEO fields win; fall back to the normal title and excerpt.
+  const title = post.seo_title ?? post.title;
+  const description = post.seo_description ?? post.excerpt ?? undefined;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: `/blog/${post.slug}` },
+    openGraph: {
+      type: "article",
+      title,
+      description,
+      url: `/blog/${post.slug}`,
+      publishedTime: post.published_at ?? undefined,
+      modifiedTime: post.updated_at,
+      images: [post.cover_image_url ?? `/covers/${post.slug}`],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+  };
+}
+
+export default async function BlogPostPage({
+  params,
+}: PageProps<"/blog/[slug]">) {
+  const { slug } = await params;
+  const post = await getPostBySlug(slug);
+  if (!post) notFound();
+
+  const tags = post.post_tags
+    .map((link) => link.tags)
+    .filter((tag): tag is NonNullable<typeof tag> => tag !== null);
+
+  const base = siteUrl();
+  const url = `${base}/blog/${post.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: post.seo_title ?? post.title,
+        description: post.seo_description ?? post.excerpt ?? undefined,
+        image: [absolute(post.cover_image_url ?? `/covers/${post.slug}`, base)],
+        datePublished: post.published_at ?? undefined,
+        dateModified: post.updated_at,
+        mainEntityOfPage: url,
+        url,
+        articleSection: post.categories?.name,
+        keywords: tags.length ? tags.map((t) => t.name).join(", ") : undefined,
+        author: { "@type": "Organization", name: `${SITE_NAME} Editorial Team`, url: `${base}/editorial-policy` },
+        publisher: { "@type": "Organization", name: SITE_NAME, url: base },
+      },
+      ...(post.reviewed_by
+        ? [
+            {
+              "@type": "WebPage",
+              "@id": `${url}#page`,
+              url,
+              reviewedBy: { "@type": "Person", name: post.reviewed_by },
+              lastReviewed: post.updated_at,
+            },
+          ]
+        : []),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: base },
+          ...(post.categories
+            ? [
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: post.categories.name,
+                  item: `${base}/category/${post.categories.slug}`,
+                },
+              ]
+            : []),
+          {
+            "@type": "ListItem",
+            position: post.categories ? 3 : 2,
+            name: post.title,
+            item: url,
+          },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <main className="mx-auto w-full max-w-3xl px-4 py-10">
+      <script
+        type="application/ld+json"
+        // "<" is escaped so post text can never close the script tag early.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <nav aria-label="Breadcrumb" className="mb-6 text-sm text-foreground/60">
+        <Link href="/" className="hover:text-accent">Home</Link>
+        {post.categories && (
+          <>
+            <span aria-hidden="true"> / </span>
+            <Link href={`/category/${post.categories.slug}`} className="hover:text-accent">{post.categories.name}</Link>
+          </>
+        )}
+      </nav>
+      <article>
+        <header className="mb-8">
+          {post.categories && (
+            <Link
+              href={`/category/${post.categories.slug}`}
+              className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent"
+            >
+              {post.categories.name}
+            </Link>
+          )}
+          <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+            {post.title}
+          </h1>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-foreground/60">
+            <span>
+              By <Link href="/editorial-policy" className="font-medium text-foreground/80 hover:text-accent">{SITE_NAME} Editorial Team</Link>
+            </span>
+            {post.published_at && (
+              <span>
+                Published <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
+              </span>
+            )}
+            {post.updated_at && post.published_at && formatDate(post.updated_at) !== formatDate(post.published_at) && (
+              <span>
+                Updated <time dateTime={post.updated_at}>{formatDate(post.updated_at)}</time>
+              </span>
+            )}
+          </div>
+          <p className="mt-3 flex items-start gap-2 rounded-xl bg-teal-soft px-3.5 py-2.5 text-sm text-foreground/80">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+            {post.reviewed_by ? (
+              <span>
+                Medically reviewed by <strong>{post.reviewed_by}</strong>. See our <Link href="/editorial-policy" className="underline">editorial policy</Link>.
+              </span>
+            ) : (
+              <span>
+                Fact-checked against veterinary sources. Not a substitute for advice from your vet. <Link href="/editorial-policy" className="underline">How we make guides</Link>.
+              </span>
+            )}
+          </p>
+        </header>
+
+        {post.cover_image_url && (
+          // Plain <img> on purpose: cover images can live on any host, and
+          // next/image would need each host allow-listed in next.config.ts.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={post.cover_image_url}
+            alt={post.cover_image_alt ?? ""}
+            className="mb-8 w-full rounded-2xl"
+          />
+        )}
+
+        <Markdown>{post.content}</Markdown>
+
+        <AdSlot className="my-10" />
+
+        <p className="mt-8 rounded-xl border border-line bg-surface p-4 text-sm text-foreground/70">
+          This article is general information, not veterinary advice. If you are worried about your pet, contact your vet.
+          Read our <Link href="/medical-disclaimer" className="underline">medical disclaimer</Link>.
+        </p>
+
+        {tags.length > 0 && (
+          <footer className="mt-8 flex flex-wrap gap-2 border-t border-line pt-6">
+            {tags.map((tag) => (
+              <Link
+                key={tag.slug}
+                href={tag.slug === "dogs" || tag.slug === "cats" ? `/${tag.slug}` : `/tag/${tag.slug}`}
+                className="rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent hover:brightness-95"
+              >
+                {tag.name}
+              </Link>
+            ))}
+          </footer>
+        )}
+      </article>
+    </main>
+  );
+}

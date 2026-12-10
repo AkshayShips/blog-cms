@@ -1,0 +1,14 @@
+[
+ {"file":"dog-vaccination-schedule","title":"Dog Vaccination Schedule: Core and Non-Core Shots","slug":"dog-vaccination-schedule","focus":"dog vaccination schedule",
+  "desc":"Learn the dog vaccination schedule for puppies and adults: which core and non-core vaccines your dog needs, when boosters are due, and what to ask your vet.",
+  "excerpt":"Which vaccines does your dog need, and when? A plain-language guide to core and non-core shots, puppy series timing and adult boosters, based on AAHA guidelines.",
+  "category":"Vaccines & Prevention","tags":"dogs, vaccines, puppies","alt":"Dog receiving a vaccination at the vet","published":"2026-12-06T08:00:00Z"},
+ {"file":"cat-dental-care","title":"Cat Dental Care: Signs of Disease and Daily Tips","slug":"cat-dental-care","focus":"cat dental care",
+  "desc":"Cat dental care explained: the signs of dental disease, how to brush your cat's teeth step by step, and when a professional cleaning is needed.",
+  "excerpt":"More than half of cats over three have some dental disease. Learn the warning signs, how to start brushing, and when to see your vet for a cleaning.",
+  "category":"Dental Care","tags":"cats, dental care","alt":"Cat having its teeth checked, a key part of cat dental care","published":"2026-12-05T08:00:00Z"},
+ {"file":"fleas-on-dogs-and-cats","title":"Fleas on Dogs and Cats: How to Spot, Treat and Prevent","slug":"fleas-on-dogs-and-cats","focus":"fleas on dogs and cats",
+  "desc":"Fleas on dogs and cats: how to spot them, why they multiply so fast, how to treat pets and your home, and how to prevent fleas year-round.",
+  "excerpt":"Spot fleas early, treat every pet and your home together, and prevent them year-round. A guide based on CAPC guidelines, with when to see your vet.",
+  "category":"Fleas, Ticks & Worms","tags":"dogs, cats, fleas, parasites","alt":"Close-up of fleas on dogs and cats being checked with a comb","published":"2026-12-04T08:00:00Z"}
+]
