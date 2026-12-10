@@ -4,6 +4,7 @@
 // again, so a forged request from a non-admin is rejected twice.
 import { updateTag } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
+import { pingIndexNow } from "@/lib/seo/indexnow";
 import { slugify } from "@/lib/slug";
 
 export type SavePostInput = {
@@ -205,6 +206,9 @@ export async function savePost(input: SavePostInput): Promise<SaveResult> {
   updateTag("posts");
   updateTag("categories");
   updateTag("tags");
+
+  // Tell Bing and other IndexNow search engines about the new or changed page.
+  if (input.status === "published") await pingIndexNow([`/blog/${input.slug}`]);
 
   return { id: postId };
 }

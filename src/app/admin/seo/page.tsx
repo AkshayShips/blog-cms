@@ -2,6 +2,8 @@
 // fixes, and a Search Console checklist.
 import Link from "next/link";
 import { scoreTone } from "@/components/admin/SeoPanel";
+import { auditSite, type AuditIssue } from "@/lib/seo/audit";
+import { indexNowKey } from "@/lib/seo/indexnow";
 import { scorePost } from "@/lib/seo/score";
 import { ADSENSE_CLIENT, CONTACT_EMAIL, siteUrl } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
@@ -47,6 +49,22 @@ export default async function SeoHealthPage() {
     }))
     .sort((a, b) => a.seo.score - b.seo.score);
 
+  const issues = auditSite(
+    posts.map((p) => ({
+      id: p.id, title: p.title, slug: p.slug, content: p.content, excerpt: p.excerpt ?? "",
+      seoTitle: p.seo_title ?? "", seoDescription: p.seo_description ?? "",
+      focusKeyword: p.focus_keyword ?? "", updatedAt: p.updated_at,
+    })),
+    host,
+  );
+  const titleOf = new Map(posts.map((p) => [p.id, p.title]));
+  const sev = {
+    high: "bg-red-500/15 text-red-700 dark:text-red-400",
+    medium: "bg-amber-500/15 text-amber-700 dark:text-amber-400",
+    low: "bg-foreground/10 text-foreground/70",
+  } as const;
+  const tool = (base: string, u: string) => `${base}${encodeURIComponent(u)}`;
+
   const checks: { ok: boolean; label: string; fix: string }[] = [
     {
       ok: customDomain,
@@ -57,6 +75,11 @@ export default async function SeoHealthPage() {
     { ok: true, label: "robots.txt published (admin and login blocked)", fix: "" },
     { ok: true, label: "RSS feed published", fix: "" },
     { ok: true, label: "About, Contact, Privacy, Terms, Editorial policy and Medical disclaimer pages", fix: "" },
+    {
+      ok: Boolean(indexNowKey()),
+      label: "Instant indexing (IndexNow) key set",
+      fix: "Add INDEXNOW_KEY in Vercel. After a custom domain is connected, every publish pings Bing and other engines automatically.",
+    },
     {
       ok: Boolean(CONTACT_EMAIL),
       label: "Contact email set",
@@ -108,6 +131,52 @@ export default async function SeoHealthPage() {
       </section>
 
       <section className="mt-6 rounded-xl border border-foreground/10 bg-surface">
+        <div className="flex items-center justify-between border-b border-foreground/10 px-4 py-3">
+          <h2 className="font-semibold">Site audit</h2>
+          <span className="text-sm text-foreground/60">
+            {issues.length === 0 ? "No problems found" : `${issues.length} to review`}
+          </span>
+        </div>
+        {issues.length === 0 ? (
+          <p className="px-4 py-4 text-sm text-foreground/60">
+            No duplicate titles, keyword clashes, orphan articles or broken internal links across your published articles.
+          </p>
+        ) : (
+          <ul className="divide-y divide-foreground/10">
+            {issues.map((i: AuditIssue) => (
+              <li key={i.id} className="px-4 py-3">
+                <div className="flex items-start gap-3">
+                  <span className={`mt-0.5 rounded-full px-2 py-0.5 text-xs font-medium ${sev[i.severity]}`}>{i.severity}</span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium">{i.title}</p>
+                    <p className="mt-0.5 text-sm text-foreground/65">{i.detail}</p>
+                    <p className="mt-1 text-sm"><span className="font-medium">Fix:</span> {i.fix}</p>
+                    <p className="mt-1 flex flex-wrap gap-x-3 text-sm">
+                      {i.postIds.map((id) => (
+                        <Link key={id} href={`/admin/posts/${id}`} className="text-accent hover:underline">
+                          {titleOf.get(id)}
+                        </Link>
+                      ))}
+                    </p>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section className="mt-6 rounded-xl border border-foreground/10 bg-surface p-4">
+        <h2 className="font-semibold">Technical files</h2>
+        <p className="mt-1 text-sm text-foreground/65">Open each one and check it loads. Search engines read these first.</p>
+        <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+          {["/sitemap.xml", "/robots.txt", "/feed.xml", "/ads.txt"].map((f) => (
+            <a key={f} href={f} target="_blank" rel="noreferrer" className="text-accent hover:underline">{f}</a>
+          ))}
+        </p>
+      </section>
+
+      <section className="mt-6 rounded-xl border border-foreground/10 bg-surface">
         <h2 className="border-b border-foreground/10 px-4 py-3 font-semibold">Articles that need work</h2>
         {scored.length === 0 ? (
           <p className="px-4 py-4 text-sm text-foreground/60">No published articles yet.</p>
@@ -125,6 +194,11 @@ export default async function SeoHealthPage() {
                       {post.title}
                     </Link>
                   </div>
+                  <p className="ml-[3.75rem] mt-1 flex flex-wrap gap-x-4 text-xs text-foreground/60">
+                    <a href={tool("https://pagespeed.web.dev/analysis?url=", `${origin}/blog/${post.slug}`)} target="_blank" rel="noreferrer" className="hover:text-accent hover:underline">Speed test</a>
+                    <a href={tool("https://search.google.com/test/rich-results?url=", `${origin}/blog/${post.slug}`)} target="_blank" rel="noreferrer" className="hover:text-accent hover:underline">Rich results test</a>
+                    <a href={`https://www.google.com/search?q=${encodeURIComponent(`site:${origin}/blog/${post.slug}`)}`} target="_blank" rel="noreferrer" className="hover:text-accent hover:underline">Is it indexed?</a>
+                  </p>
                   {seo.plan.length > 0 && (
                     <ul className="ml-[3.75rem] mt-2 list-disc space-y-1 pl-4 text-sm text-foreground/70">
                       {seo.plan.slice(0, 3).map((c) => (
@@ -148,7 +222,7 @@ export default async function SeoHealthPage() {
           <li>Under Sitemaps, submit <code>{origin}/sitemap.xml</code>.</li>
           <li>Use URL Inspection on each new article and choose Request indexing.</li>
           <li>Check the Pages report weekly for &quot;Crawled, currently not indexed&quot; and fix thin or duplicate pages.</li>
-          <li>Also add the site to Bing Webmaster Tools. Bing feeds Copilot and several other AI search tools.</li>
+          <li>Also add the site to Bing Webmaster Tools. Bing feeds Copilot and several other AI search tools. With INDEXNOW_KEY set, new articles are sent to Bing automatically.</li>
         </ol>
       </section>
     </main>

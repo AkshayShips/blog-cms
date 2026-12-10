@@ -6,6 +6,7 @@ import { DeleteButton } from "@/components/admin/DeleteButton";
 import { scoreTone } from "@/components/admin/SeoPanel";
 import { primaryBtn } from "@/components/admin/ui";
 import { formatDate } from "@/lib/format";
+import { auditSite } from "@/lib/seo/audit";
 import { scorePost } from "@/lib/seo/score";
 import { createClient } from "@/lib/supabase/server";
 import type { Post } from "@/lib/types";
@@ -48,6 +49,15 @@ export default async function AdminHome() {
     ? Math.round(published.reduce((s, r) => s + r.seo.score, 0) / published.length)
     : null;
   const needWork = published.filter((r) => r.seo.score < 90).length;
+  const auditIssues = auditSite(
+    published.map(({ post }) => ({
+      id: post.id, title: post.title, slug: post.slug, content: post.content, excerpt: post.excerpt ?? "",
+      seoTitle: post.seo_title ?? "", seoDescription: post.seo_description ?? "",
+      focusKeyword: post.focus_keyword ?? "", updatedAt: post.updated_at,
+    })),
+    host,
+  );
+  const urgent = auditIssues.filter((i) => i.severity === "high").length;
 
   const stats: [string, string][] = [
     ["Published", String(published.length)],
@@ -55,6 +65,7 @@ export default async function AdminHome() {
     ["Average SEO score", avg === null ? "n/a" : `${avg}/100`],
     ["Published posts under 90", String(needWork)],
   ];
+
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-8">
@@ -73,6 +84,19 @@ export default async function AdminHome() {
           </div>
         ))}
       </dl>
+
+      {auditIssues.length > 0 && (
+        <Link
+          href="/admin/seo"
+          className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-foreground/10 bg-surface px-4 py-3 text-sm hover:border-accent"
+        >
+          <span>
+            <strong>{auditIssues.length}</strong> site-wide SEO {auditIssues.length === 1 ? "issue" : "issues"} to review
+            {urgent > 0 && <span className="ml-2 rounded-full bg-red-500/15 px-2 py-0.5 text-xs font-medium text-red-700 dark:text-red-400">{urgent} urgent</span>}
+          </span>
+          <span className="text-accent">Open SEO health</span>
+        </Link>
+      )}
 
       {error && (
         <p role="alert" className="text-red-600">
