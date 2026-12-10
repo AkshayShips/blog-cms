@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
-import { Markdown } from "@/components/Markdown";
+import { Markdown, extractHeadings } from "@/components/Markdown";
 import { formatDate } from "@/lib/format";
 import { getPostBySlug, getPublishedSlugs } from "@/lib/posts";
 import { SITE_NAME, siteUrl } from "@/lib/site";
@@ -118,8 +118,10 @@ export default async function BlogPostPage({
     ],
   };
 
+  const headings = extractHeadings(post.content);
+
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-10">
+    <main className="mx-auto w-full max-w-[62rem] px-4 py-10">
       <script
         type="application/ld+json"
         // "<" is escaped so post text can never close the script tag early.
@@ -127,7 +129,7 @@ export default async function BlogPostPage({
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <nav aria-label="Breadcrumb" className="mb-6 text-sm text-foreground/60">
+      <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted">
         <Link href="/" className="hover:text-accent">Home</Link>
         {post.categories && (
           <>
@@ -136,20 +138,21 @@ export default async function BlogPostPage({
           </>
         )}
       </nav>
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,43rem)_14rem] lg:justify-center">
       <article>
         <header className="mb-8">
           {post.categories && (
             <Link
               href={`/category/${post.categories.slug}`}
-              className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent"
+              className="rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent"
             >
               {post.categories.name}
             </Link>
           )}
-          <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+          <h1 className="mt-4 text-[clamp(2.25rem,5vw,3.5rem)] font-medium leading-[1.1] tracking-tight">
             {post.title}
           </h1>
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-foreground/60">
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
             <span>
               By <Link href="/editorial-policy" className="font-medium text-foreground/80 hover:text-accent">{SITE_NAME} Editorial Team</Link>
             </span>
@@ -164,8 +167,8 @@ export default async function BlogPostPage({
               </span>
             )}
           </div>
-          <p className="mt-3 flex items-start gap-2 rounded-xl bg-teal-soft px-3.5 py-2.5 text-sm text-foreground/80">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+          <p className="mt-3 flex items-start gap-2 rounded-xl bg-sage-soft px-3.5 py-2.5 text-sm text-foreground/80">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
             {post.reviewed_by ? (
               <span>
                 Medically reviewed by <strong>{post.reviewed_by}</strong>. See our <Link href="/editorial-policy" className="underline">editorial policy</Link>.
@@ -185,7 +188,7 @@ export default async function BlogPostPage({
           <img
             src={post.cover_image_url}
             alt={post.cover_image_alt ?? ""}
-            className="mb-8 w-full rounded-2xl"
+            className="mb-10 w-full rounded-xl"
           />
         )}
 
@@ -193,7 +196,7 @@ export default async function BlogPostPage({
 
         <AdSlot className="my-10" />
 
-        <p className="mt-8 rounded-xl border border-line bg-surface p-4 text-sm text-foreground/70">
+        <p className="mt-8 rounded-xl bg-sunken p-4 text-sm text-muted">
           This article is general information, not veterinary advice. If you are worried about your pet, contact your vet.
           Read our <Link href="/medical-disclaimer" className="underline">medical disclaimer</Link>.
         </p>
@@ -212,6 +215,21 @@ export default async function BlogPostPage({
           </footer>
         )}
       </article>
+      {headings.length > 2 && (
+        <aside className="hidden lg:block">
+          <nav aria-label="On this page" className="sticky top-24 border-l border-line pl-5 text-sm">
+            <p className="font-medium">In this guide</p>
+            <ol className="mt-3 space-y-2.5 text-muted">
+              {headings.map((h) => (
+                <li key={h.id}>
+                  <a href={`#${h.id}`} className="hover:text-accent">{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+      )}
+      </div>
     </main>
   );
 }

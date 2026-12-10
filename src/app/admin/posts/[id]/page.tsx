@@ -32,7 +32,7 @@ export default async function EditPostPage({
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-8">
-      <h1 className="mb-6 text-2xl font-bold tracking-tight">Edit post</h1>
+      <h1 className="mb-6 text-2xl font-semibold tracking-tight">Edit post</h1>
       <PostForm
         // Remount when switching posts so the form state resets.
         key={post.id}

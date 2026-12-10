@@ -1,13 +1,56 @@
 // Renders a post's markdown as HTML. Raw HTML inside the markdown is NOT
 // rendered (react-markdown's safe default), so post content can't inject
 // scripts. remark-gfm adds tables, strikethrough and task lists.
+// H2/H3 headings get ids so the article's table of contents can link to them.
+import type { ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+
+export function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-");
+}
+
+/** H2 headings from the markdown source, in order, ignoring fenced code. */
+export function extractHeadings(md: string): { id: string; text: string }[] {
+  const out: { id: string; text: string }[] = [];
+  let fenced = false;
+  for (const line of md.split("\n")) {
+    if (line.trim().startsWith("```")) fenced = !fenced;
+    if (fenced) continue;
+    const m = /^##\s+(.+?)\s*#*\s*$/.exec(line);
+    if (m) {
+      const text = m[1].replace(/[*_`]/g, "");
+      out.push({ id: slugify(text), text });
+    }
+  }
+  return out;
+}
+
+function textOf(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join("");
+  if (node && typeof node === "object" && "props" in node) {
+    return textOf((node as { props: { children?: ReactNode } }).props.children);
+  }
+  return "";
+}
 
 export function Markdown({ children }: { children: string }) {
   return (
     <div className="post-content">
-      <ReactMarkdown remarkPlugins={[remarkGfm]}>{children}</ReactMarkdown>
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={{
+          h2: ({ children: c }) => <h2 id={slugify(textOf(c))}>{c}</h2>,
+          h3: ({ children: c }) => <h3 id={slugify(textOf(c))}>{c}</h3>,
+        }}
+      >
+        {children}
+      </ReactMarkdown>
     </div>
   );
 }

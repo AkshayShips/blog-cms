@@ -37,7 +37,7 @@ export default async function TagPage({ params }: PageProps<"/tag/[slug]">) {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-10">
       <p className="text-sm font-semibold text-accent">Tag</p>
-      <h1 className="mt-1 text-3xl font-extrabold tracking-tight">{tag.name}</h1>
+      <h1 className="mt-1 text-3xl font-medium tracking-tight">{tag.name}</h1>
       <div className="mt-6">
         <PostList posts={posts} />
       </div>

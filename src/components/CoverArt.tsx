@@ -1,13 +1,11 @@
-// Fallback cover for posts without an image: a soft gradient with a paw print.
-// The gradient is chosen from the slug, so each post keeps its own look.
+// Fallback cover for posts without an image: a calm tinted panel with a large
+// line-drawn paw. The tint is chosen from the slug, so each post keeps its own look.
 import { PawPrint } from "lucide-react";
 
-const GRADIENTS = [
-  "from-indigo-500 to-violet-500",
-  "from-teal-500 to-cyan-500",
-  "from-rose-400 to-orange-400",
-  "from-emerald-500 to-teal-500",
-  "from-sky-500 to-indigo-500",
+const TINTS = [
+  "bg-accent-soft text-accent",
+  "bg-sage-soft text-sage",
+  "bg-sunken text-foreground/70",
 ];
 
 function hash(s: string): number {
@@ -20,14 +18,11 @@ function hash(s: string): number {
 }
 
 export function CoverArt({ seed }: { seed: string }) {
-  const g = GRADIENTS[hash(seed) % GRADIENTS.length];
+  const tint = TINTS[hash(seed) % TINTS.length];
   return (
-    <div
-      aria-hidden="true"
-      className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br ${g}`}
-    >
-      <PawPrint className="absolute -bottom-6 -right-4 h-40 w-40 rotate-[-18deg] text-white/20" strokeWidth={1.5} />
-      <PawPrint className="h-14 w-14 text-white/90" strokeWidth={1.75} />
+    <div aria-hidden="true" className={`relative flex h-full w-full items-center justify-center overflow-hidden ${tint}`}>
+      <PawPrint className="absolute -bottom-8 -right-6 h-44 w-44 rotate-[-16deg] opacity-25" strokeWidth={1} />
+      <PawPrint className="h-14 w-14" strokeWidth={1.25} />
     </div>
   );
 }

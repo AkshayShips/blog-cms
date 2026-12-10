@@ -92,7 +92,7 @@ export default async function SeoHealthPage() {
           {checks.map((c) => (
             <li key={c.label} className="flex gap-3 px-4 py-3">
               <span
-                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
                   c.ok ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
                 }`}
               >

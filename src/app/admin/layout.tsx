@@ -33,7 +33,7 @@ async function AdminGate({ children }: { children: React.ReactNode }) {
   if (!isAdmin) {
     return (
       <main className="mx-auto w-full max-w-2xl px-4 py-12">
-        <h1 className="text-2xl font-bold tracking-tight">Almost there</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Almost there</h1>
         <p className="mt-3 text-foreground/70">
           You&apos;re signed in as <strong>{user.email}</strong>, but this
           account isn&apos;t on the admin list yet. Run this once in the

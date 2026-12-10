@@ -54,7 +54,7 @@ export function ToxicFoods() {
               role="tab"
               aria-selected={pet === p}
               onClick={() => setPet(p)}
-              className={`rounded-lg py-2 text-sm font-semibold ${pet === p ? "bg-surface text-accent shadow-sm" : "text-foreground/65"}`}
+              className={`rounded-lg py-2 text-sm font-semibold ${pet === p ? "bg-surface text-accent" : "text-foreground/65"}`}
             >
               {p === "dogs" ? "Dogs" : "Cats"}
             </button>
@@ -80,8 +80,8 @@ export function ToxicFoods() {
         {list.map((i) => (
           <li key={i.name} className="rounded-2xl border border-line bg-surface p-4">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="font-bold">{i.name}</h3>
-              <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${i.level === "Dangerous" ? "bg-coral-soft text-coral" : "bg-amber-500/15 text-amber-700 dark:text-amber-400"}`}>
+              <h3 className="font-semibold">{i.name}</h3>
+              <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${i.level === "Dangerous" ? "bg-emergency-soft text-emergency" : "bg-amber-500/15 text-amber-700 dark:text-amber-400"}`}>
                 {i.level}
               </span>
             </div>
@@ -95,8 +95,8 @@ export function ToxicFoods() {
         {list.length === 0 && <li className="text-foreground/60">Nothing matches. That does not mean it is safe: if you are unsure, call your vet.</li>}
       </ul>
 
-      <div className="mt-8 rounded-2xl border border-coral/30 bg-coral-soft p-5">
-        <h2 className="text-lg font-bold">If your pet may have eaten something toxic</h2>
+      <div className="mt-8 rounded-2xl border border-emergency/30 bg-emergency-soft p-5">
+        <h2 className="text-lg font-semibold">If your pet may have eaten something toxic</h2>
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-foreground/80">
           <li>Remove access to the item and keep the packaging.</li>
           <li>Call your vet or an animal poison helpline straight away, even if your pet seems fine. Some poisons take hours or days to show.</li>
@@ -107,7 +107,7 @@ export function ToxicFoods() {
           {POISON_LINES.map((l) => (
             <li key={l.tel}>
               <a href={`tel:${l.tel}`} className="inline-flex items-center gap-2 font-semibold hover:underline">
-                <Phone className="h-4 w-4 text-coral" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-emergency" aria-hidden="true" />
                 {l.name}: {l.phone}
               </a>
             </li>

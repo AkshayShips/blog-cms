@@ -38,23 +38,21 @@ const cols: { title: string; links: [string, string][] }[] = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-line bg-surface">
+    <footer className="mt-24 border-t border-line">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_repeat(4,1fr)]">
         <div>
-          <p className="flex items-center gap-2 text-lg font-extrabold tracking-tight">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-white">
-              <PawPrint className="h-5 w-5" aria-hidden="true" />
-            </span>
+          <p className="flex items-center gap-2.5 font-display text-2xl font-medium tracking-tight">
+            <PawPrint className="h-6 w-6 text-accent" strokeWidth={1.75} aria-hidden="true" />
             {SITE_NAME}
           </p>
-          <p className="mt-3 max-w-xs text-sm leading-relaxed text-foreground/65">
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
             Plain-language health and care guides for dogs and cats, with sources you can check.
           </p>
         </div>
         {cols.map((c) => (
           <nav key={c.title} aria-label={c.title}>
-            <p className="text-sm font-semibold">{c.title}</p>
-            <ul className="mt-3 space-y-2 text-sm text-foreground/70">
+            <p className="font-display text-lg">{c.title}</p>
+            <ul className="mt-3 space-y-2 text-sm text-muted">
               {c.links.map(([label, href]) => (
                 <li key={href}>
                   {href.endsWith(".xml") ? (
@@ -69,7 +67,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="border-t border-line">
-        <p className="mx-auto w-full max-w-6xl px-4 py-5 text-xs leading-relaxed text-foreground/55">
+        <p className="mx-auto w-full max-w-6xl px-4 py-5 text-xs leading-relaxed text-muted">
           {SITE_NAME} provides general information for pet owners and is not a substitute for professional veterinary
           advice, diagnosis or treatment. If your pet is unwell, contact your veterinarian. This site may show ads.
         </p>

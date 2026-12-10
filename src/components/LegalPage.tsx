@@ -10,9 +10,9 @@ export function LegalPage({
 }) {
   return (
     <main className="mx-auto w-full max-w-2xl px-4 py-12">
-      <h1 className="text-4xl font-semibold tracking-tight">{title}</h1>
+      <h1 className="text-[clamp(2.25rem,5vw,3.25rem)] font-medium leading-[1.1]">{title}</h1>
       {updated && (
-        <p className="mt-2 text-sm text-foreground/55">Last updated {updated}</p>
+        <p className="mt-2 text-sm text-muted">Last updated {updated}</p>
       )}
       <div className="post-content mt-8">{children}</div>
     </main>

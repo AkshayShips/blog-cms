@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ChevronDown, Menu, PawPrint } from "lucide-react";
+import { Menu, PawPrint, X } from "lucide-react";
 import { SITE_NAME } from "@/lib/site";
 
-const link = "rounded-lg px-3 py-2 text-sm font-medium text-foreground/75 hover:bg-accent-soft hover:text-accent";
+const link = "rounded-full px-3.5 py-2 text-[0.95rem] text-muted hover:bg-sunken hover:text-foreground";
 
 const NAV = [
   { href: "/dogs", label: "Dogs" },
@@ -14,16 +14,14 @@ const NAV = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-background/85 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-background">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link href="/" className="flex items-center gap-2 text-lg font-extrabold tracking-tight">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-white">
-            <PawPrint className="h-5 w-5" aria-hidden="true" />
-          </span>
+        <Link href="/" className="flex items-center gap-2.5 font-display text-2xl font-medium tracking-tight">
+          <PawPrint className="h-6 w-6 text-accent" strokeWidth={1.75} aria-hidden="true" />
           {SITE_NAME}
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className={link}>
               {n.label}
@@ -31,24 +29,38 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <details className="relative md:hidden">
+        <Link
+          href="/resources/toxic-foods"
+          className="hidden rounded-full bg-accent px-5 py-2.5 text-[0.95rem] font-medium text-on-accent hover:brightness-110 lg:inline-flex"
+        >
+          Toxic food checker
+        </Link>
+
+        {/* Mobile menu: native <details>, opens as a full-width sheet under the bar. */}
+        <details className="group lg:hidden">
           <summary
             aria-label="Menu"
-            className="flex cursor-pointer items-center gap-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm font-medium"
+            className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line bg-surface px-4 text-[0.95rem] font-medium"
           >
-            <Menu className="h-4 w-4" aria-hidden="true" />
+            <Menu className="h-4 w-4 group-open:hidden" aria-hidden="true" />
+            <X className="hidden h-4 w-4 group-open:block" aria-hidden="true" />
             Menu
-            <ChevronDown className="h-4 w-4" aria-hidden="true" />
           </summary>
           <nav
             aria-label="Mobile"
-            className="absolute right-0 mt-2 w-56 rounded-xl border border-line bg-surface p-2 shadow-xl"
+            className="absolute inset-x-0 top-full border-b border-line bg-background px-4 pb-5 pt-2"
           >
             {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className={`block ${link}`}>
+              <Link key={n.href} href={n.href} className="block border-b border-line py-3.5 font-display text-xl">
                 {n.label}
               </Link>
             ))}
+            <Link
+              href="/resources/toxic-foods"
+              className="mt-4 flex min-h-11 items-center justify-center rounded-full bg-accent px-5 font-medium text-on-accent"
+            >
+              Toxic food checker
+            </Link>
           </nav>
         </details>
       </div>

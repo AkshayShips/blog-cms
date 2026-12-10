@@ -19,18 +19,18 @@ export function SpeciesHub({
 }) {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-12">
-      <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">{title}</h1>
-      <p className="mt-4 max-w-3xl text-lg leading-relaxed text-foreground/75">{intro}</p>
+      <h1 className="text-[clamp(2.25rem,5vw,3.5rem)] font-medium leading-[1.1]">{title}</h1>
+      <p className="mt-4 max-w-3xl text-xl leading-relaxed text-muted">{intro}</p>
 
       <ul className="mt-6 grid max-w-3xl gap-2 sm:grid-cols-2">
         {bullets.map((b) => (
-          <li key={b} className="rounded-xl border border-line bg-surface px-4 py-3 text-sm text-foreground/80">
+          <li key={b} className="rounded-xl border border-line bg-surface px-4 py-3 text-sm">
             {b}
           </li>
         ))}
       </ul>
 
-      <div className="mt-6 flex flex-wrap gap-4 text-sm font-semibold text-accent">
+      <div className="mt-6 flex flex-wrap gap-4 text-[0.95rem] font-medium text-accent">
         <Link href="/resources/toxic-foods" className="inline-flex items-center gap-1.5 hover:underline">
           Toxic foods checker <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
@@ -39,9 +39,9 @@ export function SpeciesHub({
         </Link>
       </div>
 
-      <h2 className="mt-12 text-2xl font-extrabold tracking-tight">All {species === "dogs" ? "dog" : "cat"} guides</h2>
+      <h2 className="mt-14 text-3xl font-medium">All {species === "dogs" ? "dog" : "cat"} guides</h2>
       <div className="mt-6">
-        <Suspense fallback={<p className="text-foreground/50">Loading guides…</p>}>
+        <Suspense fallback={<p className="text-muted">Loading guides…</p>}>
           <HubPosts species={species} />
         </Suspense>
       </div>
@@ -52,6 +52,6 @@ export function SpeciesHub({
 async function HubPosts({ species }: { species: string }) {
   const tag = await getTagBySlug(species);
   const posts = tag ? await getPostsByTag(tag.id) : [];
-  if (posts.length === 0) return <p className="text-foreground/60">Guides for this pet are on the way.</p>;
+  if (posts.length === 0) return <p className="text-muted">Guides for this pet are on the way.</p>;
   return <PostList posts={posts} />;
 }

@@ -28,7 +28,7 @@ const SIGNS: { title: string; text: string }[] = [
 export default function EmergencySignsPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-12">
-      <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Emergency signs in dogs and cats</h1>
+      <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">Emergency signs in dogs and cats</h1>
       <p className="mt-4 text-lg leading-relaxed text-foreground/75">
         If you see any of these, contact your vet or the nearest emergency clinic immediately. If you are not sure, call
         and describe what you see. Vets would rather hear from you early.
@@ -37,11 +37,11 @@ export default function EmergencySignsPage() {
       <ul className="mt-8 space-y-3">
         {SIGNS.map((s) => (
           <li key={s.title} className="flex gap-3 rounded-2xl border border-line bg-surface p-4">
-            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-coral-soft text-coral">
+            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emergency-soft text-emergency">
               <TriangleAlert className="h-4 w-4" aria-hidden="true" />
             </span>
             <div>
-              <h2 className="font-bold">{s.title}</h2>
+              <h2 className="font-semibold">{s.title}</h2>
               <p className="mt-0.5 text-sm leading-relaxed text-foreground/75">{s.text}</p>
             </div>
           </li>
@@ -49,7 +49,7 @@ export default function EmergencySignsPage() {
       </ul>
 
       <section className="mt-10 rounded-2xl border border-line bg-surface p-5">
-        <h2 className="text-xl font-bold">On the way to the vet</h2>
+        <h2 className="text-xl font-semibold">On the way to the vet</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-foreground/80">
           <li>Call ahead so the clinic can prepare. Know your pet&apos;s age, weight and any medicines they take.</li>
           <li>Keep your pet calm and warm. Use a carrier for cats and small dogs, and a second person to help with large dogs.</li>
@@ -58,13 +58,13 @@ export default function EmergencySignsPage() {
         </ul>
       </section>
 
-      <section className="mt-6 rounded-2xl border border-coral/30 bg-coral-soft p-5">
-        <h2 className="text-xl font-bold">Poison helplines (US and Canada, 24/7)</h2>
+      <section className="mt-6 rounded-2xl border border-emergency/30 bg-emergency-soft p-5">
+        <h2 className="text-xl font-semibold">Poison helplines (US and Canada, 24/7)</h2>
         <ul className="mt-2 space-y-1 text-sm">
           {POISON_LINES.map((l) => (
             <li key={l.tel}>
               <a href={`tel:${l.tel}`} className="inline-flex items-center gap-2 font-semibold hover:underline">
-                <Phone className="h-4 w-4 text-coral" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-emergency" aria-hidden="true" />
                 {l.name}: {l.phone}
               </a>
             </li>

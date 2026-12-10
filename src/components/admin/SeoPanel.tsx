@@ -35,7 +35,7 @@ function Ring({ score }: { score: number }) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className={`text-2xl font-bold leading-none ${tone.text}`}>{score}</span>
+        <span className={`text-2xl font-semibold leading-none ${tone.text}`}>{score}</span>
         <span className="text-[11px] text-foreground/50">out of 100</span>
       </div>
     </div>
@@ -60,7 +60,7 @@ function Row({ check, open }: { check: SeoCheck; open?: boolean }) {
         aria-expanded={show}
         className="flex w-full items-start gap-2 text-left"
       >
-        <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${iconTone[check.status]}`}>
+        <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${iconTone[check.status]}`}>
           {icon[check.status]}
         </span>
         <span className="min-w-0 flex-1">
@@ -86,7 +86,7 @@ export function SeoPanel({ result }: { result: SeoResult }) {
   const topFixes = result.plan.slice(0, 5);
   const remaining = Math.round(result.plan.reduce((s, c) => s + (c.max - c.earned), 0));
   return (
-    <section aria-label="SEO score" className="rounded-xl border border-foreground/10 bg-surface p-4 shadow-sm">
+    <section aria-label="SEO score" className="rounded-xl border border-foreground/10 bg-surface p-4">
       <div className="flex items-center gap-4">
         <Ring score={result.score} />
         <div className="min-w-0">

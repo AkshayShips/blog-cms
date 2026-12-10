@@ -1,67 +1,88 @@
 @import "tailwindcss";
 
-/* Palette: clean SaaS neutrals with an indigo primary, a teal secondary and a
-   coral reserved for urgent things (emergencies). */
+/* Palette: a warm "reading room". Paper background, warm ink, one clay accent,
+   sage for trust and "safe" states, and a deeper red used ONLY for emergencies
+   and toxic warnings so it never blends into the clay accent. Every text and
+   background pair below was checked for WCAG AA (4.5:1). */
 :root {
-  --background: #f7f8fc;
-  --foreground: #0f1729;
-  --surface: #ffffff;
-  --accent: #4f46e5;
-  --accent-soft: #eef0ff;
-  --teal: #0d9488;
-  --teal-soft: #e6f7f5;
-  --coral: #e5484d;
-  --coral-soft: #fff0f0;
-  --line: #e4e7f1;
+  --background: #f5f1ea;
+  --foreground: #1f1c18;
+  --surface: #fbf9f5;
+  --sunken: #ede7dc;
+  --muted: #5f5a52;
+  --line: #e2dacb;
+  --accent: #a8431f;
+  --accent-soft: #f6e3da;
+  --on-accent: #ffffff;
+  --sage: #4f6b4f;
+  --sage-soft: #e4ece1;
+  --emergency: #b3261e;
+  --emergency-soft: #fbe9e6;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
-  --color-teal: var(--teal);
-  --color-teal-soft: var(--teal-soft);
-  --color-coral: var(--coral);
-  --color-coral-soft: var(--coral-soft);
-  --color-line: var(--line);
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-jakarta);
+  --color-on-accent: var(--on-accent);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-emergency: var(--emergency);
+  --color-emergency-soft: var(--emergency-soft);
+  --font-sans: var(--font-instrument);
+  --font-display: var(--font-newsreader);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0f1f;
-    --foreground: #e8ecf8;
-    --surface: #111833;
-    --accent: #8f94ff;
-    --accent-soft: #1c2250;
-    --teal: #2dd4bf;
-    --teal-soft: #0f2f33;
-    --coral: #ff7a7f;
-    --coral-soft: #3a1a22;
-    --line: #242d4d;
+    --background: #1c1a17;
+    --foreground: #f0ebe2;
+    --surface: #25221e;
+    --sunken: #2d2a25;
+    --muted: #a39c90;
+    --line: #38342d;
+    --accent: #e58b66;
+    --accent-soft: #3a2a22;
+    --on-accent: #1c1a17;
+    --sage: #9dbb9d;
+    --sage-soft: #26302a;
+    --emergency: #f28b82;
+    --emergency-soft: #3a2220;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
 }
 
 h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--foreground);
 }
 
 details > summary {
@@ -71,11 +92,36 @@ details > summary::-webkit-details-marker {
   display: none;
 }
 
+/* One gentle entrance for the homepage hero. Nothing else moves on its own. */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-in {
+  animation: hero-in 0.7s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-in {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Styles for rendered markdown post bodies (see components/Markdown.tsx).
    Colors derive from the foreground color, so dark mode works automatically. */
 .post-content {
-  font-size: 1.0625rem;
-  line-height: 1.8;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.1875rem;
+  line-height: 1.75;
 }
 .post-content > * + * {
   margin-top: 1.25em;
@@ -84,8 +130,8 @@ details > summary::-webkit-details-marker {
 .post-content h2,
 .post-content h3,
 .post-content h4 {
-  font-family: var(--font-jakarta), system-ui, sans-serif;
-  font-weight: 700;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.01em;
 }
@@ -101,8 +147,13 @@ details > summary::-webkit-details-marker {
   margin-top: 1.75em;
 }
 .post-content a {
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.post-content h2,
+.post-content h3 {
+  scroll-margin-top: 5rem;
 }
 .post-content ul {
   list-style: disc;
@@ -116,13 +167,15 @@ details > summary::-webkit-details-marker {
   margin-top: 0.4em;
 }
 .post-content blockquote {
-  border-left: 3px solid color-mix(in srgb, var(--foreground) 25%, transparent);
-  padding-left: 1em;
-  font-style: italic;
-  color: color-mix(in srgb, var(--foreground) 75%, transparent);
+  border-left: 3px solid var(--accent);
+  background: var(--sunken);
+  padding: 0.9em 1.1em;
+  border-radius: 0 0.75rem 0.75rem 0;
+  font-style: normal;
+  color: var(--foreground);
 }
 .post-content code {
-  font-family: var(--font-geist-mono), monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.9em;
   background: color-mix(in srgb, var(--foreground) 8%, transparent);
   padding: 0.15em 0.35em;
@@ -141,7 +194,7 @@ details > summary::-webkit-details-marker {
 .post-content img {
   max-width: 100%;
   height: auto;
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
 }
 .post-content hr {
   border: 0;

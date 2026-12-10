@@ -43,7 +43,7 @@ export default async function CategoryPage({
       <p className="text-sm font-medium text-accent">
         Category
       </p>
-      <h1 className="mt-1 text-3xl font-extrabold tracking-tight">{category.name}</h1>
+      <h1 className="mt-1 text-3xl font-medium tracking-tight">{category.name}</h1>
       {category.description && (
         <p className="mt-2 text-foreground/70">{category.description}</p>
       )}
