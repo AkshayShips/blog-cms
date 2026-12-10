@@ -1,7 +1,7 @@
 // Site-wide SEO health: setup checks, the weakest published posts with their top
 // fixes, and a Search Console checklist.
 import Link from "next/link";
-import { scoreTone } from "@/components/admin/SeoPanel";
+import { scoreTone } from "@/lib/seo/tone";
 import { auditSite, type AuditIssue } from "@/lib/seo/audit";
 import { indexNowKey } from "@/lib/seo/indexnow";
 import { scorePost } from "@/lib/seo/score";

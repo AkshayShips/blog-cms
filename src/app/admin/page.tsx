@@ -3,7 +3,7 @@
 // Row Level Security lets drafts through.
 import Link from "next/link";
 import { DeleteButton } from "@/components/admin/DeleteButton";
-import { scoreTone } from "@/components/admin/SeoPanel";
+import { scoreTone } from "@/lib/seo/tone";
 import { primaryBtn } from "@/components/admin/ui";
 import { formatDate } from "@/lib/format";
 import { auditSite } from "@/lib/seo/audit";
