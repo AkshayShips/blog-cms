@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
-import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
+import { getSettings } from "@/lib/settings";
+import { CONTACT_EMAIL as ENV_EMAIL, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -8,7 +9,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const CONTACT_EMAIL = (await getSettings()).site.contactEmail || ENV_EMAIL;
   return (
     <LegalPage title="Contact">
       <p>

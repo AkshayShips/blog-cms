@@ -19,6 +19,8 @@ export type SavePostInput = {
   focusKeyword: string;
   coverImageAlt: string;
   reviewedBy: string;
+  bylineId: string;
+  reviewerId: string;
   status: "draft" | "published";
   categoryName: string; // existing name, or a new one to create
   tags: string; // comma-separated names; new ones are created
@@ -153,6 +155,8 @@ export async function savePost(input: SavePostInput): Promise<SaveResult> {
     focus_keyword: input.focusKeyword.trim() || null,
     cover_image_alt: input.coverImageAlt.trim() || null,
     reviewed_by: input.reviewedBy.trim() || null,
+    byline_id: input.bylineId || null,
+    reviewer_id: input.reviewerId || null,
     status: input.status,
     category_id: categoryId,
     published_at:

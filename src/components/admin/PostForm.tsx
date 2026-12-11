@@ -44,8 +44,10 @@ export function PostForm({
   initial,
   categoryNames,
   tagNames,
+  authors = [],
 }: {
   initial: PostFormInitial;
+  authors?: { id: string; name: string; role: string }[];
   categoryNames: string[];
   tagNames: string[];
 }) {
@@ -417,6 +419,23 @@ export function PostForm({
           <p className={hintClass}>
             Only fill this in if a licensed veterinarian has really reviewed the article. It is shown to readers and in structured data.
           </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="bylineId" className={labelClass}>Author</label>
+            <select id="bylineId" value={form.bylineId} onChange={(e) => set("bylineId", e.target.value)} className={inputClass}>
+              <option value="">No author shown</option>
+              {authors.filter((a) => a.role !== "vet_reviewer").map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="reviewerId" className={labelClass}>Veterinary reviewer profile</label>
+            <select id="reviewerId" value={form.reviewerId} onChange={(e) => set("reviewerId", e.target.value)} className={inputClass}>
+              <option value="">None</option>
+              {authors.filter((a) => a.role === "vet_reviewer").map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+            </select>
+          </div>
+          <p className={`${hintClass} sm:col-span-2`}>Manage people under Authors in the sidebar.</p>
         </div>
       </fieldset>
 

@@ -2,10 +2,10 @@
 // redirect is only a fast first gate) and shows setup instructions to anyone
 // who is signed in but not yet on the admin list.
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { signOut } from "@/app/login/actions";
+import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { secondaryBtn } from "@/components/admin/ui";
 import { getAdmin } from "@/lib/auth";
 
@@ -52,32 +52,17 @@ async function AdminGate({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div>
-      <nav className="border-b border-foreground/10 bg-foreground/[0.03]">
-        <div className="mx-auto flex w-full max-w-6xl items-center gap-5 px-4 py-2 text-sm">
-          <Link href="/admin" className="font-medium">
-            Posts
-          </Link>
-          <Link href="/admin/posts/new" className="font-medium">
-            New post
-          </Link>
-          <Link href="/admin/seo" className="font-medium">
-            SEO health
-          </Link>
-          <Link href="/" className="text-foreground/60 hover:text-foreground">
-            View site
-          </Link>
-          <form action={signOut} className="ml-auto">
-            <button
-              type="submit"
-              className="text-foreground/60 hover:text-foreground"
-            >
-              Sign out
+    <div className="flex min-h-screen flex-col lg:flex-row">
+      <AdminSidebar
+        signOutSlot={
+          <form action={signOut}>
+            <button type="submit" className="text-sm text-muted hover:text-foreground">
+              Sign out ({user.email})
             </button>
           </form>
-        </div>
-      </nav>
-      {children}
+        }
+      />
+      <div className="min-w-0 flex-1">{children}</div>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PawPrint } from "lucide-react";
+import { NewsletterForm } from "@/components/NewsletterForm";
 import { SITE_NAME } from "@/lib/site";
 
 const cols: { title: string; links: [string, string][] }[] = [
@@ -48,6 +49,8 @@ export function SiteFooter() {
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
             Plain-language health and care guides for dogs and cats, with sources you can check.
           </p>
+          <p className="mt-6 font-display text-lg">Get new guides by email</p>
+          <div className="mt-2"><NewsletterForm source="footer" /></div>
         </div>
         {cols.map((c) => (
           <nav key={c.title} aria-label={c.title}>

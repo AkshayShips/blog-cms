@@ -47,6 +47,13 @@ export function Markdown({ children }: { children: string }) {
         components={{
           h2: ({ children: c }) => <h2 id={slugify(textOf(c))}>{c}</h2>,
           h3: ({ children: c }) => <h3 id={slugify(textOf(c))}>{c}</h3>,
+          // Affiliate links (/go/...) are marked sponsored, as Google requires.
+          a: ({ href, children: c }) =>
+            href?.startsWith("/go/") ? (
+              <a href={href} rel="sponsored nofollow noopener" target="_blank">{c}</a>
+            ) : (
+              <a href={href}>{c}</a>
+            ),
         }}
       >
         {children}

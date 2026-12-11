@@ -4,7 +4,7 @@ import { siteUrl } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/login"] },
+    rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/login", "/go/"] },
     sitemap: `${siteUrl()}/sitemap.xml`,
   };
 }

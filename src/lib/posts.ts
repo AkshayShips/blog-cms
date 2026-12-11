@@ -60,7 +60,7 @@ export async function getPostBySlug(slug: string): Promise<PostDetail | null> {
 
   const { data, error } = await createPublicClient()
     .from("posts")
-    .select("*, categories(name, slug), post_tags(tags(name, slug))")
+    .select("*, categories(name, slug), post_tags(tags(name, slug)), byline:authors!posts_byline_id_fkey(name, credentials), reviewer:authors!posts_reviewer_id_fkey(name, credentials)")
     .eq("slug", slug)
     .eq("status", "published")
     .limit(1)

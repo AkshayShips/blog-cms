@@ -28,7 +28,11 @@ export default async function EditPostPage({
   const post = data?.[0];
   if (!post) notFound();
 
-  const [categories, tags] = await Promise.all([getCategories(), getTags()]);
+  const [categories, tags, { data: authors }] = await Promise.all([
+    getCategories(),
+    getTags(),
+    (await createClient()).from("authors").select("id, name, role").order("name"),
+  ]);
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-8">
@@ -48,6 +52,8 @@ export default async function EditPostPage({
           focusKeyword: post.focus_keyword ?? "",
           coverImageAlt: post.cover_image_alt ?? "",
           reviewedBy: post.reviewed_by ?? "",
+          bylineId: post.byline_id ?? "",
+          reviewerId: post.reviewer_id ?? "",
           status: post.status,
           categoryName: post.categories?.name ?? "",
           tags: post.post_tags
@@ -57,6 +63,7 @@ export default async function EditPostPage({
         }}
         categoryNames={categories.map((c) => c.name)}
         tagNames={tags.map((t) => t.name)}
+        authors={authors ?? []}
       />
     </main>
   );

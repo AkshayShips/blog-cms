@@ -8,6 +8,7 @@ import { AdSlot } from "@/components/AdSlot";
 import { Markdown, extractHeadings } from "@/components/Markdown";
 import { formatDate } from "@/lib/format";
 import { getPostBySlug, getPublishedSlugs } from "@/lib/posts";
+import { DEFAULT_DISCLOSURE, getSettings } from "@/lib/settings";
 import { SITE_NAME, siteUrl } from "@/lib/site";
 import { ShieldCheck } from "lucide-react";
 
@@ -63,7 +64,13 @@ export default async function BlogPostPage({
     .map((link) => link.tags)
     .filter((tag): tag is NonNullable<typeof tag> => tag !== null);
 
+  const hasAffiliate = post.content.includes("](/go/");
+  const disclosure = hasAffiliate ? ((await getSettings()).affiliate.disclosure || DEFAULT_DISCLOSURE) : "";
   const base = siteUrl();
+  // A linked reviewer profile wins over the free-text "reviewed by" field.
+  const reviewerName = post.reviewer
+    ? [post.reviewer.name, post.reviewer.credentials].filter(Boolean).join(", ")
+    : post.reviewed_by;
   const url = `${base}/blog/${post.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -79,16 +86,18 @@ export default async function BlogPostPage({
         url,
         articleSection: post.categories?.name,
         keywords: tags.length ? tags.map((t) => t.name).join(", ") : undefined,
-        author: { "@type": "Organization", name: `${SITE_NAME} Editorial Team`, url: `${base}/editorial-policy` },
+        author: post.byline
+          ? { "@type": "Person", name: post.byline.name }
+          : { "@type": "Organization", name: `${SITE_NAME} Editorial Team`, url: `${base}/editorial-policy` },
         publisher: { "@type": "Organization", name: SITE_NAME, url: base },
       },
-      ...(post.reviewed_by
+      ...(reviewerName
         ? [
             {
               "@type": "WebPage",
               "@id": `${url}#page`,
               url,
-              reviewedBy: { "@type": "Person", name: post.reviewed_by },
+              reviewedBy: { "@type": "Person", name: reviewerName },
               lastReviewed: post.updated_at,
             },
           ]
@@ -140,6 +149,9 @@ export default async function BlogPostPage({
       </nav>
       <div className="grid gap-12 lg:grid-cols-[minmax(0,43rem)_14rem] lg:justify-center">
       <article>
+        {disclosure && (
+          <p className="mb-6 rounded-xl bg-sunken px-3.5 py-2.5 text-sm text-muted">{disclosure}</p>
+        )}
         <header className="mb-8">
           {post.categories && (
             <Link
@@ -154,7 +166,12 @@ export default async function BlogPostPage({
           </h1>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
             <span>
-              By <Link href="/editorial-policy" className="font-medium text-foreground/80 hover:text-accent">{SITE_NAME} Editorial Team</Link>
+              By{" "}
+              {post.byline ? (
+                <span className="font-medium text-foreground/80">{post.byline.name}</span>
+              ) : (
+                <Link href="/editorial-policy" className="font-medium text-foreground/80 hover:text-accent">{SITE_NAME} Editorial Team</Link>
+              )}
             </span>
             {post.published_at && (
               <span>
@@ -169,9 +186,9 @@ export default async function BlogPostPage({
           </div>
           <p className="mt-3 flex items-start gap-2 rounded-xl bg-sage-soft px-3.5 py-2.5 text-sm text-foreground/80">
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
-            {post.reviewed_by ? (
+            {reviewerName ? (
               <span>
-                Medically reviewed by <strong>{post.reviewed_by}</strong>. See our <Link href="/editorial-policy" className="underline">editorial policy</Link>.
+                Medically reviewed by <strong>{reviewerName}</strong>. See our <Link href="/editorial-policy" className="underline">editorial policy</Link>.
               </span>
             ) : (
               <span>

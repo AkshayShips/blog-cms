@@ -30,6 +30,8 @@ export interface Post {
   cover_image_alt: string | null;
   reviewed_by: string | null;
   author_id: string | null;
+  byline_id: string | null;
+  reviewer_id: string | null;
   category_id: string | null;
   published_at: string | null;
   created_at: string;
@@ -49,4 +51,6 @@ export type PostSummary = Pick<
 export type PostDetail = Post & {
   categories: CategoryRef | null;
   post_tags: { tags: TagRef | null }[];
+  byline: { name: string; credentials: string | null } | null;
+  reviewer: { name: string; credentials: string | null } | null;
 };
