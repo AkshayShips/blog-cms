@@ -1,4 +1,4 @@
-// Score → colour classes. Lives outside any "use client" file so server pages
+// Score → colour classes. Lives outside any client-component file so server pages
 // (the dashboard and SEO health) can call it directly.
 export function scoreTone(score: number): { text: string; stroke: string; bg: string } {
   if (score >= 90) return { text: "text-emerald-600 dark:text-emerald-400", stroke: "#10b981", bg: "bg-emerald-500/10" };
