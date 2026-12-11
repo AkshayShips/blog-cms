@@ -78,9 +78,9 @@ export default async function AdminPosts() {
 
       <dl className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {stats.map(([k, v]) => (
-          <div key={k} className="rounded-xl border border-foreground/10 bg-surface p-4">
+          <div key={k} className="rounded-2xl border border-line bg-surface p-4">
             <dd className="text-2xl font-semibold">{v}</dd>
-            <dt className="mt-0.5 text-sm text-foreground/60">{k}</dt>
+            <dt className="mt-0.5 text-sm text-muted">{k}</dt>
           </div>
         ))}
       </dl>
@@ -88,43 +88,43 @@ export default async function AdminPosts() {
       {auditIssues.length > 0 && (
         <Link
           href="/admin/seo"
-          className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-foreground/10 bg-surface px-4 py-3 text-sm hover:border-accent"
+          className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-sm hover:border-accent"
         >
           <span>
             <strong>{auditIssues.length}</strong> site-wide SEO {auditIssues.length === 1 ? "issue" : "issues"} to review
-            {urgent > 0 && <span className="ml-2 rounded-full bg-red-500/15 px-2 py-0.5 text-xs font-medium text-red-700 dark:text-red-400">{urgent} urgent</span>}
+            {urgent > 0 && <span className="ml-2 rounded-full bg-emergency-soft px-2 py-0.5 text-xs font-medium text-emergency">{urgent} urgent</span>}
           </span>
           <span className="text-accent">Open SEO health</span>
         </Link>
       )}
 
       {error && (
-        <p role="alert" className="text-red-600">
+        <p role="alert" className="text-emergency">
           Couldn&apos;t load posts: {error.message}
         </p>
       )}
 
       {rows.length === 0 && !error && (
-        <p className="text-foreground/60">No posts yet. Write your first one.</p>
+        <p className="text-muted">No posts yet. Write your first one.</p>
       )}
 
       {rows.length > 0 && (
-        <ul className="divide-y divide-foreground/10 overflow-hidden rounded-xl border border-foreground/10 bg-surface">
+        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
           {rows.map(({ post, seo }) => {
             const tone = scoreTone(seo.score);
             return (
               <li key={post.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
                 <span
                   title={`${seo.grade}. ${seo.plan.length} fixes left.`}
-                  className={`w-14 rounded-md py-1 text-center text-sm font-semibold ${tone.bg} ${tone.text}`}
+                  className={`w-14 rounded-xl py-1 text-center text-sm font-semibold ${tone.bg} ${tone.text}`}
                 >
                   {seo.score}
                 </span>
                 <span
                   className={
                     post.status === "published"
-                      ? "rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400"
-                      : "rounded-full bg-foreground/10 px-2 py-0.5 text-xs font-medium text-foreground/70"
+                      ? "rounded-full bg-sage-soft px-2 py-0.5 text-xs font-medium text-sage"
+                      : "rounded-full bg-sunken px-2 py-0.5 text-xs font-medium text-muted"
                   }
                 >
                   {post.status}
@@ -135,14 +135,14 @@ export default async function AdminPosts() {
                 >
                   {post.title}
                 </Link>
-                <span className="text-xs text-foreground/50">
+                <span className="text-xs text-muted">
                   {post.published_at
                     ? formatDate(post.published_at)
                     : `Edited ${formatDate(post.updated_at)}`}
                 </span>
                 <span className="flex items-center gap-3">
                   {post.status === "published" && (
-                    <Link href={`/blog/${post.slug}`} className="text-sm text-foreground/60 hover:underline">
+                    <Link href={`/blog/${post.slug}`} className="text-sm text-muted hover:underline">
                       View
                     </Link>
                   )}

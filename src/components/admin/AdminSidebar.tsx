@@ -75,8 +75,8 @@ export function AdminSidebar({ signOutSlot }: { signOutSlot: React.ReactNode }) 
                   key={i.href}
                   href={i.href}
                   aria-current={active ? "page" : undefined}
-                  className={`flex items-center gap-2.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm ${
-                    active ? "bg-accent-soft font-medium text-accent" : "text-foreground/75 hover:bg-sunken"
+                  className={`flex items-center gap-2.5 whitespace-nowrap rounded-xl px-2.5 py-2 text-sm ${
+                    active ? "bg-accent-soft font-medium text-accent" : "text-muted hover:bg-sunken"
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" aria-hidden />

@@ -26,7 +26,7 @@ export default async function MediaPage(props: PageProps<"/admin/media">) {
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {(data ?? []).map((m) => (
-            <li key={m.id} className="overflow-hidden rounded-xl border border-line bg-surface">
+            <li key={m.id} className="overflow-hidden rounded-2xl border border-line bg-surface">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={m.url} alt={m.alt ?? ""} className="aspect-[4/3] w-full bg-sunken object-cover" loading="lazy" />
               <div className="space-y-2 p-3 text-xs text-muted">

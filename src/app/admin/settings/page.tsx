@@ -26,7 +26,7 @@ export default async function SettingsPage(props: PageProps<"/admin/settings">) 
       <Flash ok={typeof sp.ok === "string" ? sp.ok : undefined} error={typeof sp.error === "string" ? sp.error : undefined} />
 
       <form action={saveSettings} className="space-y-8">
-        <section className="space-y-4 rounded-xl border border-line bg-surface p-5">
+        <section className="space-y-4 rounded-2xl border border-line bg-surface p-5">
           <h2 className="font-display text-xl">Site</h2>
           <div>
             <label className={labelClass} htmlFor="contactEmail">Public contact email</label>
@@ -35,7 +35,7 @@ export default async function SettingsPage(props: PageProps<"/admin/settings">) 
           </div>
         </section>
 
-        <section className="space-y-4 rounded-xl border border-line bg-surface p-5">
+        <section className="space-y-4 rounded-2xl border border-line bg-surface p-5">
           <h2 className="font-display text-xl">Affiliate disclosure</h2>
           <div>
             <label className={labelClass} htmlFor="disclosure">Text shown near affiliate links</label>
@@ -46,7 +46,7 @@ export default async function SettingsPage(props: PageProps<"/admin/settings">) 
         <button className={primaryBtn}>Save settings</button>
       </form>
 
-      <section className="mt-10 rounded-xl border border-line bg-surface p-5">
+      <section className="mt-10 rounded-2xl border border-line bg-surface p-5">
         <h2 className="font-display text-xl">Ads and technical connections</h2>
         <p className="mt-1 text-sm text-muted">
           These are set in Vercel (Project, Settings, Environment Variables) because they are needed when the site builds.

@@ -29,7 +29,7 @@ export default function EmergencySignsPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-12">
       <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">Emergency signs in dogs and cats</h1>
-      <p className="mt-4 text-lg leading-relaxed text-foreground/75">
+      <p className="mt-4 text-lg leading-relaxed text-muted">
         If you see any of these, contact your vet or the nearest emergency clinic immediately. If you are not sure, call
         and describe what you see. Vets would rather hear from you early.
       </p>
@@ -37,12 +37,12 @@ export default function EmergencySignsPage() {
       <ul className="mt-8 space-y-3">
         {SIGNS.map((s) => (
           <li key={s.title} className="flex gap-3 rounded-2xl border border-line bg-surface p-4">
-            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emergency-soft text-emergency">
+            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emergency-soft text-emergency">
               <TriangleAlert className="h-4 w-4" aria-hidden="true" />
             </span>
             <div>
               <h2 className="font-semibold">{s.title}</h2>
-              <p className="mt-0.5 text-sm leading-relaxed text-foreground/75">{s.text}</p>
+              <p className="mt-0.5 text-sm leading-relaxed text-muted">{s.text}</p>
             </div>
           </li>
         ))}
@@ -70,10 +70,10 @@ export default function EmergencySignsPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-2 text-xs text-foreground/60">A consultation fee may apply. Elsewhere, call your local vet or emergency clinic.</p>
+        <p className="mt-2 text-xs text-muted">A consultation fee may apply. Elsewhere, call your local vet or emergency clinic.</p>
       </section>
 
-      <p className="mt-8 text-sm text-foreground/60">
+      <p className="mt-8 text-sm text-muted">
         This page is general information and not a substitute for professional care. See the{" "}
         <Link href="/medical-disclaimer" className="underline">medical disclaimer</Link>.
       </p>

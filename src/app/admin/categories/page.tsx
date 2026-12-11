@@ -27,7 +27,7 @@ export default async function CategoriesPage(props: PageProps<"/admin/categories
 
       <section className="mb-10">
         <h2 className="mb-3 font-display text-xl">Categories</h2>
-        <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
+        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
           {(cats.data ?? []).map((c) => (
             <li key={c.id} className="p-4">
               <form action={saveCategory} className="grid gap-3 sm:grid-cols-[1fr_1fr_2fr_auto] sm:items-end">

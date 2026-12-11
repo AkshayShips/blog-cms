@@ -3,9 +3,9 @@
 import { PawPrint } from "lucide-react";
 
 const TINTS = [
-  "bg-sun-soft text-foreground/70",
+  "bg-sun-soft text-muted",
   "bg-sky-soft text-accent",
-  "bg-blush-soft text-foreground/70",
+  "bg-blush-soft text-muted",
   "bg-sage-soft text-sage",
 ];
 

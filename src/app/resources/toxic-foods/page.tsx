@@ -21,14 +21,14 @@ export default function ToxicFoodsPage() {
     <main className="mx-auto w-full max-w-3xl px-4 py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">Toxic foods for dogs and cats</h1>
-      <p className="mt-4 text-lg leading-relaxed text-foreground/75">
+      <p className="mt-4 text-lg leading-relaxed text-muted">
         Choose your pet and search for a food, plant or medicine. This is a quick reference, not a complete list. If
         you are unsure about anything your pet has eaten, call your vet.
       </p>
       <div className="mt-8">
         <ToxicFoods />
       </div>
-      <p className="mt-10 text-sm text-foreground/60">
+      <p className="mt-10 text-sm text-muted">
         Sources for general guidance:{" "}
         <a className="underline" href="https://www.aspca.org/pet-care/animal-poison-control" rel="noopener noreferrer">
           ASPCA Animal Poison Control

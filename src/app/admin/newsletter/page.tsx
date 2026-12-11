@@ -25,13 +25,13 @@ export default async function NewsletterPage(props: PageProps<"/admin/newsletter
       </div>
       <Flash ok={typeof sp.ok === "string" ? sp.ok : undefined} error={typeof sp.error === "string" ? sp.error : undefined} />
 
-      <p className="mb-6 rounded-lg bg-sunken px-4 py-3 text-sm text-muted">
+      <p className="mb-6 rounded-xl bg-sunken px-4 py-3 text-sm text-muted">
         This collects and manages the list. Sending issues needs an email service (for example Resend, Brevo or Beehiiv
         free plans). Download the CSV to import there. Every email must include an unsubscribe link, and readers in the
         UK and EU must have actively agreed to receive it.
       </p>
 
-      <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface text-sm">
+      <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface text-sm">
         {(data ?? []).map((s) => (
           <li key={s.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5">
             <span className="min-w-0 flex-1 truncate">{s.email}</span>

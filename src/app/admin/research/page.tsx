@@ -48,7 +48,7 @@ export default async function ResearchPage(props: PageProps<"/admin/research">) 
       {open.length > 0 && (
         <section className="mb-8">
           <h2 className="mb-2 font-display text-xl">Not covered yet ({open.length})</h2>
-          <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
+          <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
             {open.map((r) => <Row key={r.text} r={r} />)}
           </ul>
         </section>
@@ -56,7 +56,7 @@ export default async function ResearchPage(props: PageProps<"/admin/research">) 
       {covered.length > 0 && (
         <section>
           <h2 className="mb-2 font-display text-xl">Already covered ({covered.length})</h2>
-          <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface opacity-70">
+          <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface opacity-70">
             {covered.map((r) => <Row key={r.text} r={r} />)}
           </ul>
         </section>

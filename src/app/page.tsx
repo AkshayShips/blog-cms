@@ -159,7 +159,7 @@ export default function Home() {
               <ul className="mt-2 space-y-1 text-sm">
                 {POISON_LINES.map((l) => (
                   <li key={l.tel}>
-                    <a href={`tel:${l.tel}`} className="flex min-h-11 items-center gap-2 rounded-lg px-2 py-1.5 font-medium hover:bg-emergency-soft">
+                    <a href={`tel:${l.tel}`} className="flex min-h-11 items-center gap-2 rounded-xl px-2 py-1.5 font-medium hover:bg-emergency-soft">
                       <Phone className="h-4 w-4 text-emergency" aria-hidden="true" />
                       <span className="flex-1">{l.name}</span>
                       <span>{l.phone}</span>

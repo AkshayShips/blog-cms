@@ -59,9 +59,9 @@ export default async function SeoHealthPage() {
   );
   const titleOf = new Map(posts.map((p) => [p.id, p.title]));
   const sev = {
-    high: "bg-red-500/15 text-red-700 dark:text-red-400",
-    medium: "bg-amber-500/15 text-amber-700 dark:text-amber-400",
-    low: "bg-foreground/10 text-foreground/70",
+    high: "bg-emergency-soft text-emergency",
+    medium: "bg-sun-soft text-foreground",
+    low: "bg-sunken text-muted",
   } as const;
   const tool = (base: string, u: string) => `${base}${encodeURIComponent(u)}`;
 
@@ -105,51 +105,51 @@ export default async function SeoHealthPage() {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-8">
       <h1 className="text-2xl font-semibold tracking-tight">SEO health</h1>
-      <p className="mt-1 text-sm text-foreground/60">
+      <p className="mt-1 text-sm text-muted">
         Setup checks for the whole site, and the published articles that need the most work.
       </p>
 
-      <section className="mt-6 rounded-xl border border-foreground/10 bg-surface">
-        <h2 className="border-b border-foreground/10 px-4 py-3 font-semibold">Site setup</h2>
-        <ul className="divide-y divide-foreground/10">
+      <section className="mt-6 rounded-xl border border-line bg-surface">
+        <h2 className="border-b border-line px-4 py-3 font-semibold">Site setup</h2>
+        <ul className="divide-y divide-line">
           {checks.map((c) => (
             <li key={c.label} className="flex gap-3 px-4 py-3">
               <span
                 className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
-                  c.ok ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
+                  c.ok ? "bg-sage-soft text-sage" : "bg-sun-soft text-foreground"
                 }`}
               >
                 {c.ok ? "✓" : "!"}
               </span>
               <div>
                 <p className="text-sm font-medium">{c.label}</p>
-                {!c.ok && <p className="mt-0.5 text-sm text-foreground/65">{c.fix}</p>}
+                {!c.ok && <p className="mt-0.5 text-sm text-muted">{c.fix}</p>}
               </div>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="mt-6 rounded-xl border border-foreground/10 bg-surface">
-        <div className="flex items-center justify-between border-b border-foreground/10 px-4 py-3">
+      <section className="mt-6 rounded-xl border border-line bg-surface">
+        <div className="flex items-center justify-between border-b border-line px-4 py-3">
           <h2 className="font-semibold">Site audit</h2>
-          <span className="text-sm text-foreground/60">
+          <span className="text-sm text-muted">
             {issues.length === 0 ? "No problems found" : `${issues.length} to review`}
           </span>
         </div>
         {issues.length === 0 ? (
-          <p className="px-4 py-4 text-sm text-foreground/60">
+          <p className="px-4 py-4 text-sm text-muted">
             No duplicate titles, keyword clashes, orphan articles or broken internal links across your published articles.
           </p>
         ) : (
-          <ul className="divide-y divide-foreground/10">
+          <ul className="divide-y divide-line">
             {issues.map((i: AuditIssue) => (
               <li key={i.id} className="px-4 py-3">
                 <div className="flex items-start gap-3">
                   <span className={`mt-0.5 rounded-full px-2 py-0.5 text-xs font-medium ${sev[i.severity]}`}>{i.severity}</span>
                   <div className="min-w-0">
                     <p className="text-sm font-medium">{i.title}</p>
-                    <p className="mt-0.5 text-sm text-foreground/65">{i.detail}</p>
+                    <p className="mt-0.5 text-sm text-muted">{i.detail}</p>
                     <p className="mt-1 text-sm"><span className="font-medium">Fix:</span> {i.fix}</p>
                     <p className="mt-1 flex flex-wrap gap-x-3 text-sm">
                       {i.postIds.map((id) => (
@@ -166,9 +166,9 @@ export default async function SeoHealthPage() {
         )}
       </section>
 
-      <section className="mt-6 rounded-xl border border-foreground/10 bg-surface p-4">
+      <section className="mt-6 rounded-2xl border border-line bg-surface p-4">
         <h2 className="font-semibold">Technical files</h2>
-        <p className="mt-1 text-sm text-foreground/65">Open each one and check it loads. Search engines read these first.</p>
+        <p className="mt-1 text-sm text-muted">Open each one and check it loads. Search engines read these first.</p>
         <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
           {["/sitemap.xml", "/robots.txt", "/feed.xml", "/ads.txt"].map((f) => (
             <a key={f} href={f} target="_blank" rel="noreferrer" className="text-accent hover:underline">{f}</a>
@@ -176,31 +176,31 @@ export default async function SeoHealthPage() {
         </p>
       </section>
 
-      <section className="mt-6 rounded-xl border border-foreground/10 bg-surface">
-        <h2 className="border-b border-foreground/10 px-4 py-3 font-semibold">Articles that need work</h2>
+      <section className="mt-6 rounded-xl border border-line bg-surface">
+        <h2 className="border-b border-line px-4 py-3 font-semibold">Articles that need work</h2>
         {scored.length === 0 ? (
-          <p className="px-4 py-4 text-sm text-foreground/60">No published articles yet.</p>
+          <p className="px-4 py-4 text-sm text-muted">No published articles yet.</p>
         ) : (
-          <ul className="divide-y divide-foreground/10">
+          <ul className="divide-y divide-line">
             {scored.map(({ post, seo }) => {
               const tone = scoreTone(seo.score);
               return (
                 <li key={post.id} className="px-4 py-3">
                   <div className="flex items-center gap-3">
-                    <span className={`w-12 rounded-md py-1 text-center text-sm font-semibold ${tone.bg} ${tone.text}`}>
+                    <span className={`w-12 rounded-xl py-1 text-center text-sm font-semibold ${tone.bg} ${tone.text}`}>
                       {seo.score}
                     </span>
                     <Link href={`/admin/posts/${post.id}`} className="font-medium hover:underline">
                       {post.title}
                     </Link>
                   </div>
-                  <p className="ml-[3.75rem] mt-1 flex flex-wrap gap-x-4 text-xs text-foreground/60">
+                  <p className="ml-[3.75rem] mt-1 flex flex-wrap gap-x-4 text-xs text-muted">
                     <a href={tool("https://pagespeed.web.dev/analysis?url=", `${origin}/blog/${post.slug}`)} target="_blank" rel="noreferrer" className="hover:text-accent hover:underline">Speed test</a>
                     <a href={tool("https://search.google.com/test/rich-results?url=", `${origin}/blog/${post.slug}`)} target="_blank" rel="noreferrer" className="hover:text-accent hover:underline">Rich results test</a>
                     <a href={`https://www.google.com/search?q=${encodeURIComponent(`site:${origin}/blog/${post.slug}`)}`} target="_blank" rel="noreferrer" className="hover:text-accent hover:underline">Is it indexed?</a>
                   </p>
                   {seo.plan.length > 0 && (
-                    <ul className="ml-[3.75rem] mt-2 list-disc space-y-1 pl-4 text-sm text-foreground/70">
+                    <ul className="ml-[3.75rem] mt-2 list-disc space-y-1 pl-4 text-sm text-muted">
                       {seo.plan.slice(0, 3).map((c) => (
                         <li key={c.id}>
                           <span className="font-medium text-foreground">{c.label}.</span> {c.fix}
@@ -215,9 +215,9 @@ export default async function SeoHealthPage() {
         )}
       </section>
 
-      <section className="mt-6 rounded-xl border border-foreground/10 bg-surface p-4">
+      <section className="mt-6 rounded-2xl border border-line bg-surface p-4">
         <h2 className="font-semibold">Google Search Console (do this once you have a domain)</h2>
-        <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-foreground/75">
+        <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-muted">
           <li>Open Search Console and add your domain as a Domain property. Verify it with the DNS record it gives you.</li>
           <li>Under Sitemaps, submit <code>{origin}/sitemap.xml</code>.</li>
           <li>Use URL Inspection on each new article and choose Request indexing.</li>

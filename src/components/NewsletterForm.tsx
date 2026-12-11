@@ -15,7 +15,7 @@ export function NewsletterForm({ source = "footer" }: { source?: string }) {
           required
           autoComplete="email"
           placeholder="you@example.com"
-          className="min-h-11 w-full rounded-full border border-line bg-surface px-4 text-sm outline-none focus:border-accent"
+          className="min-h-11 w-full rounded-full border border-edge bg-surface px-4 text-sm outline-none focus:border-accent"
         />
         <input type="hidden" name="source" value={source} />
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />

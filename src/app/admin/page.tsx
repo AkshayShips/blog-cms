@@ -63,7 +63,7 @@ export default async function Dashboard() {
 
       <dl className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {stats.map(([k, v, href]) => (
-          <Link key={k} href={href} className="rounded-xl border border-line bg-surface p-4 hover:border-accent">
+          <Link key={k} href={href} className="rounded-2xl border border-line bg-surface p-4 hover:border-accent">
             <dd className="text-2xl font-semibold">{v}</dd>
             <dt className="mt-0.5 text-sm text-muted">{k}</dt>
           </Link>
@@ -71,7 +71,7 @@ export default async function Dashboard() {
       </dl>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-xl border border-line bg-surface p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5">
           <h2 className="font-display text-xl">Setup checklist</h2>
           <ul className="mt-3 space-y-2.5 text-sm">
             {checklist.map((c) => (
@@ -85,7 +85,7 @@ export default async function Dashboard() {
           </ul>
         </section>
 
-        <section className="rounded-xl border border-line bg-surface p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5">
           <h2 className="font-display text-xl">Recently edited</h2>
           <ul className="mt-3 divide-y divide-line text-sm">
             {(recent.data ?? []).map((p) => (
@@ -98,7 +98,7 @@ export default async function Dashboard() {
           </ul>
         </section>
 
-        <section className="rounded-xl border border-line bg-surface p-5 lg:col-span-2">
+        <section className="rounded-2xl border border-line bg-surface p-5 lg:col-span-2">
           <h2 className="font-display text-xl">Affiliate clicks</h2>
           {(topProducts.data ?? []).length === 0 ? (
             <p className="mt-2 text-sm text-muted">

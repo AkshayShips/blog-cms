@@ -45,7 +45,7 @@ export default async function AffiliatePage(props: PageProps<"/admin/affiliate">
 
       <ul className="mb-8 space-y-4">
         {(data ?? []).map((p) => (
-          <li key={p.id} className="rounded-xl border border-line bg-surface p-4">
+          <li key={p.id} className="rounded-2xl border border-line bg-surface p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
               <span className="font-medium">{p.name} <span className="font-normal text-muted">· {p.clicks} clicks</span></span>
               <CopyButton text={`[${p.cta_label}: ${p.name}](/go/${p.slug})`} label={`Copy /go/${p.slug} link`} />

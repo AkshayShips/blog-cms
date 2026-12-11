@@ -43,7 +43,7 @@ export default async function AuthorsPage(props: PageProps<"/admin/authors">) {
 
       <ul className="mb-8 space-y-4">
         {(data ?? []).map((a) => (
-          <li key={a.id} className="rounded-xl border border-line bg-surface p-4">
+          <li key={a.id} className="rounded-2xl border border-line bg-surface p-4">
             <form action={saveAuthor}>
               <input type="hidden" name="id" value={a.id} />
               <Fields a={a} />

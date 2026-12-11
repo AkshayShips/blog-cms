@@ -28,7 +28,7 @@ export function AdSlot({ className = "" }: { className?: string }) {
   if (!enabled) return null;
   return (
     <aside aria-label="Advertisement" className={`min-h-[280px] ${className}`}>
-      <p className="mb-1 text-xs text-foreground/45">Advertisement</p>
+      <p className="mb-1 text-xs text-muted">Advertisement</p>
       <ins
         className="adsbygoogle"
         style={{ display: "block" }}

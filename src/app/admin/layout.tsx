@@ -18,7 +18,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
     <Suspense
       fallback={
-        <p className="mx-auto max-w-6xl px-4 py-10 text-foreground/50">Loading…</p>
+        <p className="mx-auto max-w-6xl px-4 py-10 text-muted">Loading…</p>
       }
     >
       <AdminGate>{children}</AdminGate>
@@ -34,12 +34,12 @@ async function AdminGate({ children }: { children: React.ReactNode }) {
     return (
       <main className="mx-auto w-full max-w-2xl px-4 py-12">
         <h1 className="text-2xl font-semibold tracking-tight">Almost there</h1>
-        <p className="mt-3 text-foreground/70">
+        <p className="mt-3 text-muted">
           You&apos;re signed in as <strong>{user.email}</strong>, but this
           account isn&apos;t on the admin list yet. Run this once in the
           Supabase dashboard (SQL Editor), then reload this page:
         </p>
-        <pre className="mt-4 overflow-x-auto rounded-md bg-foreground/5 p-4 text-sm">
+        <pre className="mt-4 overflow-x-auto rounded-xl bg-sunken p-4 text-sm">
           {`insert into public.admin_users (user_id)\nvalues ('${user.id}');`}
         </pre>
         <form action={signOut} className="mt-6">

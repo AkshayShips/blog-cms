@@ -45,7 +45,7 @@ export default async function CategoryPage({
       </p>
       <h1 className="mt-1 text-3xl font-medium tracking-tight">{category.name}</h1>
       {category.description && (
-        <p className="mt-2 text-foreground/70">{category.description}</p>
+        <p className="mt-2 text-muted">{category.description}</p>
       )}
       <div className="mt-6">
         <PostList posts={posts} />

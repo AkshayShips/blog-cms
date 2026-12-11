@@ -15,3 +15,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+<!-- BEGIN:design-system -->
+
+## Design system
+
+All UI work (public site and admin) must follow `DESIGN.md` in the repo root: colour tokens, fonts, radii, shared components in `src/components/admin/ui.ts`. Do not hard-code colours (no `text-red-600`, `bg-emerald-*`, `dark:` colour classes, or `text-foreground/60`). If the design system lacks something, update `DESIGN.md` first.
+
+<!-- END:design-system -->

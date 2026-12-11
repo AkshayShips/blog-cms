@@ -31,7 +31,7 @@ function Ring({ score }: { score: number }) {
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className={`text-2xl font-semibold leading-none ${tone.text}`}>{score}</span>
-        <span className="text-[11px] text-foreground/50">out of 100</span>
+        <span className="text-[11px] text-muted">out of 100</span>
       </div>
     </div>
   );
@@ -39,9 +39,9 @@ function Ring({ score }: { score: number }) {
 
 const icon = { pass: "✓", warn: "!", fail: "✕" } as const;
 const iconTone = {
-  pass: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
-  warn: "bg-amber-500/15 text-amber-600 dark:text-amber-400",
-  fail: "bg-red-500/15 text-red-600 dark:text-red-400",
+  pass: "bg-sage-soft text-sage",
+  warn: "bg-sun-soft text-foreground",
+  fail: "bg-emergency-soft text-emergency",
 } as const;
 
 function Row({ check, open }: { check: SeoCheck; open?: boolean }) {
@@ -60,14 +60,14 @@ function Row({ check, open }: { check: SeoCheck; open?: boolean }) {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-medium leading-snug">{check.label}</span>
-          <span className="block text-xs text-foreground/55">{check.detail}</span>
+          <span className="block text-xs text-muted">{check.detail}</span>
         </span>
         {check.status !== "pass" && (
-          <span className="shrink-0 rounded-full bg-foreground/10 px-1.5 py-0.5 text-[11px] font-medium">+{gain}</span>
+          <span className="shrink-0 rounded-full bg-sunken px-1.5 py-0.5 text-[11px] font-medium">+{gain}</span>
         )}
       </button>
       {show && check.fix && (
-        <p className="ml-7 mt-1.5 rounded-md bg-foreground/5 p-2 text-xs leading-relaxed">
+        <p className="ml-7 mt-1.5 rounded-xl bg-sunken p-2 text-xs leading-relaxed">
           <span className="font-semibold">How to fix: </span>
           {check.fix}
         </p>
@@ -81,12 +81,12 @@ export function SeoPanel({ result }: { result: SeoResult }) {
   const topFixes = result.plan.slice(0, 5);
   const remaining = Math.round(result.plan.reduce((s, c) => s + (c.max - c.earned), 0));
   return (
-    <section aria-label="SEO score" className="rounded-xl border border-foreground/10 bg-surface p-4">
+    <section aria-label="SEO score" className="rounded-2xl border border-line bg-surface p-4">
       <div className="flex items-center gap-4">
         <Ring score={result.score} />
         <div className="min-w-0">
           <p className={`text-lg font-semibold leading-tight ${tone.text}`}>{result.grade}</p>
-          <p className="mt-1 text-xs text-foreground/60">
+          <p className="mt-1 text-xs text-muted">
             {result.score >= 100
               ? "Every on-page check passes."
               : `${result.plan.length} thing${result.plan.length === 1 ? "" : "s"} to fix for 100/100 (+${remaining} pts).`}
@@ -101,9 +101,9 @@ export function SeoPanel({ result }: { result: SeoResult }) {
           ["Int. links", result.stats.internalLinks],
           ["Ext. links", result.stats.externalLinks],
         ].map(([k, v]) => (
-          <div key={k as string} className="rounded-md bg-foreground/5 py-1.5">
+          <div key={k as string} className="rounded-xl bg-sunken py-1.5">
             <dd className="text-sm font-semibold">{v}</dd>
-            <dt className="text-foreground/55">{k}</dt>
+            <dt className="text-muted">{k}</dt>
           </div>
         ))}
       </dl>
@@ -111,7 +111,7 @@ export function SeoPanel({ result }: { result: SeoResult }) {
       {topFixes.length > 0 && (
         <div className="mt-4">
           <h3 className="text-sm font-semibold">Fix these first</h3>
-          <ol className="mt-1 divide-y divide-foreground/10">
+          <ol className="mt-1 divide-y divide-line">
             {topFixes.map((c) => (
               <Row key={c.id} check={c} open />
             ))}
@@ -127,13 +127,13 @@ export function SeoPanel({ result }: { result: SeoResult }) {
           const max = items.reduce((s, c) => s + c.max, 0);
           return (
             <div key={g} className="mt-3">
-              <p className="flex justify-between text-xs font-semibold text-foreground/70">
+              <p className="flex justify-between text-xs font-semibold text-muted">
                 <span>{g}</span>
                 <span>
                   {got}/{max}
                 </span>
               </p>
-              <ul className="divide-y divide-foreground/10">
+              <ul className="divide-y divide-line">
                 {items.map((c) => (
                   <Row key={c.id} check={c} />
                 ))}
@@ -143,7 +143,7 @@ export function SeoPanel({ result }: { result: SeoResult }) {
         })}
       </details>
 
-      <p className="mt-4 text-[11px] leading-relaxed text-foreground/50">
+      <p className="mt-4 text-[11px] leading-relaxed text-muted">
         This scores on-page readiness. A perfect score means nothing is left to fix on the page; where it
         ranks also depends on competition, backlinks and how trusted the site is.
       </p>

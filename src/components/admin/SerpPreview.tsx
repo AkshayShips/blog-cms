@@ -19,7 +19,7 @@ export function SerpPreview({
 }) {
   const host = origin.replace(/^https?:\/\//, "");
   return (
-    <div className="rounded-lg border border-foreground/10 bg-white p-4 text-left dark:bg-[#202124]">
+    <div className="rounded-xl border border-line bg-white p-4 text-left dark:bg-[#202124]">
       <p className="text-xs text-[#4d5156] dark:text-[#bdc1c6]">
         {SITE_NAME} <span className="opacity-70">· {host} › blog › {slug || "your-slug"}</span>
       </p>

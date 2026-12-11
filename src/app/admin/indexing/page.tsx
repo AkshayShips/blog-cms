@@ -36,7 +36,7 @@ export default async function IndexingPage(props: PageProps<"/admin/indexing">) 
       </p>
       <Flash ok={typeof sp.ok === "string" ? sp.ok : undefined} error={typeof sp.error === "string" ? sp.error : undefined} />
 
-      <section className="mb-8 rounded-xl border border-line bg-surface p-5">
+      <section className="mb-8 rounded-2xl border border-line bg-surface p-5">
         <h2 className="font-display text-xl">Setup</h2>
         <ol className="mt-3 space-y-2.5 text-sm">
           {steps.map((s, i) => (
@@ -49,7 +49,7 @@ export default async function IndexingPage(props: PageProps<"/admin/indexing">) 
         <p className="mt-4 text-xs text-muted">Steps marked ○ for Search Console cannot be checked from here, so they stay open until you do them.</p>
       </section>
 
-      <section className="mb-8 rounded-xl border border-line bg-surface p-5">
+      <section className="mb-8 rounded-2xl border border-line bg-surface p-5">
         <h2 className="font-display text-xl">Ping Bing (IndexNow)</h2>
         <div className="mt-3 flex flex-wrap items-end gap-3">
           <form action={submitAll}><button className={primaryBtn}>Send all published URLs</button></form>
@@ -62,7 +62,7 @@ export default async function IndexingPage(props: PageProps<"/admin/indexing">) 
         <p className="mt-3 text-xs text-muted">New and edited posts are sent automatically when you publish.</p>
       </section>
 
-      <section className="mb-8 rounded-xl border border-line bg-surface p-5">
+      <section className="mb-8 rounded-2xl border border-line bg-surface p-5">
         <h2 className="font-display text-xl">Check what is indexed</h2>
         <p className="mt-2 text-sm text-muted">
           <a className="text-accent underline" href={siteQuery} target="_blank" rel="noreferrer">Search site:{host} on Google</a>{" "}
@@ -72,7 +72,7 @@ export default async function IndexingPage(props: PageProps<"/admin/indexing">) 
 
       <section>
         <h2 className="mb-3 font-display text-xl">Recent submissions</h2>
-        <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface text-sm">
+        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface text-sm">
           {(log ?? []).map((l) => (
             <li key={l.id} className="flex flex-wrap justify-between gap-2 px-4 py-2">
               <span className="min-w-0 truncate">{l.url}</span>

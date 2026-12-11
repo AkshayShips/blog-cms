@@ -32,7 +32,7 @@ const IMAGE_TYPES: Record<string, string> = {
 };
 
 function Meter({ value, min, max, label }: { value: number; min: number; max: number; label: string }) {
-  const tone = value === 0 ? "text-foreground/50" : value >= min && value <= max ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400";
+  const tone = value === 0 ? "text-muted" : value >= min && value <= max ? "text-sage" : "text-foreground";
   return (
     <p className={`mt-1 text-xs ${tone}`}>
       {value} characters. {label}
@@ -221,10 +221,10 @@ export function PostForm({
       <div>
         <div className="mb-1 flex items-center justify-between">
           <label htmlFor="content" className="text-sm font-medium">
-            Content (Markdown) <span className="font-normal text-foreground/50">· {seo.stats.words} words</span>
+            Content (Markdown) <span className="font-normal text-muted">· {seo.stats.words} words</span>
           </label>
           <div className="flex items-center gap-3 text-sm">
-            <label className="cursor-pointer text-foreground/70 hover:text-foreground">
+            <label className="cursor-pointer text-muted hover:text-foreground">
               Insert image
               <input
                 type="file"
@@ -239,18 +239,18 @@ export function PostForm({
             <button
               type="button"
               onClick={() => setPreview((p) => !p)}
-              className="text-foreground/70 hover:text-foreground"
+              className="text-muted hover:text-foreground"
             >
               {preview ? "Edit" : "Preview"}
             </button>
           </div>
         </div>
         {preview ? (
-          <div className="min-h-[24rem] rounded-md border border-foreground/20 p-4">
+          <div className="min-h-[24rem] rounded-xl border border-line p-4">
             {form.content.trim() ? (
               <Markdown>{form.content}</Markdown>
             ) : (
-              <p className="text-foreground/50">Nothing to preview yet.</p>
+              <p className="text-muted">Nothing to preview yet.</p>
             )}
           </div>
         ) : (
@@ -358,12 +358,12 @@ export function PostForm({
           <img
             src={form.coverImageUrl}
             alt="Cover preview"
-            className="mt-3 max-h-48 rounded-md"
+            className="mt-3 max-h-48 rounded-xl"
           />
         )}
       </div>
 
-      <fieldset className="space-y-4 rounded-lg border border-foreground/10 p-4">
+      <fieldset className="space-y-4 rounded-xl border border-line p-4">
         <legend className="px-1 text-sm font-medium">Search engine (SEO)</legend>
         <SerpPreview
           title={form.seoTitle || form.title}
@@ -402,7 +402,7 @@ export function PostForm({
         </div>
       </fieldset>
 
-      <fieldset className="space-y-4 rounded-lg border border-foreground/10 p-4">
+      <fieldset className="space-y-4 rounded-xl border border-line p-4">
         <legend className="px-1 text-sm font-medium">Trust (health content)</legend>
         <div>
           <label htmlFor="reviewedBy" className={labelClass}>
@@ -443,14 +443,14 @@ export function PostForm({
         <p
           role={message.kind === "error" ? "alert" : "status"}
           className={
-            message.kind === "error" ? "text-sm text-red-600" : "text-sm text-green-700 dark:text-green-400"
+            message.kind === "error" ? "text-sm text-emergency" : "text-sm text-sage"
           }
         >
           {message.text}
         </p>
       )}
 
-      <div className="flex flex-wrap items-center gap-3 border-t border-foreground/10 pt-5">
+      <div className="flex flex-wrap items-center gap-3 border-t border-line pt-5">
         {isPublished ? (
           <>
             <button type="submit" disabled={busy} className={primaryBtn}>
@@ -480,13 +480,13 @@ export function PostForm({
             </button>
           </>
         )}
-        {uploading && <span className="text-sm text-foreground/60">Uploading image…</span>}
+        {uploading && <span className="text-sm text-muted">Uploading image…</span>}
         {form.id && isPublished && form.slug && (
           <a
             href={`/blog/${form.slug}`}
             target="_blank"
             rel="noreferrer"
-            className="ml-auto text-sm text-foreground/60 hover:underline"
+            className="ml-auto text-sm text-muted hover:underline"
           >
             View post ↗
           </a>
