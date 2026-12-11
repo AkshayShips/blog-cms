@@ -252,7 +252,6 @@ export default function Home() {
 function HeroArt() {
   return (
     <div className="hero-in relative" aria-hidden="true">
-      <div className="absolute -left-3 top-6 h-24 w-24 rounded-full bg-blush-soft" />
       <div className="relative grid grid-cols-2 gap-4">
         <div className="col-span-2 rounded-[2.5rem] bg-sky-soft p-6">
           <svg viewBox="0 0 480 300" className="h-auto w-full text-foreground" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
