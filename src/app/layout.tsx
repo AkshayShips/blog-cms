@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, Newsreader } from "next/font/google";
+import { Fraunces, Nunito } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ADSENSE_CLIENT, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 
-// Newsreader: warm editorial serif for headings and article text. Instrument Sans: body and interface.
-const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"], style: ["normal", "italic"] });
-const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"] });
+// Fraunces: a soft, friendly serif for headings. Nunito: rounded, easy-to-read body and interface text.
+const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], axes: ["SOFT", "opsz"] });
+const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   // Base for relative URLs in canonical and OpenGraph tags. Set
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${instrument.variable} h-full antialiased`}>
+    <html lang="en" className={`${fraunces.variable} ${nunito.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"

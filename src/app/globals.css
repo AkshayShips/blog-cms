@@ -1,23 +1,26 @@
 @import "tailwindcss";
 
-/* Palette: a warm "reading room". Paper background, warm ink, one clay accent,
-   sage for trust and "safe" states, and a deeper red used ONLY for emergencies
-   and toxic warnings so it never blends into the clay accent. Every text and
-   background pair below was checked for WCAG AA (4.5:1). */
+/* Palette: "park day". Misty mint paper, deep spruce ink, an ocean-teal accent,
+   and soft sun, sky and blush panels for the friendly pet feel. Red is used ONLY
+   for emergencies and toxic warnings. Text/background pairs checked for WCAG AA. */
 :root {
-  --background: #f5f1ea;
-  --foreground: #1f1c18;
-  --surface: #fbf9f5;
-  --sunken: #ede7dc;
-  --muted: #5f5a52;
-  --line: #e2dacb;
-  --accent: #a8431f;
-  --accent-soft: #f6e3da;
+  --background: #f1f7f3;
+  --foreground: #12332d;
+  --surface: #ffffff;
+  --sunken: #e1eee7;
+  --muted: #44625b;
+  --line: #cfe1d7;
+  --accent: #0b6b5d;
+  --accent-soft: #d2ebe2;
   --on-accent: #ffffff;
-  --sage: #4f6b4f;
-  --sage-soft: #e4ece1;
+  --sage: #2f7a3a;
+  --sage-soft: #dcefd9;
+  --sun: #f5b02e;
+  --sun-soft: #fff0c6;
+  --sky-soft: #d9ecf8;
+  --blush-soft: #ffe1d9;
   --emergency: #b3261e;
-  --emergency-soft: #fbe9e6;
+  --emergency-soft: #fde8e4;
 }
 
 @theme inline {
@@ -32,25 +35,33 @@
   --color-on-accent: var(--on-accent);
   --color-sage: var(--sage);
   --color-sage-soft: var(--sage-soft);
+  --color-sun: var(--sun);
+  --color-sun-soft: var(--sun-soft);
+  --color-sky-soft: var(--sky-soft);
+  --color-blush-soft: var(--blush-soft);
   --color-emergency: var(--emergency);
   --color-emergency-soft: var(--emergency-soft);
-  --font-sans: var(--font-instrument);
-  --font-display: var(--font-newsreader);
+  --font-sans: var(--font-nunito);
+  --font-display: var(--font-fraunces);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #1c1a17;
-    --foreground: #f0ebe2;
-    --surface: #25221e;
-    --sunken: #2d2a25;
-    --muted: #a39c90;
-    --line: #38342d;
-    --accent: #e58b66;
-    --accent-soft: #3a2a22;
-    --on-accent: #1c1a17;
-    --sage: #9dbb9d;
-    --sage-soft: #26302a;
+    --background: #0e1f1c;
+    --foreground: #e8f3ee;
+    --surface: #152b27;
+    --sunken: #1b3530;
+    --muted: #9fbdb3;
+    --line: #27443d;
+    --accent: #5fd0bb;
+    --accent-soft: #1d3e38;
+    --on-accent: #0e1f1c;
+    --sage: #9bd49a;
+    --sage-soft: #1f3a27;
+    --sun: #f5b02e;
+    --sun-soft: #3d3216;
+    --sky-soft: #1a3347;
+    --blush-soft: #402722;
     --emergency: #f28b82;
     --emergency-soft: #3a2220;
   }
@@ -59,7 +70,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-instrument), system-ui, sans-serif;
+  font-family: var(--font-nunito), system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.65;
 }
@@ -68,9 +79,9 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -119,9 +130,9 @@ details > summary::-webkit-details-marker {
 /* Styles for rendered markdown post bodies (see components/Markdown.tsx).
    Colors derive from the foreground color, so dark mode works automatically. */
 .post-content {
-  font-family: var(--font-newsreader), Georgia, serif;
+  font-family: var(--font-nunito), system-ui, sans-serif;
   font-size: 1.1875rem;
-  line-height: 1.75;
+  line-height: 1.8;
 }
 .post-content > * + * {
   margin-top: 1.25em;
@@ -130,7 +141,7 @@ details > summary::-webkit-details-marker {
 .post-content h2,
 .post-content h3,
 .post-content h4 {
-  font-family: var(--font-newsreader), Georgia, serif;
+  font-family: var(--font-fraunces), Georgia, serif;
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -170,7 +181,7 @@ details > summary::-webkit-details-marker {
   border-left: 3px solid var(--accent);
   background: var(--sunken);
   padding: 0.9em 1.1em;
-  border-radius: 0 0.75rem 0.75rem 0;
+  border-radius: 0 1.25rem 1.25rem 0;
   font-style: normal;
   color: var(--foreground);
 }
@@ -194,7 +205,7 @@ details > summary::-webkit-details-marker {
 .post-content img {
   max-width: 100%;
   height: auto;
-  border-radius: 0.75rem;
+  border-radius: 1.25rem;
 }
 .post-content hr {
   border: 0;

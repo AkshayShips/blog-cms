@@ -12,6 +12,7 @@ import {
   Bug,
   ClipboardCheck,
   Heart,
+  PawPrint,
   Phone,
   ShieldCheck,
   Smile,
@@ -23,6 +24,7 @@ import {
   Baby,
 } from "lucide-react";
 import { CoverArt } from "@/components/CoverArt";
+import { NewsletterForm } from "@/components/NewsletterForm";
 import { Faq, type FaqItem } from "@/components/Faq";
 import { SetupNotice } from "@/components/SetupNotice";
 import { formatDate } from "@/lib/format";
@@ -93,31 +95,31 @@ export default function Home() {
 
       {/* Hero */}
       <section className="border-b border-line">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-14 md:grid-cols-[1.1fr_1fr] md:py-24">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-12 md:grid-cols-[1.1fr_1fr] md:py-20">
           <div className="hero-in">
-            <h1 className="text-[clamp(2.5rem,6vw,4.25rem)] font-medium leading-[1.05]">
-              Know what&apos;s normal. Know when to call the vet.
+            <h1 className="text-[clamp(2.5rem,6vw,4.25rem)] leading-[1.05]">
+              Happy, healthy pets start with clear answers.
             </h1>
             <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted">
-              Clear answers on vaccines, food, dental care, parasites and behavior for dog and cat owners, based on
-              veterinary guidelines.
+              Vet-guideline-based guides on vaccines, food, dental care, parasites and behavior for dog and cat owners.
+              Know what&apos;s normal, and when to call the vet.
             </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/dogs" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-7 font-semibold text-on-accent hover:brightness-110">
+                Dog guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link href="/cats" className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-accent px-7 font-semibold text-accent hover:bg-accent-soft">
+                Cat guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
             <Link
               href="/resources/toxic-foods"
-              className="mt-8 flex min-h-14 max-w-lg items-center gap-3 rounded-full border border-line bg-surface px-5 text-muted hover:border-accent"
+              className="mt-6 flex min-h-14 max-w-lg items-center gap-3 rounded-full border border-line bg-surface px-5 text-muted hover:border-accent"
             >
               <Search className="h-5 w-5 shrink-0" aria-hidden="true" />
               <span className="flex-1">Is chocolate safe for my dog?</span>
-              <span className="rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-on-accent">Check</span>
+              <span className="rounded-full bg-sun px-4 py-1.5 text-sm font-semibold text-[#12332d]">Check</span>
             </Link>
-            <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem]">
-              <Link href="/dogs" className="inline-flex min-h-11 items-center gap-1.5 text-accent underline-offset-4 hover:underline">
-                Dog health guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link href="/cats" className="inline-flex min-h-11 items-center gap-1.5 text-accent underline-offset-4 hover:underline">
-                Cat health guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </p>
           </div>
           <HeroArt />
         </div>
@@ -136,10 +138,10 @@ export default function Home() {
         </Suspense>
 
         {/* Emergency */}
-        <section aria-labelledby="emergency-heading" className="mt-20 rounded-3xl border border-emergency/30 bg-emergency-soft p-6 sm:p-10">
+        <section aria-labelledby="emergency-heading" className="mt-20 rounded-[2rem] border border-emergency/30 bg-emergency-soft p-6 sm:p-10">
           <div className="grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-center">
             <div>
-              <h2 id="emergency-heading" className="flex items-center gap-3 text-3xl font-medium">
+              <h2 id="emergency-heading" className="flex items-center gap-3 text-3xl">
                 <TriangleAlert className="h-7 w-7 text-emergency" aria-hidden="true" />
                 Is it an emergency?
               </h2>
@@ -172,7 +174,7 @@ export default function Home() {
 
         {/* Resources */}
         <section aria-labelledby="tools-heading" className="mt-20">
-          <h2 id="tools-heading" className="text-3xl font-medium sm:text-4xl">Free quick-reference tools</h2>
+          <h2 id="tools-heading" className="text-3xl sm:text-4xl">Free quick-reference tools</h2>
           <p className="mt-2 max-w-2xl text-muted">Fast checks you can use in the moment. Always confirm with your vet.</p>
           <div className="mt-8 grid gap-x-10 gap-y-2 md:grid-cols-2">
             <Link href="/resources/toxic-foods" className="group border-t border-line py-6">
@@ -191,8 +193,8 @@ export default function Home() {
         </section>
 
         {/* How we work */}
-        <section aria-labelledby="trust-heading" className="mt-20 rounded-3xl bg-sage-soft p-6 sm:p-10">
-          <h2 id="trust-heading" className="text-3xl font-medium sm:text-4xl">How we keep guides trustworthy</h2>
+        <section aria-labelledby="trust-heading" className="mt-20 rounded-[2rem] bg-sage-soft p-6 sm:p-10">
+          <h2 id="trust-heading" className="text-3xl sm:text-4xl">How we keep guides trustworthy</h2>
           <div className="mt-8 grid gap-8 md:grid-cols-3">
             {[
               { icon: ClipboardCheck, title: "Primary sources", text: "Claims are checked against veterinary association guidelines, university veterinary centers and published research, and linked at the end of each article." },
@@ -213,15 +215,24 @@ export default function Home() {
 
         {/* FAQ */}
         <section aria-labelledby="faq-heading" className="mt-20">
-          <h2 id="faq-heading" className="text-3xl font-medium sm:text-4xl">Frequently asked questions</h2>
+          <h2 id="faq-heading" className="text-3xl sm:text-4xl">Frequently asked questions</h2>
           <div className="mt-8 max-w-3xl">
             <Faq items={FAQ} />
           </div>
         </section>
 
+        {/* Newsletter */}
+        <section aria-labelledby="news-heading" className="mt-20 grid items-center gap-6 rounded-[2rem] bg-accent-soft p-8 sm:p-12 md:grid-cols-2">
+          <div>
+            <h2 id="news-heading" className="text-3xl sm:text-4xl">New guides, straight to your inbox</h2>
+            <p className="mt-3 text-muted">A short email when we publish something worth reading. No spam, unsubscribe any time.</p>
+          </div>
+          <NewsletterForm source="home" />
+        </section>
+
         {/* Reader questions and RSS */}
-        <section className="mt-20 rounded-3xl bg-sunken p-8 sm:p-12">
-          <h2 className="max-w-xl text-3xl font-medium sm:text-4xl">Is there a question we haven&apos;t answered yet?</h2>
+        <section className="mt-20 rounded-[2rem] bg-sunken p-8 sm:p-12">
+          <h2 className="max-w-xl text-3xl sm:text-4xl">Is there a question we haven&apos;t answered yet?</h2>
           <p className="mt-3 max-w-xl text-muted">Tell us what you want to know about your dog or cat. Reader questions decide what we write next.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/contact" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-6 font-medium text-on-accent hover:brightness-110">
@@ -237,33 +248,39 @@ export default function Home() {
   );
 }
 
-/* Hand-drawn style line art: a dog and a cat in ink, with one clay accent each. */
+/* Colour-blocked illustration: a dog on a sun-yellow disc, a cat on a sky-blue tile. */
 function HeroArt() {
   return (
-    <div className="hero-in rounded-[2rem] bg-sunken p-6 sm:p-10" aria-hidden="true">
-      <svg viewBox="0 0 480 420" className="h-auto w-full text-foreground" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M24 400H456" />
-        {/* dog */}
-        <path d="M80 300C70 350 68 380 68 400M220 300C230 350 232 380 232 400" />
-        <ellipse cx="150" cy="238" rx="78" ry="74" />
-        <path d="M84 196C52 204 40 266 66 298C84 294 92 258 96 222" />
-        <path d="M216 196C248 204 260 266 234 298C216 294 208 258 204 222" />
-        <circle cx="122" cy="226" r="4.5" fill="currentColor" stroke="none" />
-        <circle cx="178" cy="226" r="4.5" fill="currentColor" stroke="none" />
-        <ellipse cx="150" cy="262" rx="32" ry="24" />
-        <ellipse cx="150" cy="250" rx="11" ry="8" fill="var(--accent)" stroke="none" />
-        <path d="M150 258V272M150 272C142 282 130 282 125 274M150 272C158 282 170 282 175 274" />
-        <path d="M150 300V318" stroke="var(--accent)" />
-        <circle cx="150" cy="330" r="12" stroke="var(--accent)" />
-        {/* cat */}
-        <path d="M296 296C288 346 288 380 288 400M412 296C420 346 420 380 420 400" />
-        <ellipse cx="354" cy="262" rx="70" ry="60" />
-        <path d="M296 226L290 166L336 202M412 226L418 166L372 202" />
-        <path d="M328 254Q336 246 344 254M364 254Q372 246 380 254" />
-        <path d="M347 272H361L354 281Z" fill="var(--accent)" stroke="var(--accent)" />
-        <path d="M354 281V288M354 288C348 294 340 292 337 288M354 288C360 294 368 292 371 288" />
-        <path d="M304 276L262 268M304 286L264 290M404 276L446 268M404 286L444 290" />
-      </svg>
+    <div className="hero-in relative" aria-hidden="true">
+      <div className="absolute -left-3 top-6 h-24 w-24 rounded-full bg-blush-soft" />
+      <div className="relative grid grid-cols-2 gap-4">
+        <div className="col-span-2 rounded-[2.5rem] bg-sky-soft p-6">
+          <svg viewBox="0 0 480 300" className="h-auto w-full text-foreground" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="150" cy="150" r="130" fill="var(--sun)" stroke="none" />
+            <path d="M24 280H456" />
+            {/* dog */}
+            <ellipse cx="150" cy="150" rx="70" ry="66" fill="var(--surface)" />
+            <path d="M92 108C62 116 52 176 76 206C92 202 98 170 102 134" fill="var(--surface)" />
+            <path d="M208 108C238 116 248 176 224 206C208 202 202 170 198 134" fill="var(--surface)" />
+            <circle cx="126" cy="140" r="5" fill="currentColor" stroke="none" />
+            <circle cx="174" cy="140" r="5" fill="currentColor" stroke="none" />
+            <ellipse cx="150" cy="172" rx="28" ry="21" fill="var(--surface)" />
+            <ellipse cx="150" cy="162" rx="10" ry="7" fill="currentColor" stroke="none" />
+            <path d="M150 168V180M150 180C143 189 133 189 128 182M150 180C157 189 167 189 172 182" />
+            <path d="M150 214V228" stroke="var(--accent)" />
+            <circle cx="150" cy="240" r="11" stroke="var(--accent)" fill="var(--sun-soft)" />
+            {/* cat */}
+            <ellipse cx="354" cy="190" rx="68" ry="58" fill="var(--surface)" />
+            <path d="M298 156L292 100L336 132M410 156L416 100L372 132" fill="var(--surface)" />
+            <path d="M330 182Q338 174 346 182M362 182Q370 174 378 182" />
+            <path d="M347 200H361L354 209Z" fill="var(--emergency)" stroke="var(--emergency)" />
+            <path d="M354 209V216M354 216C348 222 340 220 337 216M354 216C360 222 368 220 371 216" />
+            <path d="M306 204L266 196M306 214L268 218M402 204L442 196M402 214L440 218" />
+          </svg>
+        </div>
+        <div className="rounded-[2rem] bg-sun-soft p-5 text-sm font-semibold">Sources linked in every guide</div>
+        <div className="rounded-[2rem] bg-blush-soft p-5 text-sm font-semibold">Emergency signs, in plain words</div>
+      </div>
     </div>
   );
 }
@@ -287,7 +304,7 @@ async function HomeContent() {
     <>
       {featured ? (
         <section id="latest" aria-labelledby="latest-heading" className="mt-20 scroll-mt-20">
-          <h2 id="latest-heading" className="text-3xl font-medium sm:text-4xl">Latest guides</h2>
+          <h2 id="latest-heading" className="text-3xl sm:text-4xl">Latest guides</h2>
           <article className="group relative mt-8 grid gap-8 md:grid-cols-[1.1fr_1fr] md:items-center">
             <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-accent-soft">
               {featured.cover_image_url ? (
@@ -350,7 +367,7 @@ async function HomeContent() {
       {hubs}
 
       <section aria-labelledby="topics-heading" className="mt-20">
-        <h2 id="topics-heading" className="text-3xl font-medium sm:text-4xl">Browse by topic</h2>
+        <h2 id="topics-heading" className="text-3xl sm:text-4xl">Browse by topic</h2>
         <ul className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {TOPICS.map(({ slug, label, icon: Icon, blurb }) => {
             const live = withPosts.has(slug);
@@ -381,23 +398,24 @@ async function HomeContent() {
   );
 }
 
-/* Two large soft panels: the main entry points for each pet. */
+/* Two large colour-blocked panels: the main entry points for each pet. */
 function Hubs() {
   const panels = [
-    { href: "/dogs", name: "Dogs", tint: "bg-accent-soft", ink: "text-accent", items: ["Vaccines and puppy shots", "Fleas, ticks and worms", "Foods dogs must not eat"] },
-    { href: "/cats", name: "Cats", tint: "bg-sage-soft", ink: "text-sage", items: ["Dental care and bad breath", "Fleas and parasite control", "Plants and foods toxic to cats"] },
+    { href: "/dogs", name: "Dogs", tint: "bg-sun-soft", items: ["Vaccines and puppy shots", "Fleas, ticks and worms", "Foods dogs must not eat"] },
+    { href: "/cats", name: "Cats", tint: "bg-sky-soft", items: ["Dental care and bad breath", "Fleas and parasite control", "Plants and foods toxic to cats"] },
   ];
   return (
     <section aria-label="Choose your pet" className="mt-20 grid gap-5 md:grid-cols-2">
       {panels.map((p) => (
-        <Link key={p.href} href={p.href} className={`group rounded-3xl ${p.tint} p-8 sm:p-10`}>
-          <h2 className="text-4xl font-medium">{p.name}</h2>
-          <ul className="mt-4 space-y-1.5 text-foreground/80">
+        <Link key={p.href} href={p.href} className={`group relative overflow-hidden rounded-[2rem] ${p.tint} p-8 sm:p-10`}>
+          <PawPrint className="absolute -bottom-6 -right-4 h-40 w-40 rotate-[-14deg] text-foreground/10" strokeWidth={1.25} aria-hidden="true" />
+          <h2 className="text-4xl">{p.name}</h2>
+          <ul className="relative mt-4 space-y-1.5 text-foreground/85">
             {p.items.map((i) => (
               <li key={i}>{i}</li>
             ))}
           </ul>
-          <span className={`mt-6 inline-flex items-center gap-1.5 font-medium ${p.ink}`}>
+          <span className="relative mt-6 inline-flex items-center gap-1.5 rounded-full bg-surface px-5 py-2 font-semibold text-accent">
             All {p.name.toLowerCase().slice(0, -1)} health guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </span>
         </Link>

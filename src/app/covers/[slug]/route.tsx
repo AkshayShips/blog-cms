@@ -6,15 +6,15 @@ import { ImageResponse } from "next/og";
 import { getPostBySlug } from "@/lib/posts";
 import { SITE_NAME } from "@/lib/site";
 
-const PAPER = "#f5f1ea";
-const INK = "#1f1c18";
-const CLAY = "#a8431f";
-const MUTED = "#5f5a52";
+const PAPER = "#fff0c6";
+const INK = "#12332d";
+const CLAY = "#0b6b5d";
+const MUTED = "#44625b";
 
 async function loadSerif(text: string): Promise<ArrayBuffer | null> {
   try {
     const css = await fetch(
-      `https://fonts.googleapis.com/css2?family=Newsreader:wght@500&text=${encodeURIComponent(text)}`,
+      `https://fonts.googleapis.com/css2?family=Fraunces:wght@600&text=${encodeURIComponent(text)}`,
     ).then((r) => r.text());
     const url = /src: url\((.+?)\) format\('(?:opentype|truetype)'\)/.exec(css)?.[1];
     if (!url) return null;
@@ -61,14 +61,14 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: PAPER, padding: "72px 80px" }}>
         <div style={{ display: "flex", width: 96, height: 10, background: CLAY, borderRadius: 5 }} />
         {showTitle ? (
-          <div style={{ display: "flex", fontFamily: "Newsreader", fontSize: size, lineHeight: 1.12, color: INK, maxWidth: 980 }}>{title}</div>
+          <div style={{ display: "flex", fontFamily: "Fraunces", fontSize: size, lineHeight: 1.12, color: INK, maxWidth: 980 }}>{title}</div>
         ) : (
           <div style={{ display: "flex" }} />
         )}
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <Paw size={52} />
           {font ? (
-            <div style={{ display: "flex", fontFamily: "Newsreader", fontSize: 40, color: MUTED }}>{SITE_NAME}</div>
+            <div style={{ display: "flex", fontFamily: "Fraunces", fontSize: 40, color: MUTED }}>{SITE_NAME}</div>
           ) : (
             <div style={{ display: "flex", fontSize: 36, color: MUTED }}>{SITE_NAME}</div>
           )}
@@ -78,7 +78,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }
     {
       width: 1200,
       height: 630,
-      fonts: font ? [{ name: "Newsreader", data: font, weight: 500, style: "normal" }] : undefined,
+      fonts: font ? [{ name: "Fraunces", data: font, weight: 600, style: "normal" }] : undefined,
       headers: { "Cache-Control": "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=86400" },
     },
   );
