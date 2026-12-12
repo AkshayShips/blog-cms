@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Geist } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans, Newsreader } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ADSENSE_CLIENT, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 
-// Bricolage Grotesque: characterful display face for headings. Geist: clean UI and body text.
+// Bricolage Grotesque: characterful display face for headings. DM Sans: body and UI. Newsreader italic: the serif phrase in headlines.
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
-const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
+const dm = DM_Sans({ variable: "--font-dm", subsets: ["latin"] });
+const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"], style: ["italic"], weight: ["400"] });
 
 export const metadata: Metadata = {
   // Base for relative URLs in canonical and OpenGraph tags. Set
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${geist.variable} h-full antialiased`}>
+    <html lang="en" className={`${bricolage.variable} ${dm.variable} ${newsreader.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"

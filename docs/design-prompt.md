@@ -76,3 +76,13 @@ Flat shapes, two-tone shading, no outlines, friendly simple faces.
 
 Updated tokens, fonts, header, hero, bento grid, mascot components, 404 and empty
 states, `DESIGN.md`, then screenshots at 1280px and 390px in light and dark.
+
+
+## Update (Dec 12 2026): owner-chosen direction
+
+The owner rejected green, purple and a blue accent, and supplied reference screenshots:
+white page, deep green-black ink (#10201a), near-black rounded-xl buttons, pastel colour-block
+cards (honey, mint, sky, peach, teal, rose, lime) with white icon tiles, count pills and arrow
+buttons, a pale mint trust panel, a deep forest band with amber check bullets, a honey band,
+Bricolage Grotesque headlines with an italic serif second phrase (Newsreader), DM Sans body.
+`DESIGN.md` is the authoritative spec; earlier palette values above are superseded.

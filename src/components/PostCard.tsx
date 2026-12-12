@@ -7,7 +7,7 @@ import type { PostSummary } from "@/lib/types";
 
 export function PostCard({ post }: { post: PostSummary }) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-accent">
+    <article className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-surface transition-colors hover:border-foreground">
       <div className="m-3 mb-0 aspect-[16/9] overflow-hidden rounded-xl bg-accent-soft">
         {post.cover_image_url ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -25,7 +25,7 @@ export function PostCard({ post }: { post: PostSummary }) {
         {post.categories && (
           <Link
             href={`/category/${post.categories.slug}`}
-            className="relative z-10 w-fit rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent hover:brightness-95"
+            className="relative z-10 w-fit rounded-full bg-mint px-3 py-1 text-sm font-medium text-[#10201a] hover:brightness-95"
           >
             {post.categories.name}
           </Link>

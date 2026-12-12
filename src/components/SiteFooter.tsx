@@ -39,11 +39,11 @@ const cols: { title: string; links: [string, string][] }[] = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-line">
+    <footer id="newsletter" className="mt-24 border-t border-line">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_repeat(4,1fr)]">
         <div>
           <p className="flex items-center gap-2.5 font-display text-xl font-bold tracking-tight">
-            <span className="grid h-8 w-8 place-items-center rounded-xl bg-accent text-on-accent">
+            <span className="grid h-8 w-8 place-items-center rounded-xl bg-forest text-on-forest">
               <PawPrint className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
             </span>
             {SITE_NAME}

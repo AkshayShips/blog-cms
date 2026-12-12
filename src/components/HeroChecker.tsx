@@ -36,7 +36,7 @@ export function HeroChecker() {
         <div className="p-5 sm:p-7">
           <p className="font-display text-xl">Can my pet eat this?</p>
           <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-            <div role="tablist" aria-label="Choose your pet" className="grid shrink-0 grid-cols-2 gap-1 rounded-full bg-sunken p-1 sm:w-48">
+            <div role="tablist" aria-label="Choose your pet" className="grid shrink-0 grid-cols-2 gap-1 rounded-xl bg-sunken p-1 sm:w-48">
               {(["dogs", "cats"] as const).map((p) => (
                 <button
                   key={p}
@@ -44,7 +44,7 @@ export function HeroChecker() {
                   role="tab"
                   aria-selected={pet === p}
                   onClick={() => setPet(p)}
-                  className={`min-h-10 rounded-full text-sm font-semibold ${pet === p ? "bg-surface text-accent" : "text-muted hover:text-foreground"}`}
+                  className={`min-h-10 rounded-lg text-sm font-semibold ${pet === p ? "bg-accent text-on-accent" : "text-muted hover:text-foreground"}`}
                 >
                   {p === "dogs" ? "Dog" : "Cat"}
                 </button>
@@ -57,7 +57,7 @@ export function HeroChecker() {
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Try chocolate, grapes, lilies…"
-                className="min-h-11 w-full rounded-full border border-edge bg-surface pl-10 pr-4 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/25"
+                className="min-h-11 w-full rounded-xl border border-edge bg-surface pl-10 pr-4 text-sm outline-none focus:border-foreground focus:ring-2 focus:ring-foreground/15"
               />
             </label>
           </div>
@@ -69,7 +69,7 @@ export function HeroChecker() {
                   <>
                     <span>Popular:</span>
                     {SUGGESTIONS.map((s) => (
-                      <button key={s} type="button" onClick={() => setQ(s)} className="min-h-9 rounded-full bg-accent-soft px-3.5 font-medium text-accent hover:brightness-95">
+                      <button key={s} type="button" onClick={() => setQ(s)} className="min-h-9 rounded-full bg-mist px-3.5 font-medium text-forest hover:brightness-95">
                         {s}
                       </button>
                     ))}
@@ -82,7 +82,7 @@ export function HeroChecker() {
                   <li key={r.name} className={`rounded-2xl p-4 text-left ${r.level === "Dangerous" ? "bg-emergency-soft" : "bg-sun-soft"}`}>
                     <p className="flex items-center justify-between gap-3 font-semibold">
                       <span className="min-w-0 truncate">{r.name.split(" (")[0]}</span>
-                      <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${r.level === "Dangerous" ? "bg-emergency text-on-accent" : "bg-sun text-foreground"}`}>
+                      <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${r.level === "Dangerous" ? "bg-emergency text-white" : "bg-sun text-[#10201a]"}`}>
                         {r.level === "Dangerous" ? "Dangerous" : "Risky"}
                       </span>
                     </p>
@@ -93,7 +93,7 @@ export function HeroChecker() {
             )}
           </div>
 
-          <Link href="/resources/toxic-foods" className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+          <Link href="/resources/toxic-foods" className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-forest hover:underline">
             Open the full checker <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

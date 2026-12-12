@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Menu, PawPrint, X } from "lucide-react";
+import { Mail, Menu, PawPrint, X } from "lucide-react";
 import { SITE_NAME } from "@/lib/site";
 
-const link = "rounded-full px-3.5 py-2 text-[0.95rem] text-muted hover:bg-sunken hover:text-foreground";
+const link = "rounded-xl px-3.5 py-2 text-[0.95rem] font-medium hover:bg-sunken";
 
 const NAV = [
   { href: "/dogs", label: "Dogs" },
@@ -14,10 +14,10 @@ const NAV = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link href="/" className="flex items-center gap-2.5 font-display text-xl font-bold tracking-tight">
-          <span className="grid h-8 w-8 place-items-center rounded-xl bg-accent text-on-accent">
+          <span className="grid h-8 w-8 place-items-center rounded-xl bg-forest text-on-forest">
             <PawPrint className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
           </span>
           {SITE_NAME}
@@ -32,10 +32,11 @@ export function SiteHeader() {
         </nav>
 
         <Link
-          href="/resources/toxic-foods"
-          className="hidden rounded-full bg-accent px-5 py-2.5 text-[0.95rem] font-medium text-on-accent font-semibold hover:brightness-110 lg:inline-flex"
+          href="/#newsletter"
+          className="hidden min-h-11 items-center gap-2 rounded-xl bg-accent px-5 text-[0.95rem] font-semibold text-on-accent hover:opacity-90 lg:inline-flex"
         >
-          Toxic food checker
+          <Mail className="h-4 w-4" aria-hidden="true" />
+          Get new guides
         </Link>
 
         {/* Mobile menu: native <details>, opens as a full-width sheet under the bar. */}
@@ -58,10 +59,11 @@ export function SiteHeader() {
               </Link>
             ))}
             <Link
-              href="/resources/toxic-foods"
-              className="mt-4 flex min-h-11 items-center justify-center rounded-full bg-accent px-5 font-medium text-on-accent"
+              href="/#newsletter"
+              className="mt-4 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-5 font-semibold text-on-accent"
             >
-              Toxic food checker
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              Get new guides
             </Link>
           </nav>
         </details>

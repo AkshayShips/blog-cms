@@ -16,11 +16,11 @@ export function NewsletterForm({ source = "footer" }: { source?: string }) {
           required
           autoComplete="email"
           placeholder="you@example.com"
-          className="min-h-11 w-full rounded-full border border-edge bg-surface px-4 text-sm outline-none focus:border-accent"
+          className="min-h-11 w-full rounded-xl border border-edge bg-surface px-4 text-sm outline-none focus:border-foreground focus:ring-2 focus:ring-foreground/15"
         />
         <input type="hidden" name="source" value={source} />
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-        <button disabled={pending} className="min-h-11 shrink-0 rounded-full bg-accent px-5 text-sm font-medium text-on-accent hover:brightness-110 disabled:opacity-60">
+        <button disabled={pending} className="min-h-11 shrink-0 rounded-xl bg-accent px-5 text-sm font-semibold text-on-accent hover:opacity-90 disabled:opacity-60">
           {pending ? "Joining…" : "Join"}
         </button>
       </div>
