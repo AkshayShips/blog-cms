@@ -346,18 +346,18 @@ async function HomeContent() {
 function Hubs() {
   return (
     <section aria-label="Start here" className="mt-20 grid gap-4 md:grid-cols-6">
-      <Link href="/dogs" className="group relative min-h-64 overflow-hidden rounded-3xl bg-sun-soft p-7 md:col-span-3">
+      <Link href="/dogs" className="group relative min-h-64 overflow-hidden rounded-3xl border border-line bg-surface p-7 hover:border-accent md:col-span-3">
         <h2 className="text-3xl">Dogs</h2>
         <p className="mt-2 max-w-[16rem] text-foreground/85">Vaccines, parasites, training and the foods dogs must not eat.</p>
-        <span className="relative mt-5 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-surface px-5 font-semibold text-accent">
+        <span className="relative mt-5 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-accent-soft px-5 font-semibold text-accent">
           Dog health guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </span>
         <Biscuit pose="idle" className="absolute -bottom-3 -right-2 w-40 sm:w-48" />
       </Link>
-      <Link href="/cats" className="group relative min-h-64 overflow-hidden rounded-3xl bg-sky-soft p-7 md:col-span-3">
+      <Link href="/cats" className="group relative min-h-64 overflow-hidden rounded-3xl border border-line bg-surface p-7 hover:border-accent md:col-span-3">
         <h2 className="text-3xl">Cats</h2>
         <p className="mt-2 max-w-[16rem] text-foreground/85">Dental care, litter habits, senior comfort and plants toxic to cats.</p>
-        <span className="relative mt-5 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-surface px-5 font-semibold text-accent">
+        <span className="relative mt-5 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-accent-soft px-5 font-semibold text-accent">
           Cat health guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </span>
         <Miso pose="idle" className="absolute -bottom-3 -right-2 w-40 sm:w-48" />

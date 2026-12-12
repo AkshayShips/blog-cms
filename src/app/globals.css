@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
-/* Palette: "clean light SaaS". One sky-blue accent on a bright near-white base,
+/* Palette: "clean light SaaS". One sky-blue accent on a warm near-white base,
    warm pet tints for panels, red only for danger. Contrast pairs checked for AA
    (white on accent 5.3:1, muted on background 5.4:1, edge on white 3.0:1). */
 :root {
-  --background: #f8fbfe;
+  --background: #fcfbf8;
   --foreground: #0f2535;
   --surface: #ffffff;
-  --sunken: #eef4f9;
+  --sunken: #f5f2ec;
   --muted: #506a80;
-  --line: #e0eaf2;
-  --edge: #7f98ab;
+  --line: #e9e5dd;
+  --edge: #7f8f9b;
   --accent: #0b6fb8;
   --accent-soft: #e3f2fc;
   --on-accent: #ffffff;

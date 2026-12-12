@@ -7,7 +7,7 @@ The reusable prompt behind this direction is `docs/design-prompt.md`.
 
 ## Personality
 
-Clean, modern, trustworthy: a polished SaaS product for pet owners. Near-white
+Clean, modern, trustworthy: a polished SaaS product for pet owners. Warm near-white
 canvas, one light sky-blue accent, soft colour tints for pets, generous space. Two
 mascots (Biscuit the dog, Miso the cat) give it warmth. Green is NOT a theme
 colour. One bold moment per page (the hero with the live checker), the rest quiet.
@@ -19,19 +19,19 @@ CSS variables in `src/app/globals.css`, exposed to Tailwind as `bg-*`, `text-*`,
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `background` | #f8fbfe | #0b1620 | Page |
+| `background` | #fcfbf8 | #0b1620 | Page |
 | `surface` | #ffffff | #112130 | Cards, inputs |
-| `sunken` | #eef4f9 | #172a3b | Hover fills, quiet panels |
+| `sunken` | #f5f2ec | #172a3b | Hover fills, quiet panels |
 | `foreground` | #0f2535 | #e8f1f8 | Text, headings |
 | `muted` | #506a80 | #9bb2c4 | Secondary text |
-| `line` | #e0eaf2 | #223a4e | Dividers, card borders |
-| `edge` | #7f98ab | #5d7b93 | Form control borders (3:1) |
+| `line` | #e9e5dd | #223a4e | Dividers, card borders |
+| `edge` | #7f8f9b | #5d7b93 | Form control borders (3:1) |
 | `accent` | #0b6fb8 | #7cc4f2 | Links, primary buttons, active nav (sky blue) |
 | `accent-soft` | #e3f2fc | #14354d | Tinted accent backgrounds, chips |
 | `on-accent` | #ffffff | #0b1620 | Text on `accent` |
 | `sage` / `sage-soft` | #1f7a4d / #e1f5ea | | Success status only |
-| `sun` / `sun-soft` | #f6b84b / #fff1cf | | Dog tint, warnings |
-| `sky-soft` | #dff0fb | | Cat tint |
+| `sun` / `sun-soft` | #f6b84b / #fff1cf | | Warnings, cover fallbacks |
+| `sky-soft` | #dff0fb | | Calm blue block (cover fallbacks) |
 | `blush-soft` | #ffe9e1 | | Decorative tint |
 | `emergency` / `emergency-soft` | #c0262d / #ffeceb | | Emergencies, toxic warnings, errors ONLY |
 
@@ -69,7 +69,7 @@ Admin classes in `src/components/admin/ui.ts`: `primaryBtn`, `secondaryBtn`, `da
 
 Public patterns
 - CTA: pill, `bg-accent text-on-accent`, min height 48px, `font-semibold`. Secondary: `border border-edge bg-surface`.
-- Bento tiles: dogs `bg-sun-soft`, cats `bg-sky-soft`, tools `bg-surface` + `border-line`, emergency `bg-emergency-soft` + `border-emergency/30`, newsletter `bg-accent-soft`, trust `bg-sunken`.
+- Bento tiles: dogs and cats `bg-surface` + `border-line` (the mascots carry the colour), tools `bg-surface` + `border-line`, emergency `bg-emergency-soft` + `border-emergency/30`, newsletter `bg-accent-soft`, trust `bg-sunken`.
 - Cover fallbacks (`CoverArt`) rotate `sun-soft`, `sky-soft`, `blush-soft`, `accent-soft`.
 
 Admin layout
