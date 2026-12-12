@@ -28,10 +28,10 @@ export function HeroChecker() {
       <Biscuit pose={dogPose} className="absolute -top-[5.2rem] left-3 w-32 sm:left-8 sm:w-40" />
       <Miso pose={catPose} className="absolute -top-[5.2rem] right-3 w-32 sm:right-8 sm:w-40" />
       <div className="relative rounded-3xl border border-line bg-surface shadow-elev">
-        <div className="flex items-center gap-2 border-b border-line px-5 py-3.5" aria-hidden="true">
-          <span className="h-3 w-3 rounded-full bg-line" />
-          <span className="h-3 w-3 rounded-full bg-line" />
-          <span className="h-3 w-3 rounded-full bg-line" />
+        <div className="flex items-center gap-2 rounded-t-3xl border-b border-line bg-rose/40 px-5 py-3.5" aria-hidden="true">
+          <span className="h-3 w-3 rounded-full bg-rose" />
+          <span className="h-3 w-3 rounded-full bg-honey" />
+          <span className="h-3 w-3 rounded-full bg-mint" />
         </div>
         <div className="p-5 sm:p-7">
           <p className="font-display text-xl">Can my pet eat this?</p>

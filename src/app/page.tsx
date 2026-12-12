@@ -72,6 +72,29 @@ const FAQ: FaqItem[] = [
   },
 ];
 
+/* Playful paw prints in the hero corners. Decorative only. */
+function Paw({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 64 64" aria-hidden="true" className={`pointer-events-none absolute hidden fill-rose sm:block ${className}`}>
+      <ellipse cx="32" cy="42" rx="14" ry="12" />
+      <ellipse cx="14" cy="28" rx="6" ry="8" transform="rotate(-18 14 28)" />
+      <ellipse cx="26" cy="15" rx="6" ry="8" transform="rotate(-6 26 15)" />
+      <ellipse cx="40" cy="15" rx="6" ry="8" transform="rotate(6 40 15)" />
+      <ellipse cx="52" cy="28" rx="6" ry="8" transform="rotate(18 52 28)" />
+    </svg>
+  );
+}
+function Paws() {
+  return (
+    <>
+      <Paw className="left-[6%] top-24 h-14 w-14 -rotate-12" />
+      <Paw className="right-[7%] top-40 h-12 w-12 rotate-12" />
+      <Paw className="left-[14%] top-[26rem] h-9 w-9 rotate-6" />
+      <Paw className="right-[16%] top-[30rem] h-10 w-10 -rotate-6" />
+    </>
+  );
+}
+
 export default function Home() {
   const origin = siteUrl();
   const jsonLd = {
@@ -96,13 +119,14 @@ export default function Home() {
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-line">
         <div className="hero-glow" aria-hidden="true" />
+        <Paws />
         <div className="relative mx-auto w-full max-w-6xl px-4 pb-16 pt-16 text-center md:pt-24">
           <div className="hero-in">
             <Link
               href="/resources/toxic-foods"
               className="inline-flex min-h-9 items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-sm font-medium hover:border-accent"
             >
-              <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-on-accent">New</span>
+              <span className="rounded-full bg-rose px-2 py-0.5 text-xs font-semibold text-foreground">New</span>
               Toxic food checker for dogs and cats
               <ArrowRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
             </Link>
