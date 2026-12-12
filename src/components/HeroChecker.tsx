@@ -82,7 +82,7 @@ export function HeroChecker() {
                   <li key={r.name} className={`rounded-2xl p-4 text-left ${r.level === "Dangerous" ? "bg-emergency-soft" : "bg-sun-soft"}`}>
                     <p className="flex items-center justify-between gap-3 font-semibold">
                       <span className="min-w-0 truncate">{r.name.split(" (")[0]}</span>
-                      <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${r.level === "Dangerous" ? "bg-emergency text-on-accent" : "bg-sun text-[#12122b]"}`}>
+                      <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${r.level === "Dangerous" ? "bg-emergency text-on-accent" : "bg-sun text-foreground"}`}>
                         {r.level === "Dangerous" ? "Dangerous" : "Risky"}
                       </span>
                     </p>

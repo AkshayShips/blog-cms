@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
 
 export type Pose = "idle" | "wave" | "sleep" | "alert";
 
-const INK = "#2a2340";
+const INK = "#0f2535";
 
 function useEyeTracking(ref: React.RefObject<SVGSVGElement | null>, enabled: boolean) {
   useEffect(() => {
@@ -122,29 +122,29 @@ export function Miso({ pose = "idle", className }: { pose?: Pose; className?: st
   return (
     <svg ref={ref} viewBox="0 0 240 230" className={className} aria-hidden="true" focusable="false">
       <g className="m-breathe">
-        <ellipse cx="120" cy="214" rx="78" ry="54" fill="#3a3556" />
-        <ellipse cx="120" cy="224" rx="30" ry="36" fill="#514b73" />
+        <ellipse cx="120" cy="214" rx="78" ry="54" fill="#9fb2c3" />
+        <ellipse cx="120" cy="224" rx="30" ry="36" fill="#e3ebf2" />
         {/* ears */}
         <g className="m-ear" style={{ transformOrigin: "84px 78px" }}>
-          <path d="M64 92L56 30Q56 24 62 27L112 58Z" fill="#3a3556" />
+          <path d="M64 92L56 30Q56 24 62 27L112 58Z" fill="#9fb2c3" />
           <path d="M71 80L67 48L98 66Z" fill="#ff9eb5" />
         </g>
         <g className="m-ear" style={{ transformOrigin: "156px 78px", animationDelay: "0.6s" }}>
-          <path d="M176 92L184 30Q184 24 178 27L128 58Z" fill="#3a3556" />
+          <path d="M176 92L184 30Q184 24 178 27L128 58Z" fill="#9fb2c3" />
           <path d="M169 80L173 48L142 66Z" fill="#ff9eb5" />
         </g>
         {/* head */}
-        <ellipse cx="120" cy="118" rx="66" ry="55" fill="#3a3556" />
-        <path d="M120 66V82M104 68L107 82M136 68L133 82" stroke="#514b73" strokeWidth="4" strokeLinecap="round" />
-        <ellipse cx="120" cy="140" rx="28" ry="19" fill="#514b73" />
+        <ellipse cx="120" cy="118" rx="66" ry="55" fill="#9fb2c3" />
+        <path d="M120 66V82M104 68L107 82M136 68L133 82" stroke="#e3ebf2" strokeWidth="4" strokeLinecap="round" />
+        <ellipse cx="120" cy="140" rx="28" ry="19" fill="#e3ebf2" />
         {/* eyes */}
         {awake ? (
           <g className="m-blink">
             <ellipse cx="92" cy="110" rx="13" ry="14" fill="#ffe08a" />
             <ellipse cx="148" cy="110" rx="13" ry="14" fill="#ffe08a" />
             <g style={track}>
-              <ellipse cx="92" cy="110" rx={pose === "alert" ? 7 : 4.5} ry="10" fill="#1b1830" />
-              <ellipse cx="148" cy="110" rx={pose === "alert" ? 7 : 4.5} ry="10" fill="#1b1830" />
+              <ellipse cx="92" cy="110" rx={pose === "alert" ? 7 : 4.5} ry="10" fill="#0f2535" />
+              <ellipse cx="148" cy="110" rx={pose === "alert" ? 7 : 4.5} ry="10" fill="#0f2535" />
               <circle cx="94" cy="105" r="2.2" fill="#fff" />
               <circle cx="150" cy="105" r="2.2" fill="#fff" />
             </g>
@@ -157,20 +157,20 @@ export function Miso({ pose = "idle", className }: { pose?: Pose; className?: st
         )}
         {/* nose, mouth, whiskers */}
         <path d="M113 130H127L120 138Z" fill="#ff9eb5" />
-        <path d="M120 138C120 146 111 149 106 144M120 138C120 146 129 149 134 144" fill="none" stroke="#cfcbea" strokeWidth="2.5" strokeLinecap="round" />
-        <g stroke="#cfcbea" strokeWidth="2" strokeLinecap="round">
+        <path d="M120 138C120 146 111 149 106 144M120 138C120 146 129 149 134 144" fill="none" stroke="#6f879a" strokeWidth="2.5" strokeLinecap="round" />
+        <g stroke="#6f879a" strokeWidth="2" strokeLinecap="round">
           <path d="M82 140L38 132M82 148L40 154" />
           <path d="M158 140L202 132M158 148L200 154" />
         </g>
         {/* paws */}
-        <ellipse cx="78" cy="214" rx="22" ry="15" fill="#514b73" />
+        <ellipse cx="78" cy="214" rx="22" ry="15" fill="#e3ebf2" />
         {pose === "wave" ? (
           <g className="m-wave">
-            <ellipse cx="188" cy="152" rx="16" ry="23" fill="#514b73" />
-            <path d="M182 142v8M190 142v8" stroke="#3a3556" strokeWidth="2.5" strokeLinecap="round" />
+            <ellipse cx="188" cy="152" rx="16" ry="23" fill="#e3ebf2" />
+            <path d="M182 142v8M190 142v8" stroke="#9fb2c3" strokeWidth="2.5" strokeLinecap="round" />
           </g>
         ) : (
-          <ellipse cx="162" cy="214" rx="22" ry="15" fill="#514b73" />
+          <ellipse cx="162" cy="214" rx="22" ry="15" fill="#e3ebf2" />
         )}
       </g>
       {pose === "sleep" && <Zzz />}

@@ -6,10 +6,10 @@ import { ImageResponse } from "next/og";
 import { getPostBySlug } from "@/lib/posts";
 import { SITE_NAME } from "@/lib/site";
 
-const PAPER = "#eeeeff";
-const INK = "#12122b";
-const CLAY = "#4f46e5";
-const MUTED = "#5b5b78";
+const PAPER = "#e3f2fc";
+const INK = "#0f2535";
+const CLAY = "#0b6fb8";
+const MUTED = "#506a80";
 
 async function loadSerif(text: string): Promise<ArrayBuffer | null> {
   try {

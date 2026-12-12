@@ -14,11 +14,11 @@ professionally perfect: calm, confident, easy to scan, instantly understandable.
 
 ## What research says top SaaS design does (apply it)
 
-1. **One saturated accent on a clean neutral base.** Violet/indigo leads recent SaaS
+1. **One saturated accent on a clean neutral base.** Single-accent palettes lead recent SaaS (violet is the common pick, but the owner rejected purple, so use light sky blue)
    (Linear #5E6AD2, Stripe #635BFF, Clerk #6C47FF, Loom #625DF5). Never a rainbow.
    Green is rare in SaaS and was rejected for this site: do not use green as a theme.
 2. **Warm- or cool-tinted neutrals, never pure #fff/#000 everywhere.**
-3. **Gradients are single-hue** (indigo to lighter indigo) and used as soft glows
+3. **Gradients are single-hue** (sky blue to lighter sky blue) and used as soft glows
    behind hero content, never as a rainbow.
 4. **Show the product, not abstract art.** The hero previews the real Toxic Food
    Checker UI inside an app-style window.
@@ -33,11 +33,11 @@ professionally perfect: calm, confident, easy to scan, instantly understandable.
 
 ## Design tokens to use (already in globals.css)
 
-- Background #fafafc, surface #ffffff, ink #12122b, muted #5b5b78
-- Accent indigo #4f46e5 (white text on it is 6.3:1), accent-soft #eeeeff
-- Pet warm tints for panels only: sun-soft #fff1cf (dogs), sky-soft #e6efff (cats), blush-soft #ffe9e1
+- Background #f8fbfe, surface #ffffff, ink #0f2535, muted #506a80
+- Accent sky blue #0b6fb8 (white text on it is 6.3:1), accent-soft #e3f2fc
+- Pet warm tints for panels only: sun-soft #fff1cf (dogs), sky-soft #dff0fb (cats), blush-soft #ffe9e1
 - Emergency red only for danger. Success green only as a tiny status colour.
-- Dark mode: #0c0c1a background, accent #a5a0ff.
+- Dark mode: #0b1620 background, accent #7cc4f2.
 
 ## Type
 
@@ -46,7 +46,7 @@ UI and body: **Geist** 400/500/600, 16 to 18px, line-height 1.6.
 
 ## Layout
 
-- Sticky translucent header (blur), pill nav, one indigo CTA.
+- Sticky translucent header (blur), pill nav, one sky-blue CTA.
 - Hero: centered or split, big headline, one-line promise, two CTAs, then an app-style
   window showing the toxic-food checker with the mascot peeking over its edge.
 - Sources strip (AAHA, AVMA, Cornell Feline Health Center, Merck Vet Manual, CAPC).

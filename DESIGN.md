@@ -8,7 +8,7 @@ The reusable prompt behind this direction is `docs/design-prompt.md`.
 ## Personality
 
 Clean, modern, trustworthy: a polished SaaS product for pet owners. Near-white
-canvas, one indigo accent, soft colour tints for pets, generous space. Two
+canvas, one light sky-blue accent, soft colour tints for pets, generous space. Two
 mascots (Biscuit the dog, Miso the cat) give it warmth. Green is NOT a theme
 colour. One bold moment per page (the hero with the live checker), the rest quiet.
 
@@ -19,25 +19,25 @@ CSS variables in `src/app/globals.css`, exposed to Tailwind as `bg-*`, `text-*`,
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `background` | #fafafc | #0c0c1a | Page |
-| `surface` | #ffffff | #14142a | Cards, inputs |
-| `sunken` | #f0f0f7 | #1a1a35 | Hover fills, quiet panels |
-| `foreground` | #12122b | #ececf8 | Text, headings |
-| `muted` | #5b5b78 | #a4a4c4 | Secondary text |
-| `line` | #e4e4ef | #26264a | Dividers, card borders |
-| `edge` | #8e8ead | #6a6a96 | Form control borders (3:1) |
-| `accent` | #4f46e5 | #a5a0ff | Links, primary buttons, active nav (indigo) |
-| `accent-soft` | #eeeeff | #23224d | Tinted accent backgrounds, chips |
-| `on-accent` | #ffffff | #0c0c1a | Text on `accent` |
+| `background` | #f8fbfe | #0b1620 | Page |
+| `surface` | #ffffff | #112130 | Cards, inputs |
+| `sunken` | #eef4f9 | #172a3b | Hover fills, quiet panels |
+| `foreground` | #0f2535 | #e8f1f8 | Text, headings |
+| `muted` | #506a80 | #9bb2c4 | Secondary text |
+| `line` | #e0eaf2 | #223a4e | Dividers, card borders |
+| `edge` | #7f98ab | #5d7b93 | Form control borders (3:1) |
+| `accent` | #0b6fb8 | #7cc4f2 | Links, primary buttons, active nav (sky blue) |
+| `accent-soft` | #e3f2fc | #14354d | Tinted accent backgrounds, chips |
+| `on-accent` | #ffffff | #0b1620 | Text on `accent` |
 | `sage` / `sage-soft` | #1f7a4d / #e1f5ea | | Success status only |
 | `sun` / `sun-soft` | #f6b84b / #fff1cf | | Dog tint, warnings |
-| `sky-soft` | #e6efff | | Cat tint |
+| `sky-soft` | #dff0fb | | Cat tint |
 | `blush-soft` | #ffe9e1 | | Decorative tint |
 | `emergency` / `emergency-soft` | #c0262d / #ffeceb | | Emergencies, toxic warnings, errors ONLY |
 
 Rules
 - Text on `sun`, `sun-soft`, `sky-soft`, `blush-soft` is `foreground`.
-- One saturated accent only (indigo). Gradients are single-hue (`.hero-glow`).
+- One saturated accent only (sky blue). Gradients are single-hue (`.hero-glow`).
 - Faded text like `text-foreground/60` is not allowed: use `text-muted`. Only `/80` and `/85` are allowed for body copy in tinted panels.
 - The Google search preview in the post editor imitates Google's colours. It is the only exception.
 

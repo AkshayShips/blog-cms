@@ -1,28 +1,28 @@
 @import "tailwindcss";
 
-/* Palette: "clean SaaS". One saturated indigo accent on a cool near-white base,
+/* Palette: "clean light SaaS". One sky-blue accent on a bright near-white base,
    warm pet tints for panels, red only for danger. Contrast pairs checked for AA
-   (white on accent 6.3:1, muted on background 6.3:1, edge on white 3.2:1). */
+   (white on accent 5.3:1, muted on background 5.4:1, edge on white 3.0:1). */
 :root {
-  --background: #fafafc;
-  --foreground: #12122b;
+  --background: #f8fbfe;
+  --foreground: #0f2535;
   --surface: #ffffff;
-  --sunken: #f0f0f7;
-  --muted: #5b5b78;
-  --line: #e4e4ef;
-  --edge: #8e8ead;
-  --accent: #4f46e5;
-  --accent-soft: #eeeeff;
+  --sunken: #eef4f9;
+  --muted: #506a80;
+  --line: #e0eaf2;
+  --edge: #7f98ab;
+  --accent: #0b6fb8;
+  --accent-soft: #e3f2fc;
   --on-accent: #ffffff;
   --sage: #1f7a4d;
   --sage-soft: #e1f5ea;
   --sun: #f6b84b;
   --sun-soft: #fff1cf;
-  --sky-soft: #e6efff;
+  --sky-soft: #dff0fb;
   --blush-soft: #ffe9e1;
   --emergency: #c0262d;
   --emergency-soft: #ffeceb;
-  --elev: 0 1px 2px rgb(18 18 43 / 0.06), 0 24px 48px -12px rgb(79 70 229 / 0.18);
+  --elev: 0 1px 2px rgb(15 37 53 / 0.05), 0 24px 48px -12px rgb(11 111 184 / 0.16);
 }
 
 @theme inline {
@@ -51,21 +51,21 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0c0c1a;
-    --foreground: #ececf8;
-    --surface: #14142a;
-    --sunken: #1a1a35;
-    --muted: #a4a4c4;
-    --line: #26264a;
-    --edge: #6a6a96;
-    --accent: #a5a0ff;
-    --accent-soft: #23224d;
-    --on-accent: #0c0c1a;
+    --background: #0b1620;
+    --foreground: #e8f1f8;
+    --surface: #112130;
+    --sunken: #172a3b;
+    --muted: #9bb2c4;
+    --line: #223a4e;
+    --edge: #5d7b93;
+    --accent: #7cc4f2;
+    --accent-soft: #14354d;
+    --on-accent: #0b1620;
     --sage: #7fd9a8;
     --sage-soft: #16342a;
     --sun: #f6b84b;
     --sun-soft: #3a2f14;
-    --sky-soft: #172846;
+    --sky-soft: #123248;
     --blush-soft: #3b2420;
     --emergency: #ff8a8f;
     --emergency-soft: #3a1b1f;
