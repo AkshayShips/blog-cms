@@ -33,6 +33,7 @@
   --lime: #d0e5a2;
   --emergency: #b3261e;
   --emergency-soft: #fde8e4;
+  color-scheme: light;
   --elev: 0 1px 2px rgb(16 32 26 / 0.05), 0 24px 48px -16px rgb(16 32 26 / 0.18);
 }
 
@@ -69,41 +70,6 @@
   --font-sans: var(--font-geist);
   --font-display: var(--font-bricolage);
     --shadow-elev: var(--elev);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0e1512;
-    --foreground: #eef3f0;
-    --surface: #141d19;
-    --sunken: #1a2621;
-    --muted: #a3b3ab;
-    --line: #26352f;
-    --edge: #5f7269;
-    --accent: #eef3f0;
-    --accent-soft: #1d2d25;
-    --on-accent: #0e1512;
-    --forest: #8fd0ae;
-    --on-forest: #0e1512;
-    --mist: #17241e;
-    --amber: #f5a623;
-    --sage: #7fd9a8;
-    --sage-soft: #16342a;
-    --sun: #efd57f;
-    --sun-soft: #3a3214;
-    --sky-soft: #172a3a;
-    --blush-soft: #3b2420;
-    --honey: #4a3f17;
-    --mint: #1f3a2c;
-    --sky: #1b3247;
-    --peach: #4a3220;
-    --teal: #1b3c3a;
-    --rose: #4a2338;
-    --lime: #333f1c;
-    --emergency: #ff8a8f;
-    --emergency-soft: #3a1b1f;
-    --elev: 0 1px 2px rgb(0 0 0 / 0.4), 0 24px 48px -12px rgb(0 0 0 / 0.6);
-  }
 }
 
 /* Soft single-hue glow used behind the hero. */

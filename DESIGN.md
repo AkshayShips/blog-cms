@@ -17,7 +17,7 @@ No purple, no blue accent. Colour comes from the pastel tiles and the mascots.
 ## Colour tokens
 
 CSS variables in `src/app/globals.css`, exposed to Tailwind as `bg-*`, `text-*`, `border-*`.
-Dark mode overrides the same names, so **never write `dark:` colour classes**.
+The site is **light only** (`color-scheme: light`, no dark theme, whatever the device setting). Still **never write `dark:` colour classes**.
 
 | Token | Light | Use |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ Admin layout
 
 - WCAG AA: text 4.5:1, controls 3:1. Visible `:focus-visible` outline. Touch targets 44px on public pages.
 - Images have alt text or `aria-hidden`; icon-only buttons have `aria-label`.
-- Works at 390px with no horizontal scroll, light and dark.
+- Works at 390px with no horizontal scroll, light only.
 
 ## Voice
 
@@ -84,4 +84,4 @@ Plain words, active voice, buttons say what happens. Errors say what went wrong 
 
 ## Adding something new
 
-1. Check this file for a token or component. 2. Tokens only; a new colour goes in `globals.css` (light and dark) and the table. 3. Check 390px and 1280px, light and dark.
+1. Check this file for a token or component. 2. Tokens only; a new colour goes in `globals.css` (light and dark) and the table. 3. Check 390px and 1280px, light only.
