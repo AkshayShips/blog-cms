@@ -25,7 +25,7 @@ export function PostCard({ post }: { post: PostSummary }) {
         {post.categories && (
           <Link
             href={`/category/${post.categories.slug}`}
-            className="relative z-10 w-fit rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent hover:brightness-95"
+            className="relative z-10 w-fit rounded-full bg-mint px-3 py-1 text-sm font-medium text-foreground hover:brightness-95"
           >
             {post.categories.name}
           </Link>

@@ -174,7 +174,7 @@ export default function Home() {
         </section>
 
         {/* How we work */}
-        <section aria-labelledby="trust-heading" className="mt-20 rounded-3xl bg-sunken p-6 sm:p-10">
+        <section aria-labelledby="trust-heading" className="mt-20 rounded-3xl bg-mist p-6 sm:p-10">
           <h2 id="trust-heading" className="text-3xl sm:text-4xl">How we keep guides trustworthy</h2>
           <div className="mt-8 grid gap-8 md:grid-cols-3">
             {[
@@ -203,7 +203,7 @@ export default function Home() {
         </section>
 
         {/* Newsletter */}
-        <section aria-labelledby="news-heading" className="mt-20 grid items-center gap-6 rounded-3xl bg-accent-soft p-8 sm:p-12 md:grid-cols-2">
+        <section aria-labelledby="news-heading" className="mt-20 grid items-center gap-6 rounded-3xl bg-rose p-8 sm:p-12 md:grid-cols-2">
           <div>
             <h2 id="news-heading" className="text-3xl sm:text-4xl">New guides, straight to your inbox</h2>
             <p className="mt-3 text-muted">A short email when we publish something worth reading. No spam, unsubscribe any time.</p>
@@ -212,7 +212,7 @@ export default function Home() {
         </section>
 
         {/* Reader questions and RSS */}
-        <section className="mt-20 rounded-3xl bg-sunken p-8 sm:p-12">
+        <section className="mt-20 rounded-3xl bg-peach p-8 sm:p-12">
           <h2 className="max-w-xl text-3xl sm:text-4xl">Is there a question we haven&apos;t answered yet?</h2>
           <p className="mt-3 max-w-xl text-muted">Tell us what you want to know about your dog or cat. Reader questions decide what we write next.</p>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -346,23 +346,23 @@ async function HomeContent() {
 function Hubs() {
   return (
     <section aria-label="Start here" className="mt-20 grid gap-4 md:grid-cols-6">
-      <Link href="/dogs" className="group relative min-h-64 overflow-hidden rounded-3xl border border-line bg-surface p-7 hover:border-accent md:col-span-3">
+      <Link href="/dogs" className="group relative min-h-64 overflow-hidden rounded-3xl bg-honey p-7 md:col-span-3">
         <h2 className="text-3xl">Dogs</h2>
         <p className="mt-2 max-w-[16rem] text-foreground/85">Vaccines, parasites, training and the foods dogs must not eat.</p>
-        <span className="relative mt-5 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-accent-soft px-5 font-semibold text-accent">
+        <span className="relative mt-5 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-surface px-5 font-semibold text-foreground">
           Dog health guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </span>
         <Biscuit pose="idle" className="absolute -bottom-3 -right-2 w-40 sm:w-48" />
       </Link>
-      <Link href="/cats" className="group relative min-h-64 overflow-hidden rounded-3xl border border-line bg-surface p-7 hover:border-accent md:col-span-3">
+      <Link href="/cats" className="group relative min-h-64 overflow-hidden rounded-3xl bg-sky p-7 md:col-span-3">
         <h2 className="text-3xl">Cats</h2>
         <p className="mt-2 max-w-[16rem] text-foreground/85">Dental care, litter habits, senior comfort and plants toxic to cats.</p>
-        <span className="relative mt-5 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-accent-soft px-5 font-semibold text-accent">
+        <span className="relative mt-5 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-surface px-5 font-semibold text-foreground">
           Cat health guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </span>
         <Miso pose="idle" className="absolute -bottom-3 -right-2 w-40 sm:w-48" />
       </Link>
-      <Link href="/resources/toxic-foods" className="rounded-3xl border border-line bg-surface p-7 hover:border-accent md:col-span-4">
+      <Link href="/resources/toxic-foods" className="rounded-3xl bg-mint p-7 md:col-span-4">
         <Bone className="h-6 w-6 text-accent" strokeWidth={1.75} aria-hidden="true" />
         <h2 className="mt-4 text-2xl">Toxic foods and plants checker</h2>
         <p className="mt-2 max-w-md text-muted">Search any food, plant or medicine and see the signs to watch for and what to do next.</p>

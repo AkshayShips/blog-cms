@@ -3,10 +3,12 @@
 import { PawPrint } from "lucide-react";
 
 const TINTS = [
-  "bg-sun-soft text-muted",
-  "bg-sky-soft text-accent",
-  "bg-blush-soft text-muted",
-  "bg-accent-soft text-accent",
+  "bg-honey text-foreground",
+  "bg-sky text-foreground",
+  "bg-rose text-foreground",
+  "bg-mint text-foreground",
+  "bg-peach text-foreground",
+  "bg-teal text-foreground",
 ];
 
 function hash(s: string): number {

@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
 
 export type Pose = "idle" | "wave" | "sleep" | "alert";
 
-const INK = "#0f2535";
+const INK = "#10201a";
 
 function useEyeTracking(ref: React.RefObject<SVGSVGElement | null>, enabled: boolean) {
   useEffect(() => {
@@ -143,8 +143,8 @@ export function Miso({ pose = "idle", className }: { pose?: Pose; className?: st
             <ellipse cx="92" cy="110" rx="13" ry="14" fill="#ffe08a" />
             <ellipse cx="148" cy="110" rx="13" ry="14" fill="#ffe08a" />
             <g style={track}>
-              <ellipse cx="92" cy="110" rx={pose === "alert" ? 7 : 4.5} ry="10" fill="#0f2535" />
-              <ellipse cx="148" cy="110" rx={pose === "alert" ? 7 : 4.5} ry="10" fill="#0f2535" />
+              <ellipse cx="92" cy="110" rx={pose === "alert" ? 7 : 4.5} ry="10" fill="#10201a" />
+              <ellipse cx="148" cy="110" rx={pose === "alert" ? 7 : 4.5} ry="10" fill="#10201a" />
               <circle cx="94" cy="105" r="2.2" fill="#fff" />
               <circle cx="150" cy="105" r="2.2" fill="#fff" />
             </g>
