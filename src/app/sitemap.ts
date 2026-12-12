@@ -12,6 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
   const home: MetadataRoute.Sitemap = [{ url: base, changeFrequency: "daily" }];
   const pages: MetadataRoute.Sitemap = [
+    "blog",
+    "resources",
     "dogs",
     "cats",
     "resources/toxic-foods",
@@ -22,6 +24,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "contact",
     "privacy",
     "terms",
+    "cookie-policy",
+    "affiliate-disclosure",
+    "advertising-policy",
+    "corrections-policy",
   ].map(
     (p) => ({ url: `${base}/${p}` }),
   );

@@ -9,11 +9,13 @@ const cols: { title: string; links: [string, string][] }[] = [
     links: [
       ["Dog health", "/dogs"],
       ["Cat health", "/cats"],
+      ["All guides", "/blog"],
     ],
   },
   {
     title: "Resources",
     links: [
+      ["All tools", "/resources"],
       ["Toxic foods checker", "/resources/toxic-foods"],
       ["Emergency signs", "/resources/emergency-signs"],
       ["RSS feed", "/feed.xml"],
@@ -24,6 +26,7 @@ const cols: { title: string; links: [string, string][] }[] = [
     links: [
       ["About", "/about"],
       ["Editorial policy", "/editorial-policy"],
+      ["Corrections policy", "/corrections-policy"],
       ["Contact", "/contact"],
     ],
   },
@@ -32,6 +35,9 @@ const cols: { title: string; links: [string, string][] }[] = [
     links: [
       ["Medical disclaimer", "/medical-disclaimer"],
       ["Privacy policy", "/privacy"],
+      ["Cookie policy", "/cookie-policy"],
+      ["Affiliate disclosure", "/affiliate-disclosure"],
+      ["Advertising policy", "/advertising-policy"],
       ["Terms of use", "/terms"],
     ],
   },

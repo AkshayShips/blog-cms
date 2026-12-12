@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="December 6, 2026">
+    <LegalPage title="Privacy Policy" updated="December 12, 2026">
       <p>
         This policy explains what information {SITE_NAME} (&ldquo;we&rdquo;)
         collects when you visit this website, and how it is used.
@@ -71,6 +71,11 @@ export default function PrivacyPage() {
           some sites work.
         </li>
       </ul>
+      <p>
+        Some links are affiliate links, and the seller may set a cookie to record the referral. See our{" "}
+        <Link href="/cookie-policy">cookie policy</Link>, <Link href="/affiliate-disclosure">affiliate disclosure</Link>{" "}
+        and <Link href="/advertising-policy">advertising policy</Link>.
+      </p>
       <h2>How we use information</h2>
       <p>
         We use the information above to run and secure the site, understand how
