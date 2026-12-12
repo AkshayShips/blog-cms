@@ -1,27 +1,28 @@
 @import "tailwindcss";
 
-/* Palette: "park day". Misty mint paper, deep spruce ink, an ocean-teal accent,
-   and soft sun, sky and blush panels for the friendly pet feel. Red is used ONLY
-   for emergencies and toxic warnings. Text/background pairs checked for WCAG AA. */
+/* Palette: "clean SaaS". One saturated indigo accent on a cool near-white base,
+   warm pet tints for panels, red only for danger. Contrast pairs checked for AA
+   (white on accent 6.3:1, muted on background 6.3:1, edge on white 3.2:1). */
 :root {
-  --background: #f1f7f3;
-  --foreground: #12332d;
+  --background: #fafafc;
+  --foreground: #12122b;
   --surface: #ffffff;
-  --sunken: #e1eee7;
-  --muted: #44625b;
-  --line: #cfe1d7;
-  --edge: #6f8f84;
-  --accent: #0b6b5d;
-  --accent-soft: #d2ebe2;
+  --sunken: #f0f0f7;
+  --muted: #5b5b78;
+  --line: #e4e4ef;
+  --edge: #8e8ead;
+  --accent: #4f46e5;
+  --accent-soft: #eeeeff;
   --on-accent: #ffffff;
-  --sage: #2f7a3a;
-  --sage-soft: #dcefd9;
-  --sun: #f5b02e;
-  --sun-soft: #fff0c6;
-  --sky-soft: #d9ecf8;
-  --blush-soft: #ffe1d9;
-  --emergency: #b3261e;
-  --emergency-soft: #fde8e4;
+  --sage: #1f7a4d;
+  --sage-soft: #e1f5ea;
+  --sun: #f6b84b;
+  --sun-soft: #fff1cf;
+  --sky-soft: #e6efff;
+  --blush-soft: #ffe9e1;
+  --emergency: #c0262d;
+  --emergency-soft: #ffeceb;
+  --elev: 0 1px 2px rgb(18 18 43 / 0.06), 0 24px 48px -12px rgb(79 70 229 / 0.18);
 }
 
 @theme inline {
@@ -43,37 +44,61 @@
   --color-blush-soft: var(--blush-soft);
   --color-emergency: var(--emergency);
   --color-emergency-soft: var(--emergency-soft);
-  --font-sans: var(--font-nunito);
-  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-geist);
+  --font-display: var(--font-bricolage);
+  --shadow-elev: var(--elev);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0e1f1c;
-    --foreground: #e8f3ee;
-    --surface: #152b27;
-    --sunken: #1b3530;
-    --muted: #9fbdb3;
-    --line: #27443d;
-    --edge: #5a8378;
-    --accent: #5fd0bb;
-    --accent-soft: #1d3e38;
-    --on-accent: #0e1f1c;
-    --sage: #9bd49a;
-    --sage-soft: #1f3a27;
-    --sun: #f5b02e;
-    --sun-soft: #3d3216;
-    --sky-soft: #1a3347;
-    --blush-soft: #402722;
-    --emergency: #f28b82;
-    --emergency-soft: #3a2220;
+    --background: #0c0c1a;
+    --foreground: #ececf8;
+    --surface: #14142a;
+    --sunken: #1a1a35;
+    --muted: #a4a4c4;
+    --line: #26264a;
+    --edge: #6a6a96;
+    --accent: #a5a0ff;
+    --accent-soft: #23224d;
+    --on-accent: #0c0c1a;
+    --sage: #7fd9a8;
+    --sage-soft: #16342a;
+    --sun: #f6b84b;
+    --sun-soft: #3a2f14;
+    --sky-soft: #172846;
+    --blush-soft: #3b2420;
+    --emergency: #ff8a8f;
+    --emergency-soft: #3a1b1f;
+    --elev: 0 1px 2px rgb(0 0 0 / 0.4), 0 24px 48px -12px rgb(0 0 0 / 0.6);
   }
+}
+
+/* Soft single-hue glow used behind the hero. */
+.hero-glow {
+  background:
+    radial-gradient(60% 55% at 50% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 85% 20%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);
+}
+
+/* Mascot animation (CSS only). Everything freezes for reduced motion. */
+@keyframes m-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2.5px); } }
+@keyframes m-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }
+@keyframes m-ear { 0%, 88%, 100% { transform: rotate(0); } 92% { transform: rotate(-7deg); } 96% { transform: rotate(3deg); } }
+@keyframes m-wave { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-22deg); } 60% { transform: rotate(6deg); } }
+@keyframes m-float { 0% { opacity: 0; transform: translate(0, 6px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -16px); } }
+.m-breathe { animation: m-breathe 4s ease-in-out infinite; }
+.m-blink { animation: m-blink 5.5s infinite; transform-origin: center; transform-box: fill-box; }
+.m-ear { animation: m-ear 7s ease-in-out infinite; }
+.m-wave { animation: m-wave 1.6s ease-in-out infinite; transform-origin: bottom center; transform-box: fill-box; }
+.m-z { animation: m-float 3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .m-breathe, .m-blink, .m-ear, .m-wave, .m-z { animation: none; }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-nunito), system-ui, sans-serif;
+  font-family: var(--font-geist), system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.65;
 }
@@ -82,9 +107,9 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-fraunces), Georgia, serif;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -133,7 +158,7 @@ details > summary::-webkit-details-marker {
 /* Styles for rendered markdown post bodies (see components/Markdown.tsx).
    Colors derive from the foreground color, so dark mode works automatically. */
 .post-content {
-  font-family: var(--font-nunito), system-ui, sans-serif;
+  font-family: var(--font-geist), system-ui, sans-serif;
   font-size: 1.1875rem;
   line-height: 1.8;
 }
@@ -144,7 +169,7 @@ details > summary::-webkit-details-marker {
 .post-content h2,
 .post-content h3,
 .post-content h4 {
-  font-family: var(--font-fraunces), Georgia, serif;
+  font-family: var(--font-bricolage), system-ui, sans-serif;
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.01em;

@@ -1,5 +1,6 @@
 "use client";
 import { useActionState } from "react";
+import { Biscuit } from "@/components/Mascot";
 import { subscribe, type SubscribeState } from "@/app/newsletter-actions";
 
 export function NewsletterForm({ source = "footer" }: { source?: string }) {
@@ -23,6 +24,7 @@ export function NewsletterForm({ source = "footer" }: { source?: string }) {
           {pending ? "Joining…" : "Join"}
         </button>
       </div>
+      {state.ok && <Biscuit pose="wave" className="mt-3 w-20" />}
       <p aria-live="polite" className={`mt-2 text-xs ${state.ok ? "text-sage" : "text-emergency"}`}>
         {state.message}
       </p>

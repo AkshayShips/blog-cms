@@ -6,13 +6,11 @@ import Link from "next/link";
 import {
   Activity,
   ArrowRight,
-  Search,
   Bone,
   Brain,
   Bug,
   ClipboardCheck,
   Heart,
-  PawPrint,
   Phone,
   ShieldCheck,
   Smile,
@@ -23,6 +21,8 @@ import {
   Utensils,
   Baby,
 } from "lucide-react";
+import { Biscuit, Miso } from "@/components/Mascot";
+import { HeroChecker } from "@/components/HeroChecker";
 import { CoverArt } from "@/components/CoverArt";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { Faq, type FaqItem } from "@/components/Faq";
@@ -94,34 +94,35 @@ export default function Home() {
       />
 
       {/* Hero */}
-      <section className="border-b border-line">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-12 md:grid-cols-[1.1fr_1fr] md:py-20">
+      <section className="relative overflow-hidden border-b border-line">
+        <div className="hero-glow" aria-hidden="true" />
+        <div className="relative mx-auto w-full max-w-6xl px-4 pb-16 pt-16 text-center md:pt-24">
           <div className="hero-in">
-            <h1 className="text-[clamp(2.5rem,6vw,4.25rem)] leading-[1.05]">
-              Happy, healthy pets start with clear answers.
+            <Link
+              href="/resources/toxic-foods"
+              className="inline-flex min-h-9 items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-sm font-medium hover:border-accent"
+            >
+              <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-on-accent">New</span>
+              Toxic food checker for dogs and cats
+              <ArrowRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+            </Link>
+            <h1 className="mx-auto mt-6 max-w-3xl text-[clamp(2.5rem,6vw,4.25rem)] leading-[1.03]">
+              Clear answers for a healthier, happier pet.
             </h1>
-            <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted">
-              Vet-guideline-based guides on vaccines, food, dental care, parasites and behavior for dog and cat owners.
-              Know what&apos;s normal, and when to call the vet.
+            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted">
+              Guides on vaccines, food, dental care and behavior for dog and cat owners, with sources you can check.
+              Know what&apos;s normal and when to call the vet.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link href="/dogs" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-7 font-semibold text-on-accent hover:brightness-110">
                 Dog guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link href="/cats" className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-accent px-7 font-semibold text-accent hover:bg-accent-soft">
-                Cat guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <Link href="/cats" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-edge bg-surface px-7 font-semibold hover:border-accent">
+                Cat guides
               </Link>
             </div>
-            <Link
-              href="/resources/toxic-foods"
-              className="mt-6 flex min-h-14 max-w-lg items-center gap-3 rounded-full border border-line bg-surface px-5 text-muted hover:border-accent"
-            >
-              <Search className="h-5 w-5 shrink-0" aria-hidden="true" />
-              <span className="flex-1">Is chocolate safe for my dog?</span>
-              <span className="rounded-full bg-sun px-4 py-1.5 text-sm font-semibold text-[#12332d]">Check</span>
-            </Link>
           </div>
-          <HeroArt />
+          <HeroChecker />
         </div>
       </section>
 
@@ -138,7 +139,7 @@ export default function Home() {
         </Suspense>
 
         {/* Emergency */}
-        <section aria-labelledby="emergency-heading" className="mt-20 rounded-[2rem] border border-emergency/30 bg-emergency-soft p-6 sm:p-10">
+        <section aria-labelledby="emergency-heading" className="mt-20 rounded-3xl border border-emergency/30 bg-emergency-soft p-6 sm:p-10">
           <div className="grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-center">
             <div>
               <h2 id="emergency-heading" className="flex items-center gap-3 text-3xl">
@@ -172,28 +173,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Resources */}
-        <section aria-labelledby="tools-heading" className="mt-20">
-          <h2 id="tools-heading" className="text-3xl sm:text-4xl">Free quick-reference tools</h2>
-          <p className="mt-2 max-w-2xl text-muted">Fast checks you can use in the moment. Always confirm with your vet.</p>
-          <div className="mt-8 grid gap-x-10 gap-y-2 md:grid-cols-2">
-            <Link href="/resources/toxic-foods" className="group border-t border-line py-6">
-              <Bone className="h-6 w-6 text-accent" strokeWidth={1.5} aria-hidden="true" />
-              <h3 className="mt-3 font-display text-2xl group-hover:underline decoration-1 underline-offset-4">Toxic foods and plants checker</h3>
-              <p className="mt-1 text-muted">Search foods, plants and medicines that can harm dogs or cats, with signs to watch for and what to do.</p>
-              <span className="mt-3 inline-flex items-center gap-1.5 font-medium text-accent">Open the checker <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
-            </Link>
-            <Link href="/resources/emergency-signs" className="group border-t border-line py-6">
-              <Stethoscope className="h-6 w-6 text-emergency" strokeWidth={1.5} aria-hidden="true" />
-              <h3 className="mt-3 font-display text-2xl group-hover:underline decoration-1 underline-offset-4">Emergency signs guide</h3>
-              <p className="mt-1 text-muted">A clear list of symptoms that need a vet right away, and what to do on the way.</p>
-              <span className="mt-3 inline-flex items-center gap-1.5 font-medium text-emergency">Read the guide <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
-            </Link>
-          </div>
-        </section>
-
         {/* How we work */}
-        <section aria-labelledby="trust-heading" className="mt-20 rounded-[2rem] bg-sage-soft p-6 sm:p-10">
+        <section aria-labelledby="trust-heading" className="mt-20 rounded-3xl bg-sunken p-6 sm:p-10">
           <h2 id="trust-heading" className="text-3xl sm:text-4xl">How we keep guides trustworthy</h2>
           <div className="mt-8 grid gap-8 md:grid-cols-3">
             {[
@@ -202,13 +183,13 @@ export default function Home() {
               { icon: ShieldCheck, title: "Vet review, clearly labeled", text: "A named veterinary reviewer is shown only when a licensed veterinarian has reviewed that article. No reviewer, no badge." },
             ].map(({ icon: Icon, title, text }) => (
               <div key={title}>
-                <Icon className="h-6 w-6 text-sage" strokeWidth={1.5} aria-hidden="true" />
+                <Icon className="h-6 w-6 text-accent" strokeWidth={1.5} aria-hidden="true" />
                 <h3 className="mt-3 font-display text-2xl">{title}</h3>
-                <p className="mt-1 leading-relaxed text-foreground/80">{text}</p>
+                <p className="mt-1 leading-relaxed text-muted">{text}</p>
               </div>
             ))}
           </div>
-          <Link href="/editorial-policy" className="mt-8 inline-flex min-h-11 items-center gap-1.5 font-medium text-sage underline-offset-4 hover:underline">
+          <Link href="/editorial-policy" className="mt-8 inline-flex min-h-11 items-center gap-1.5 font-medium text-accent underline-offset-4 hover:underline">
             Read the editorial policy <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </section>
@@ -222,7 +203,7 @@ export default function Home() {
         </section>
 
         {/* Newsletter */}
-        <section aria-labelledby="news-heading" className="mt-20 grid items-center gap-6 rounded-[2rem] bg-accent-soft p-8 sm:p-12 md:grid-cols-2">
+        <section aria-labelledby="news-heading" className="mt-20 grid items-center gap-6 rounded-3xl bg-accent-soft p-8 sm:p-12 md:grid-cols-2">
           <div>
             <h2 id="news-heading" className="text-3xl sm:text-4xl">New guides, straight to your inbox</h2>
             <p className="mt-3 text-muted">A short email when we publish something worth reading. No spam, unsubscribe any time.</p>
@@ -231,7 +212,7 @@ export default function Home() {
         </section>
 
         {/* Reader questions and RSS */}
-        <section className="mt-20 rounded-[2rem] bg-sunken p-8 sm:p-12">
+        <section className="mt-20 rounded-3xl bg-sunken p-8 sm:p-12">
           <h2 className="max-w-xl text-3xl sm:text-4xl">Is there a question we haven&apos;t answered yet?</h2>
           <p className="mt-3 max-w-xl text-muted">Tell us what you want to know about your dog or cat. Reader questions decide what we write next.</p>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -245,42 +226,6 @@ export default function Home() {
         </section>
       </div>
     </main>
-  );
-}
-
-/* Colour-blocked illustration: a dog on a sun-yellow disc, a cat on a sky-blue tile. */
-function HeroArt() {
-  return (
-    <div className="hero-in relative" aria-hidden="true">
-      <div className="relative grid grid-cols-2 gap-4">
-        <div className="col-span-2 rounded-[2.5rem] bg-sky-soft p-6">
-          <svg viewBox="0 0 480 300" className="h-auto w-full text-foreground" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="150" cy="150" r="130" fill="var(--sun)" stroke="none" />
-            <path d="M24 280H456" />
-            {/* dog */}
-            <ellipse cx="150" cy="150" rx="70" ry="66" fill="var(--surface)" />
-            <path d="M92 108C62 116 52 176 76 206C92 202 98 170 102 134" fill="var(--surface)" />
-            <path d="M208 108C238 116 248 176 224 206C208 202 202 170 198 134" fill="var(--surface)" />
-            <circle cx="126" cy="140" r="5" fill="currentColor" stroke="none" />
-            <circle cx="174" cy="140" r="5" fill="currentColor" stroke="none" />
-            <ellipse cx="150" cy="172" rx="28" ry="21" fill="var(--surface)" />
-            <ellipse cx="150" cy="162" rx="10" ry="7" fill="currentColor" stroke="none" />
-            <path d="M150 168V180M150 180C143 189 133 189 128 182M150 180C157 189 167 189 172 182" />
-            <path d="M150 214V228" stroke="var(--accent)" />
-            <circle cx="150" cy="240" r="11" stroke="var(--accent)" fill="var(--sun-soft)" />
-            {/* cat */}
-            <ellipse cx="354" cy="190" rx="68" ry="58" fill="var(--surface)" />
-            <path d="M298 156L292 100L336 132M410 156L416 100L372 132" fill="var(--surface)" />
-            <path d="M330 182Q338 174 346 182M362 182Q370 174 378 182" />
-            <path d="M347 200H361L354 209Z" fill="var(--emergency)" stroke="var(--emergency)" />
-            <path d="M354 209V216M354 216C348 222 340 220 337 216M354 216C360 222 368 220 371 216" />
-            <path d="M306 204L266 196M306 214L268 218M402 204L442 196M402 214L440 218" />
-          </svg>
-        </div>
-        <div className="rounded-[2rem] bg-sun-soft p-5 text-sm font-semibold">Sources linked in every guide</div>
-        <div className="rounded-[2rem] bg-blush-soft p-5 text-sm font-semibold">Emergency signs, in plain words</div>
-      </div>
-    </div>
   );
 }
 
@@ -397,28 +342,36 @@ async function HomeContent() {
   );
 }
 
-/* Two large colour-blocked panels: the main entry points for each pet. */
+/* Bento grid: one tile per job. Mascots live in the two pet tiles only. */
 function Hubs() {
-  const panels = [
-    { href: "/dogs", name: "Dogs", tint: "bg-sun-soft", items: ["Vaccines and puppy shots", "Fleas, ticks and worms", "Foods dogs must not eat"] },
-    { href: "/cats", name: "Cats", tint: "bg-sky-soft", items: ["Dental care and bad breath", "Fleas and parasite control", "Plants and foods toxic to cats"] },
-  ];
   return (
-    <section aria-label="Choose your pet" className="mt-20 grid gap-5 md:grid-cols-2">
-      {panels.map((p) => (
-        <Link key={p.href} href={p.href} className={`group relative overflow-hidden rounded-[2rem] ${p.tint} p-8 sm:p-10`}>
-          <PawPrint className="absolute -bottom-6 -right-4 h-40 w-40 rotate-[-14deg] text-foreground/10" strokeWidth={1.25} aria-hidden="true" />
-          <h2 className="text-4xl">{p.name}</h2>
-          <ul className="relative mt-4 space-y-1.5 text-foreground/85">
-            {p.items.map((i) => (
-              <li key={i}>{i}</li>
-            ))}
-          </ul>
-          <span className="relative mt-6 inline-flex items-center gap-1.5 rounded-full bg-surface px-5 py-2 font-semibold text-accent">
-            All {p.name.toLowerCase().slice(0, -1)} health guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </span>
-        </Link>
-      ))}
+    <section aria-label="Start here" className="mt-20 grid gap-4 md:grid-cols-6">
+      <Link href="/dogs" className="group relative min-h-64 overflow-hidden rounded-3xl bg-sun-soft p-7 md:col-span-3">
+        <h2 className="text-3xl">Dogs</h2>
+        <p className="mt-2 max-w-[16rem] text-foreground/85">Vaccines, parasites, training and the foods dogs must not eat.</p>
+        <span className="relative mt-5 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-surface px-5 font-semibold text-accent">
+          Dog health guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </span>
+        <Biscuit pose="idle" className="absolute -bottom-3 -right-2 w-40 sm:w-48" />
+      </Link>
+      <Link href="/cats" className="group relative min-h-64 overflow-hidden rounded-3xl bg-sky-soft p-7 md:col-span-3">
+        <h2 className="text-3xl">Cats</h2>
+        <p className="mt-2 max-w-[16rem] text-foreground/85">Dental care, litter habits, senior comfort and plants toxic to cats.</p>
+        <span className="relative mt-5 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-surface px-5 font-semibold text-accent">
+          Cat health guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </span>
+        <Miso pose="idle" className="absolute -bottom-3 -right-2 w-40 sm:w-48" />
+      </Link>
+      <Link href="/resources/toxic-foods" className="rounded-3xl border border-line bg-surface p-7 hover:border-accent md:col-span-4">
+        <Bone className="h-6 w-6 text-accent" strokeWidth={1.75} aria-hidden="true" />
+        <h2 className="mt-4 text-2xl">Toxic foods and plants checker</h2>
+        <p className="mt-2 max-w-md text-muted">Search any food, plant or medicine and see the signs to watch for and what to do next.</p>
+      </Link>
+      <Link href="/resources/emergency-signs" className="rounded-3xl border border-emergency/30 bg-emergency-soft p-7 md:col-span-2">
+        <Stethoscope className="h-6 w-6 text-emergency" strokeWidth={1.75} aria-hidden="true" />
+        <h2 className="mt-4 text-2xl">Emergency signs</h2>
+        <p className="mt-2 text-foreground/85">Symptoms that need a vet right away.</p>
+      </Link>
     </section>
   );
 }

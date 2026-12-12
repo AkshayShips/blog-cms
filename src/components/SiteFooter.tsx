@@ -42,19 +42,21 @@ export function SiteFooter() {
     <footer className="mt-24 border-t border-line">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_repeat(4,1fr)]">
         <div>
-          <p className="flex items-center gap-2.5 font-display text-2xl font-medium tracking-tight">
-            <PawPrint className="h-6 w-6 text-accent" strokeWidth={1.75} aria-hidden="true" />
+          <p className="flex items-center gap-2.5 font-display text-xl font-bold tracking-tight">
+            <span className="grid h-8 w-8 place-items-center rounded-xl bg-accent text-on-accent">
+              <PawPrint className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+            </span>
             {SITE_NAME}
           </p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
             Plain-language health and care guides for dogs and cats, with sources you can check.
           </p>
-          <p className="mt-6 font-display text-lg">Get new guides by email</p>
+          <p className="mt-6 text-base font-semibold">Get new guides by email</p>
           <div className="mt-2"><NewsletterForm source="footer" /></div>
         </div>
         {cols.map((c) => (
           <nav key={c.title} aria-label={c.title}>
-            <p className="font-display text-lg">{c.title}</p>
+            <p className="text-base font-semibold">{c.title}</p>
             <ul className="mt-3 space-y-2 text-sm text-muted">
               {c.links.map(([label, href]) => (
                 <li key={href}>

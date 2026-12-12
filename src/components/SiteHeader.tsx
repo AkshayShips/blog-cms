@@ -14,10 +14,12 @@ const NAV = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-background">
+    <header className="sticky top-0 z-40 border-b border-line bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link href="/" className="flex items-center gap-2.5 font-display text-2xl font-medium tracking-tight">
-          <PawPrint className="h-6 w-6 text-accent" strokeWidth={1.75} aria-hidden="true" />
+        <Link href="/" className="flex items-center gap-2.5 font-display text-xl font-bold tracking-tight">
+          <span className="grid h-8 w-8 place-items-center rounded-xl bg-accent text-on-accent">
+            <PawPrint className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+          </span>
           {SITE_NAME}
         </Link>
 
@@ -31,7 +33,7 @@ export function SiteHeader() {
 
         <Link
           href="/resources/toxic-foods"
-          className="hidden rounded-full bg-accent px-5 py-2.5 text-[0.95rem] font-medium text-on-accent hover:brightness-110 lg:inline-flex"
+          className="hidden rounded-full bg-accent px-5 py-2.5 text-[0.95rem] font-medium text-on-accent font-semibold hover:brightness-110 lg:inline-flex"
         >
           Toxic food checker
         </Link>
@@ -51,7 +53,7 @@ export function SiteHeader() {
             className="absolute inset-x-0 top-full border-b border-line bg-background px-4 pb-5 pt-2"
           >
             {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="block border-b border-line py-3.5 font-display text-xl">
+              <Link key={n.href} href={n.href} className="block border-b border-line py-3.5 text-lg font-semibold">
                 {n.label}
               </Link>
             ))}

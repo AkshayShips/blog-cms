@@ -6,7 +6,7 @@ const TINTS = [
   "bg-sun-soft text-muted",
   "bg-sky-soft text-accent",
   "bg-blush-soft text-muted",
-  "bg-sage-soft text-sage",
+  "bg-accent-soft text-accent",
 ];
 
 function hash(s: string): number {

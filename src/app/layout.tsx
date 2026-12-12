@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { Fraunces, Nunito } from "next/font/google";
+import { Bricolage_Grotesque, Geist } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ADSENSE_CLIENT, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 
-// Fraunces: a soft, friendly serif for headings. Nunito: rounded, easy-to-read body and interface text.
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], axes: ["SOFT", "opsz"] });
-const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"] });
+// Bricolage Grotesque: characterful display face for headings. Geist: clean UI and body text.
+const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   // Base for relative URLs in canonical and OpenGraph tags. Set
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${nunito.variable} h-full antialiased`}>
+    <html lang="en" className={`${bricolage.variable} ${geist.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
