@@ -11,32 +11,48 @@ export const metadata: Metadata = {
 
 export default function AffiliateDisclosurePage() {
   return (
-    <LegalPage title="Affiliate disclosure" updated="December 12, 2026">
+    <LegalPage title="Affiliate disclosure" updated="December 13, 2026">
       <p>
-        Some links on {SITE_NAME} are affiliate links. If you buy something after clicking one, we may earn a commission
-        from the seller. It costs you nothing extra, and the price you pay is the same.
+        Some links on {SITE_NAME} are affiliate links. If you click one and buy something, the seller may pay us a
+        commission. The price you pay is the same, and you are under no obligation to use our links. This page
+        explains how that works so you can decide how much weight to give a recommendation.
       </p>
-      <h2>How to spot an affiliate link</h2>
+
+      <h2>How to recognise an affiliate link</h2>
       <p>
-        Affiliate links on this site go through a <code>/go/</code> address on our own domain. Pages that contain
-        them show a notice near the top of the article. Where a program requires its own wording, such as the
-        statement Amazon asks its Associates to show, we place that wording next to the links.
+        Affiliate links on this site go through a short <code>/go/</code> address on our own domain, which then sends
+        you to the seller. Any guide that contains one carries a notice near the top. Some programs ask us to use
+        specific wording. For example, retailers&rsquo; programs may require a statement of the kind &ldquo;As an Associate we
+        earn from qualifying purchases.&rdquo; Where a program requires it, the statement appears next to the links.
       </p>
-      <h2>What affiliate income does not change</h2>
+
+      <h2>How we decide what to mention</h2>
       <ul>
-        <li>Medical advice. Health guidance in our guides comes from veterinary sources, never from a seller.</li>
-        <li>What we say about a product. We mention a product because it fits the topic, not because it pays.</li>
-        <li>Our corrections. If a link or claim is wrong, <Link href="/corrections-policy">we fix it</Link>.</li>
+        <li>We write the guide first. Products are added only where they help the reader do what the guide describes.</li>
+        <li>We do not take payment to mention a product, and we do not rank products by commission rate.</li>
+        <li>We say what a product is for and what its limits are. If a product has little evidence behind it, we say that.</li>
+        <li>We do not recommend products as a treatment or cure for illness. Treatment is a decision for your vet.</li>
+        <li>Veterinary guidance in a guide is never changed to suit a product or a seller.</li>
       </ul>
-      <h2>What it pays for</h2>
+
+      <h2>What the money does</h2>
       <p>
-        Commissions and ads help cover hosting, tools and the time it takes to research and check each guide. Read
-        more on our <Link href="/advertising-policy">advertising policy</Link>.
+        Commissions, together with advertising, pay for hosting, software and the time it takes to research, write and
+        check each guide. They do not change the price of the item for you. Read more on the{" "}
+        <Link href="/advertising-policy">advertising policy</Link>.
       </p>
+
+      <h2>Sponsored content and free products</h2>
+      <p>
+        If we are ever paid, or given a product, to publish content about it, we will label it as sponsored at the top
+        of the page. At the time of writing we have published no sponsored content.
+      </p>
+
       <h2>Questions</h2>
       <p>
-        If you are unsure whether a link is an affiliate link, <Link href="/contact">ask us</Link>. Pet products are
-        never a replacement for a veterinary visit.
+        Not sure whether a link is an affiliate link? Hover over it: affiliate links start with{" "}
+        <code>/go/</code>. You can also <Link href="/contact">ask us</Link>. Remember that no product replaces a visit
+        to your vet.
       </p>
     </LegalPage>
   );
