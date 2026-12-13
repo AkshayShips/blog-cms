@@ -60,7 +60,7 @@ const FAQ: FaqItem[] = [
   },
   {
     q: "Are your articles written or reviewed by veterinarians?",
-    a: "Articles are drafted with AI assistance and checked by the editor against primary sources such as veterinary association guidelines. A named veterinary reviewer appears on an article only when a licensed veterinarian has actually reviewed it. Read the editorial policy for the full process.",
+    a: "Every article is checked by the editor against primary sources such as veterinary association guidelines. A named veterinary reviewer appears on an article only when a licensed veterinarian has actually reviewed it. Read the editorial policy for the full process.",
   },
   {
     q: "Can I use this site to diagnose my pet?",
@@ -203,7 +203,7 @@ export default function Home() {
           <div className="mt-8 grid gap-8 md:grid-cols-3">
             {[
               { icon: ClipboardCheck, title: "Primary sources", text: "Claims are checked against veterinary association guidelines, university veterinary centers and published research, and linked at the end of each article." },
-              { icon: Sparkles, title: "Honest about how it is made", text: "Drafts use AI assistance and are edited and fact-checked by a person. We say so in our editorial policy." },
+              { icon: Sparkles, title: "Honest about how it is made", text: "Every guide is edited and fact-checked by a person. How we work, tools included, is in our editorial policy." },
               { icon: ShieldCheck, title: "Vet review, clearly labeled", text: "A named veterinary reviewer is shown only when a licensed veterinarian has reviewed that article. No reviewer, no badge." },
             ].map(({ icon: Icon, title, text }) => (
               <div key={title}>

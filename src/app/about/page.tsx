@@ -87,8 +87,8 @@ export default function AboutPage() {
       <ol>
         <li>We choose a question that pet owners really ask, then read what the main veterinary bodies say about it.</li>
         <li>
-          We draft the guide. We use AI tools to help organize and draft text. We say so openly, because you should
-          know. AI is not treated as a source of facts.
+          We draft the guide, using writing tools that are explained in the editorial policy. Tools are never treated
+          as a source of facts.
         </li>
         <li>
           The editor checks each claim, number and recommendation against the sources, rewrites what is unclear and
