@@ -2,8 +2,12 @@
 // Server Actions. It reads/writes the auth session through Next.js cookies.
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 
 export async function createClient() {
+  // The Supabase client reads the clock while it loads the session, which Next.js
+  // rejects during prerendering. Waiting for a real request first avoids that error.
+  await connection();
   // In this Next.js version cookies() is async, so it must be awaited.
   const cookieStore = await cookies();
 
