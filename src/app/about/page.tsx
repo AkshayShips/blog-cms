@@ -25,17 +25,39 @@ export default function AboutPage() {
       </p>
 
       <h2>Who runs the site</h2>
+      <div className="not-prose my-6 flex items-center gap-5 rounded-2xl border border-line bg-surface p-5">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/akshay-singh.jpg"
+          alt="Akshay Singh, founder and editor of PawPath"
+          width={96}
+          height={96}
+          className="h-24 w-24 shrink-0 rounded-2xl object-cover"
+        />
+        <div>
+          <p className="font-display text-xl font-bold tracking-tight">Akshay Singh</p>
+          <p className="text-sm text-muted">Founder and editor</p>
+          <p className="mt-1 text-sm">
+            <a href="mailto:akshaywritesai@gmail.com">akshaywritesai@gmail.com</a>
+          </p>
+        </div>
+      </div>
       <p>
-        {SITE_NAME} is run by one person, not a clinic or a media company. The site owner plans the topics, edits every
-        guide, checks claims against the sources, and handles reader messages. There is no veterinarian on staff, and
-        we do not claim there is. Articles show a veterinary reviewer only when a licensed veterinarian has really
-        reviewed that specific article, and today none do. Until that changes, treat every guide as careful general
-        information, not as professional advice.
+        Hi, I&rsquo;m Akshay Singh. I&rsquo;m a college student and independent builder, and I started {SITE_NAME} because
+        I wanted pet health information that is easy to read and honest about where it comes from. I plan the topics,
+        edit every guide, check the claims against their sources and answer the messages that arrive. I also built the
+        site itself.
       </p>
       <p>
-        Adding a qualified veterinary reviewer is the single most useful improvement we can make, and it is on the
-        list. When it happens, the reviewer&rsquo;s name and credentials will appear on this page and on each article
-        they check.
+        I am not a veterinarian, and there is no vet on staff. I say so up front, because it should shape how you use
+        what you read here. Articles show a veterinary reviewer only when a licensed veterinarian has really reviewed
+        that specific article, and today none do. Until that changes, treat every guide as carefully researched general
+        information, not professional advice.
+      </p>
+      <p>
+        Bringing in a qualified veterinary reviewer is the most useful improvement I can make, and it is on the list.
+        If you are a licensed vet and would like to help, please <Link href="/contact">get in touch</Link>. When a
+        reviewer joins, their name and credentials will appear here and on each article they check.
       </p>
 
       <h2>What we cover, and what we do not</h2>

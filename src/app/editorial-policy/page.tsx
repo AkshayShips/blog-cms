@@ -20,10 +20,10 @@ export default function EditorialPolicyPage() {
 
       <h2>Who is responsible</h2>
       <p>
-        {SITE_NAME} is edited by its owner, who is accountable for everything published. There is no separate
-        newsroom. Articles are credited to the {SITE_NAME} Editorial Team, which means the guide has been through the
-        process below. Nothing is published under a made-up name, and we never present a writer or reviewer with
-        credentials they do not hold.
+        {SITE_NAME} is edited by its founder, Akshay Singh, who is accountable for everything published. There is no
+        separate newsroom. Articles are credited to the {SITE_NAME} Editorial Team, which means the guide has been
+        through the process below. Nothing is published under a made-up name, and we never present a writer or
+        reviewer with credentials they do not hold. Akshay is not a veterinarian.
       </p>
 
       <h2>How we choose topics</h2>

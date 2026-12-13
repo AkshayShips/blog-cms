@@ -13,7 +13,7 @@ export function siteUrl(): string {
 }
 
 /** Public contact address shown on the Contact page (set in Vercel env). */
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "akshaywritesai@gmail.com";
 
 /** AdSense publisher id like "ca-pub-1234567890123456". Ads stay off until set. */
 export const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? "";
