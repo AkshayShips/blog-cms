@@ -68,6 +68,13 @@ Admin layout
 - Left sidebar (`AdminSidebar`) grouped Write / Grow / Earn. Each page: `<main className="mx-auto w-full max-w-5xl px-4 py-8">`, `h1` `font-display text-3xl`, one muted intro sentence, then `<Flash>`.
 - Forms use `<form action={serverAction}>` and redirect with `back()` from `src/lib/admin-flash.ts`.
 
+## Article page
+
+- Order: breadcrumb, header (category pill, h1, byline, reading time, dates, trust note), **banner**, contents, article, disclaimer, tags, **Latest guides**.
+- Banner: `ArticleBanner`, full page width, `rounded-3xl`, `aspect-[16/9]` on phones and `aspect-[21/9]` from `sm`, border only. Uses `cover_image_url`; without one it falls back to the generated `/covers/<slug>` image, so every guide has a banner. The same image is the card thumbnail (`PostCard`, 16:9). Recommended source: 1600 x 900 px.
+- Table of contents: `ArticleToc`. Sticky rail from `lg` (accent marker slides to the section being read, "% read" bar), collapsible card below `lg`, thin `amber` reading-progress bar at the top of the viewport. All motion stops under `prefers-reduced-motion`.
+- Latest guides: three `PostCard`s, newest first, excluding the current post, with an "All guides" pill link.
+
 ## Mascots
 
 `src/components/Mascot.tsx`: `Biscuit` (dog), `Miso` (cat). Poses `idle`, `wave`, `sleep`, `alert`. Used in the hero checker, the Dogs/Cats tiles, newsletter success, 404 and empty states. Never in the article column, never more than two on screen, always `aria-hidden`.

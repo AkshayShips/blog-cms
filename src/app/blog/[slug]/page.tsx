@@ -5,12 +5,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
+import { ArticleBanner } from "@/components/ArticleBanner";
+import { ArticleToc } from "@/components/ArticleToc";
+import { PostCard } from "@/components/PostCard";
 import { Markdown, extractHeadings } from "@/components/Markdown";
 import { formatDate } from "@/lib/format";
-import { getPostBySlug, getPublishedSlugs } from "@/lib/posts";
+import { getPostBySlug, getPublishedPosts, getPublishedSlugs } from "@/lib/posts";
 import { DEFAULT_DISCLOSURE, getSettings } from "@/lib/settings";
 import { SITE_NAME, siteUrl } from "@/lib/site";
-import { ShieldCheck } from "lucide-react";
+import { ArrowRight, Clock, ShieldCheck } from "lucide-react";
 
 function absolute(url: string, base: string): string {
   return url.startsWith("/") ? `${base}${url}` : url;
@@ -128,6 +131,8 @@ export default async function BlogPostPage({
   };
 
   const headings = extractHeadings(post.content);
+  const minutes = Math.max(1, Math.round(post.content.split(/\s+/).length / 220));
+  const latest = (await getPublishedPosts()).filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
     <main className="mx-auto w-full max-w-[62rem] px-4 py-10">
@@ -147,66 +152,60 @@ export default async function BlogPostPage({
           </>
         )}
       </nav>
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,43rem)_14rem] lg:justify-center">
-      <article>
+      <header className="max-w-3xl">
+        {post.categories && (
+        <Link
+            href={`/category/${post.categories.slug}`}
+            className="rounded-full bg-mint px-3 py-1 text-sm font-medium text-foreground hover:brightness-95"
+          >
+            {post.categories.name}
+        </Link>
+        )}
+      <h1 className="mt-4 text-[clamp(2.25rem,5vw,3.5rem)] font-medium leading-[1.1] tracking-tight">
+          {post.title}
+      </h1>
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
+        <span>
+            By{" "}
+            {post.byline ? (
+            <span className="font-medium text-foreground">{post.byline.name}</span>
+            ) : (
+            <Link href="/editorial-policy" className="font-medium text-foreground hover:text-accent">{SITE_NAME} Editorial Team</Link>
+            )}
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <Clock className="h-3.5 w-3.5" aria-hidden="true" /> {minutes} min read
+        </span>
+          {post.published_at && (
+          <span>
+              Published <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
+          </span>
+          )}
+          {post.updated_at && post.published_at && formatDate(post.updated_at) !== formatDate(post.published_at) && (
+          <span>
+              Updated <time dateTime={post.updated_at}>{formatDate(post.updated_at)}</time>
+          </span>
+          )}
+      </div>
+      <p className="mt-3 flex items-start gap-2 rounded-xl bg-sage-soft px-3.5 py-2.5 text-sm text-foreground/80">
+        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
+          {reviewerName ? (
+          <span>
+              Medically reviewed by <strong>{reviewerName}</strong>. See our <Link href="/editorial-policy" className="underline">editorial policy</Link>.
+          </span>
+          ) : (
+          <span>
+              Fact-checked against veterinary sources. Not a substitute for advice from your vet. <Link href="/editorial-policy" className="underline">How we make guides</Link>.
+          </span>
+          )}
+      </p>
+      </header>
+      <ArticleBanner src={post.cover_image_url} alt={post.cover_image_alt} slug={post.slug} />
+      {headings.length > 2 && <div className="mt-6 lg:hidden"><ArticleToc headings={headings} variant="mobile" /></div>}
+      <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,43rem)_15rem] lg:justify-center">
+      <article data-article>
         {disclosure && (
           <p className="mb-6 rounded-xl bg-sunken px-3.5 py-2.5 text-sm text-muted">{disclosure}</p>
-        )}
-        <header className="mb-8">
-          {post.categories && (
-            <Link
-              href={`/category/${post.categories.slug}`}
-              className="rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent"
-            >
-              {post.categories.name}
-            </Link>
-          )}
-          <h1 className="mt-4 text-[clamp(2.25rem,5vw,3.5rem)] font-medium leading-[1.1] tracking-tight">
-            {post.title}
-          </h1>
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
-            <span>
-              By{" "}
-              {post.byline ? (
-                <span className="font-medium text-foreground/80">{post.byline.name}</span>
-              ) : (
-                <Link href="/editorial-policy" className="font-medium text-foreground/80 hover:text-accent">{SITE_NAME} Editorial Team</Link>
-              )}
-            </span>
-            {post.published_at && (
-              <span>
-                Published <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
-              </span>
-            )}
-            {post.updated_at && post.published_at && formatDate(post.updated_at) !== formatDate(post.published_at) && (
-              <span>
-                Updated <time dateTime={post.updated_at}>{formatDate(post.updated_at)}</time>
-              </span>
-            )}
-          </div>
-          <p className="mt-3 flex items-start gap-2 rounded-xl bg-sage-soft px-3.5 py-2.5 text-sm text-foreground/80">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
-            {reviewerName ? (
-              <span>
-                Medically reviewed by <strong>{reviewerName}</strong>. See our <Link href="/editorial-policy" className="underline">editorial policy</Link>.
-              </span>
-            ) : (
-              <span>
-                Fact-checked against veterinary sources. Not a substitute for advice from your vet. <Link href="/editorial-policy" className="underline">How we make guides</Link>.
-              </span>
-            )}
-          </p>
-        </header>
-
-        {post.cover_image_url && (
-          // Plain <img> on purpose: cover images can live on any host, and
-          // next/image would need each host allow-listed in next.config.ts.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={post.cover_image_url}
-            alt={post.cover_image_alt ?? ""}
-            className="mb-10 w-full rounded-xl"
-          />
         )}
 
         <Markdown>{post.content}</Markdown>
@@ -234,19 +233,31 @@ export default async function BlogPostPage({
       </article>
       {headings.length > 2 && (
         <aside className="hidden lg:block">
-          <nav aria-label="On this page" className="sticky top-24 border-l border-line pl-5 text-sm">
-            <p className="font-medium">In this guide</p>
-            <ol className="mt-3 space-y-2.5 text-muted">
-              {headings.map((h) => (
-                <li key={h.id}>
-                  <a href={`#${h.id}`} className="hover:text-accent">{h.text}</a>
-                </li>
-              ))}
-            </ol>
-          </nav>
+          <ArticleToc headings={headings} variant="rail" />
         </aside>
       )}
       </div>
+
+      {latest.length > 0 && (
+        <section aria-labelledby="latest-heading" className="mt-20 border-t border-line pt-12">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 id="latest-heading" className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+              Latest guides
+            </h2>
+            <Link
+              href="/blog"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-edge bg-surface px-5 text-sm font-semibold hover:bg-sunken"
+            >
+              All guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {latest.map((p) => (
+              <PostCard key={p.id} post={p} />
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   );
 }

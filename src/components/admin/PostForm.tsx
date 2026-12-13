@@ -319,8 +319,13 @@ export function PostForm({
 
       <div>
         <label htmlFor="cover" className={labelClass}>
-          Cover image
+          Banner and thumbnail image
         </label>
+        <p className={`${hintClass} mb-2`}>
+          One image does both jobs: the wide banner at the top of the article and the thumbnail on cards. Use 1600 ×
+          900 px (16:9) with the subject in the middle. Leave it empty and an automatic banner is generated, so no guide
+          is ever published without one.
+        </p>
         <div className="flex flex-wrap items-center gap-3">
           <input
             id="cover"
@@ -343,7 +348,7 @@ export function PostForm({
           </label>
         </div>
         <label htmlFor="coverAlt" className={`${labelClass} mt-3`}>
-          Cover image alt text
+          Banner image alt text
         </label>
         <input
           id="coverAlt"
@@ -353,14 +358,30 @@ export function PostForm({
           className={inputClass}
           placeholder="Describe the picture in one sentence"
         />
-        {form.coverImageUrl && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={form.coverImageUrl}
-            alt="Cover preview"
-            className="mt-3 max-h-48 rounded-xl"
-          />
-        )}
+        <div className="mt-3 grid gap-3 sm:grid-cols-[2fr_1fr]">
+          <div>
+            <p className={hintClass}>Article banner</p>
+            <div className="mt-1 aspect-[21/9] overflow-hidden rounded-2xl border border-line bg-mist">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={form.coverImageUrl || (form.slug ? `/covers/${form.slug}` : "")}
+                alt=""
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+          <div>
+            <p className={hintClass}>Card thumbnail</p>
+            <div className="mt-1 aspect-[16/9] overflow-hidden rounded-xl border border-line bg-mist">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={form.coverImageUrl || (form.slug ? `/covers/${form.slug}` : "")}
+                alt=""
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
       </div>
 
       <fieldset className="space-y-4 rounded-xl border border-line p-4">
