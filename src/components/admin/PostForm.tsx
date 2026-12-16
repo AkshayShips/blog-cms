@@ -14,13 +14,28 @@ import {
   primaryBtn,
   secondaryBtn,
 } from "@/components/admin/ui";
+import { CopyButton } from "@/components/admin/CopyButton";
 import { SeoPanel } from "@/components/admin/SeoPanel";
 import { SerpPreview } from "@/components/admin/SerpPreview";
+import { parseArticlePaste, type PasteFieldKey, type PasteResult } from "@/lib/article-paste";
 import { scorePost } from "@/lib/seo/score";
 import { slugify } from "@/lib/slug";
 import { createClient } from "@/lib/supabase/client";
 
 export type PostFormInitial = Omit<SavePostInput, "id"> & { id?: string };
+
+const FIELD_NAMES: Record<PasteFieldKey, string> = {
+  title: "Title",
+  seoTitle: "SEO title",
+  seoDescription: "Meta description",
+  slug: "URL slug",
+  focusKeyword: "Focus keyword",
+  excerpt: "Excerpt",
+  categoryName: "Category",
+  tags: "Tags",
+  coverImageAlt: "Banner alt text",
+  content: "Article body",
+};
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 // SVG is deliberately excluded: SVG files can carry scripts.
@@ -62,6 +77,10 @@ export function PostForm({
   const [uploading, setUploading] = useState(false);
   const [saving, startSaving] = useTransition();
   const contentRef = useRef<HTMLTextAreaElement>(null);
+  const [pasteText, setPasteText] = useState("");
+  const [pasteResult, setPasteResult] = useState<
+    (PasteResult & { notes: string[] }) | null
+  >(null);
 
   const origin = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com").replace(/\/+$/, "");
   const seo = useMemo(
@@ -71,6 +90,50 @@ export function PostForm({
 
   function set<K extends keyof PostFormInitial>(key: K, value: PostFormInitial[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
+  }
+
+  // Reads a whole pasted article and fills the matching fields. Nothing is saved
+  // until the author presses Save draft or Publish.
+  function applyPaste() {
+    const result = parseArticlePaste(pasteText);
+    const notes: string[] = [];
+    const f = { ...result.fields };
+
+    if (f.categoryName) {
+      const match = categoryNames.find((n) => n.toLowerCase() === f.categoryName!.toLowerCase());
+      if (match) f.categoryName = match;
+      else notes.push(`Category “${f.categoryName}” does not exist yet. Saving would create it. Pick an existing one if that is not what you want.`);
+    }
+    if (f.tags) {
+      const known = new Map(tagNames.map((n) => [n.toLowerCase(), n]));
+      const out: string[] = [];
+      const fresh: string[] = [];
+      for (const t of f.tags.split(",").map((x) => x.trim()).filter(Boolean)) {
+        const hit = known.get(t.toLowerCase());
+        if (hit) out.push(hit);
+        else {
+          out.push(t);
+          fresh.push(t);
+        }
+      }
+      f.tags = out.join(", ");
+      if (fresh.length) notes.push(`New tags that will be created: ${fresh.join(", ")}.`);
+    }
+
+    const keys = Object.keys(f) as PasteFieldKey[];
+    if (keys.length === 0) {
+      setPasteResult({ ...result, notes });
+      return;
+    }
+    const hasWork = form.content.trim().length > 200 || (form.title.trim() && Boolean(form.id));
+    if (hasWork && !window.confirm("This replaces the fields found in your paste, including the article body. Continue?")) {
+      return;
+    }
+    setForm((prev) => ({ ...prev, ...f }));
+    if (f.slug) setSlugTouched(true);
+    setPreview(false);
+    setMessage(null);
+    setPasteResult({ ...result, notes });
   }
 
   function onTitleChange(title: string) {
@@ -167,6 +230,97 @@ export function PostForm({
       className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_23rem]"
     >
       <div className="min-w-0 space-y-6">
+      <details
+        open={!initial.id}
+        className="rounded-2xl border border-line bg-mist p-4"
+      >
+        <summary className="cursor-pointer text-sm font-semibold">
+          Paste a full article
+          <span className="ml-2 font-normal text-muted">fills the title, meta description, slug and body for you</span>
+        </summary>
+        <div className="mt-3 space-y-3">
+          <textarea
+            id="pasteArticle"
+            aria-label="Paste the full article here"
+            value={pasteText}
+            onChange={(e) => setPasteText(e.target.value)}
+            rows={8}
+            className={`${inputClass} font-mono leading-relaxed`}
+            placeholder={"Title: …\nMeta description: …\nSlug: …\nFocus keyword: …\n---\nArticle text in Markdown…"}
+          />
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={applyPaste}
+              disabled={!pasteText.trim()}
+              className={primaryBtn}
+            >
+              Fill the form
+            </button>
+            {pasteText && (
+              <button
+                type="button"
+                onClick={() => {
+                  setPasteText("");
+                  setPasteResult(null);
+                }}
+                className="text-sm text-muted hover:text-foreground"
+              >
+                Clear
+              </button>
+            )}
+            <p className={`${hintClass} m-0`}>
+              Labels such as “Title:”, “Meta description:” and “Slug:” are recognised. A first # heading becomes the title. Author and reviewer lines are ignored.
+            </p>
+          </div>
+
+          {pasteResult && (
+            <div className="space-y-3 rounded-xl border border-line bg-surface p-3 text-sm" role="status">
+              {pasteResult.detected.length > 0 ? (
+                <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+                  {pasteResult.detected.map((d) => (
+                    <li key={d.field} className="flex gap-2">
+                      <span className="text-sage" aria-hidden="true">✓</span>
+                      <span>
+                        {FIELD_NAMES[d.field]}
+                        <span className="text-muted">
+                          {" "}
+                          {d.field === "content" ? "(the rest of the text)" : d.source === "label" ? "(from its label)" : `(${d.source})`}
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-emergency">Nothing could be recognised. Add a “Title:” line and a blank line before the article.</p>
+              )}
+              {[...pasteResult.notes, ...pasteResult.warnings].length > 0 && (
+                <ul className="list-disc space-y-1 pl-5 text-foreground/85">
+                  {[...pasteResult.notes, ...pasteResult.warnings].map((w) => (
+                    <li key={w}>{w}</li>
+                  ))}
+                </ul>
+              )}
+              {pasteResult.imagePrompts.length > 0 && (
+                <div>
+                  <p className="font-medium">Image prompts found (not saved with the post)</p>
+                  <ul className="mt-1 space-y-2">
+                    {pasteResult.imagePrompts.map((p, idx) => (
+                      <li key={`${p.id}-${idx}`} className="rounded-xl bg-sunken p-2.5">
+                        <p className="text-xs font-medium uppercase tracking-wide text-muted">{p.id}</p>
+                        <p className="mt-0.5">{p.prompt}</p>
+                        <p className="mt-1 text-xs"><CopyButton text={p.prompt} label="Copy prompt" /></p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <p className={hintClass}>Review each field below, then press Save draft. Nothing is saved yet.</p>
+            </div>
+          )}
+        </div>
+      </details>
+
       <div>
         <label htmlFor="title" className={labelClass}>
           Title
