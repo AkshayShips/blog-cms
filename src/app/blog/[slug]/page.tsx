@@ -21,6 +21,9 @@ function absolute(url: string, base: string): string {
 
 export async function generateStaticParams() {
   const slugs = await getPublishedSlugs();
+  // Cache Components needs at least one prebuilt path. With no published posts
+  // yet, prebuild one placeholder path; the page answers it with a 404.
+  if (slugs.length === 0) return [{ slug: "no-posts-yet" }];
   return slugs.map((slug) => ({ slug }));
 }
 
