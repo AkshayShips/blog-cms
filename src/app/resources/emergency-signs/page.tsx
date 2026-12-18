@@ -22,14 +22,13 @@ type Sign = {
 const SIGNS: Sign[] = [
   {
     title: "Trouble breathing",
-    text: "Open-mouth breathing in a cat, labored or noisy breathing, gasping, or blue, gray or very pale gums.",
+    text: "Open-mouth breathing in a cat, labored or noisy breathing, gasping, or blue, purple or very pale gums or tongue.",
     detail:
-      "You may see the belly and chest working hard, a stretched-out neck, elbows held away from the body, or a pet that will not lie down. Cats rarely pant, so open-mouth breathing in a cat is always worth a call. Pet owners often miss how quickly breathing trouble gets worse.",
+      "You may see the belly and chest working hard, a pet that will not lie down or settle, or one that stands with its head up and front legs apart. Cats do not normally breathe with their mouth open, so a panting or open-mouth cat should be treated as an emergency. Go straight to a vet and call from the car.",
     prevent: [
-      "Keep regular check-ups. Heart, lung and airway problems are easier to manage when found early.",
-      "Keep your pet away from smoke, strong sprays and very hot, humid rooms.",
-      "Flat-faced breeds such as pugs, bulldogs and Persians tire quickly in heat. Ask your vet how to manage exercise for yours.",
-      "Learn what your pet's normal breathing looks like at rest so a change stands out.",
+      "Keep regular check-ups, and ask your vet about any cough, noisy breathing or tiring easily.",
+      "Flat-faced breeds such as pugs, bulldogs and Persian cats cannot cool themselves by panting as well. Ask your vet how to manage exercise and heat for yours.",
+      "Learn your pet's normal resting breathing rate (often 15 to 30 breaths a minute, counted while asleep or calm). A rate that stays above 40 to 60 is a reason to call your vet.",
     ],
   },
   {
@@ -46,21 +45,21 @@ const SIGNS: Sign[] = [
   },
   {
     title: "Seizures",
-    text: "A seizure lasting more than a few minutes, several in a row, or a first seizure.",
+    text: "A seizure lasting 5 minutes or more, several in a row, or a first seizure.",
     detail:
-      "During a seizure a pet may fall, paddle, drool or lose control of the bladder. Keep your hands away from the mouth, clear nearby objects and note when it started. A first seizure still needs a vet visit, even if your pet seems normal afterwards.",
+      "During a seizure a pet may fall, paddle, drool or lose control of the bladder. Keep your hands away from the mouth, clear nearby objects and time it. Do not restrain your pet, wrap them up or put anything in their mouth. Call your vet once it stops. A first seizure still needs a vet exam, even if your pet seems normal afterwards.",
     prevent: [
       "If your pet has epilepsy, give the prescribed medicine on schedule and never stop or change it without your vet.",
       "Keep a short diary of seizures (date, length, what happened before) to show your vet.",
       "Store toxins such as xylitol products, rodent bait and human medicines out of reach, because poisoning can cause seizures.",
-      "Block access to stairs, pools and balconies, so a seizure does not become an injury.",
+      "Keep your pet away from stairs, pools and open balconies where you can, so a seizure does not become an injury.",
     ],
   },
   {
     title: "Suspected poisoning",
     text: "Your pet ate chocolate, xylitol, grapes, lilies, medication, rat bait or anything else toxic. Call right away, even if they seem fine.",
     detail:
-      "Signs can be delayed by hours or days, so a pet that looks fine can still be in danger. Do not wait for symptoms and do not try to make your pet vomit unless a vet or poison service tells you to. Keep the packaging so you can tell them exactly what was eaten and how much.",
+      "Signs can take hours or even days to appear, so a pet that looks fine may still be in danger. Call a vet or poison helpline right away. Do not try to make your pet vomit unless a vet or poison service tells you to, and never at home with a cat. Keep the packaging, or take photos, so you can tell them what was eaten and how much.",
     prevent: [
       "Store human foods, medicines, cleaners, rodent bait and antifreeze in closed cupboards, out of reach.",
       "Check our toxic foods guide, and keep lilies away from cats.",
@@ -74,9 +73,9 @@ const SIGNS: Sign[] = [
     detail:
       "A pet may pace, drool, look uncomfortable and try to vomit without bringing anything up. The belly can look tight and enlarged. This can become fatal within hours, so go straight to a vet.",
     prevent: [
-      "If you have a large, deep-chested breed, ask your vet about bloat risk and whether a preventive surgery is worth discussing.",
-      "Ask your vet about meal size and timing, and about exercise around mealtimes.",
-      "Avoid sudden diet changes and stressful mealtimes, and keep food bins locked.",
+      "If you have a large or deep-chested breed, or a relative had bloat, ask your vet about a preventive stomach-tacking surgery (gastropexy), often done at spay or neuter. It lowers the risk of the stomach twisting but does not stop it filling with gas.",
+      "Feed two or more smaller meals a day instead of one big meal, slow down fast eaters, and limit activity soon after meals.",
+      "Keep food bins locked so your dog cannot gorge.",
       "Know the signs now, so you act within minutes.",
     ],
   },
@@ -84,48 +83,47 @@ const SIGNS: Sign[] = [
     title: "Straining to urinate",
     text: "Repeated trips to the litter box or outside with little or no urine, crying, or licking the area. In male cats this can mean a blockage and is an emergency.",
     detail:
-      "A pet may squat again and again, pass only drops, or cry. A blocked cat can become critically ill within a day or so. Do not wait to see if it passes.",
+      "A pet may squat again and again, pass only drops, or cry. A blocked cat can become life-threatening within about 24 to 48 hours. Do not wait to see if it passes.",
     prevent: [
-      "Keep fresh water available, and consider several water bowls or a fountain for cats.",
-      "Ask your vet whether wet food or a urinary diet suits your cat, especially a male cat that has had urinary problems before.",
-      "Keep litter boxes clean and in quiet spots, with at least one box per cat plus one spare.",
-      "Help overweight pets reach a healthy weight with your vet, and reduce stress at home.",
-      "Let dogs out often, since holding urine for long periods can cause trouble.",
+      "Keep fresh, clean water available at all times.",
+      "Ask your vet about wet or urinary diets, especially for a male cat that has had urinary trouble before, and keep feeding routines steady.",
+      "Keep litter boxes clean and in quiet spots, one per cat plus one extra.",
+      "Help an overweight cat slim down with your vet, and limit stress and big changes at home.",
+      "Give dogs regular toilet breaks.",
     ],
   },
   {
     title: "Heavy or uncontrolled bleeding, or major trauma",
     text: "Being hit by a car, a fall, a serious bite, or any wound that will not stop bleeding.",
     detail:
-      "Internal injuries can hide behind a pet that looks fairly normal, so any major trauma needs a vet check even if there is no visible wound. Press a clean cloth on bleeding on the way and call ahead.",
+      "Internal bleeding may not show on the outside, so any major trauma needs a vet check. Press a clean cloth firmly on bleeding and add more cloth rather than lifting it to look. Call ahead on the way.",
     prevent: [
       "Walk dogs on a leash near roads, and use a secure, well-fenced yard.",
       "Keep cats indoors or in a secure outdoor enclosure to cut the risk of cars and fights.",
-      "Use a carrier or a car harness for travel, and keep windows and balcony doors secure.",
-      "Keep vaccinations up to date, and see a vet after any bite, since bite wounds can hide deep damage and infection.",
+      "Use a carrier or a car harness for travel, and keep windows and balcony doors secure. These are general safety steps.",
+      "See a vet after any bite, even if the wound looks small. Bites are often more serious than they look and can get infected.",
     ],
   },
   {
     title: "Heatstroke",
-    text: "Heavy panting, drooling, bright red gums, vomiting or collapse after heat or exercise. Start cooling with room-temperature water and go to a vet.",
+    text: "Heavy panting, drooling, bright red gums, vomiting or collapse after heat or exercise. Start cooling with cool (not ice-cold) water and go to a vet.",
     detail:
-      "Pets cool down mainly by panting, which stops working well in hot, humid air. Use room-temperature water, not ice, and keep cooling on the way. Even a pet that seems to recover needs a vet check.",
+      "Pets cool down mainly by panting, which stops working well in hot, humid air. Use cool water and a fan, and do not use ice or ice baths. Keep cooling on the way. Contact a vet even if your pet seems to improve, because problems can follow.",
     prevent: [
-      "Never leave a pet in a parked car, even for a few minutes and even with a window cracked.",
+      "Never leave a pet in a parked car, even in the shade or with the windows cracked.",
       "Walk early or late on hot days, carry water, and avoid hot pavement.",
       "Give shade, fresh water and airflow at all times outdoors.",
-      "Take extra care with flat-faced breeds, thick-coated dogs, seniors and overweight pets.",
+      "Take extra care with short-nosed breeds such as pugs, bulldogs and Persian cats, and with thick-coated, overweight, senior and heart or breathing-impaired pets.",
     ],
   },
   {
     title: "Eye injury",
     text: "A bulging, cloudy or squinting eye, or anything stuck in the eye.",
     detail:
-      "Eye problems can worsen fast and may threaten sight. Stop your pet pawing or rubbing the eye, and do not use human eye drops unless a vet says so.",
+      "Eye problems can worsen fast and may threaten sight. Try to stop your pet pawing or rubbing the eye, which can make an injury worse. Do not put drops, ointment or home remedies in the eye unless a vet tells you to.",
     prevent: [
       "Keep dogs away from sticks, thorny bushes and fights with other animals.",
-      "Keep cats' claws trimmed and introduce pets to each other gradually.",
-      "Ask your vet or groomer about trimming hair that touches the eyes.",
+      "Introduce pets to each other gradually, and ask your vet about hair that touches the eyes.",
       "Do not let dogs hang their heads out of moving car windows.",
     ],
   },
@@ -136,9 +134,9 @@ const SIGNS: Sign[] = [
       "Young, small and older pets can become dehydrated quickly. Black, tarry stool, blood, a swollen belly or a pet that seems very weak all raise the urgency.",
     prevent: [
       "Keep up vaccinations, parasite control and deworming on the schedule your vet sets.",
-      "Change foods gradually over several days, and avoid table scraps and fatty foods.",
+      "Change foods gradually over several days, and ask your vet before feeding table scraps or fatty foods.",
       "Keep bins closed and small objects such as socks, toys and string away from pets.",
-      "Always have fresh water out, and wash hands and bowls to limit germs.",
+      "Always have fresh water out.",
     ],
   },
   {
@@ -150,12 +148,12 @@ const SIGNS: Sign[] = [
       "Keep regular check-ups, including dental checks, since mouth pain is a common cause of eating less.",
       "Keep feeding times and foods steady, and avoid sudden changes.",
       "Weigh your pet regularly so changes are noticed early.",
-      "Ask your vet before putting an overweight cat on a diet, because it must be gradual.",
+      "If your cat is overweight, ask your vet to plan the weight loss. Crash diets and long spells without food can be dangerous for cats.",
     ],
   },
   {
     title: "Difficult labor or other pregnancy trouble",
-    text: "Strong contractions for a long time with no baby, green discharge with no birth, or a very weak mother.",
+    text: "Strong straining for 20 to 30 minutes with no baby, green discharge with no baby born, a long gap between babies, or a very weak or ill mother. These timings come from dog sources; ask your vet what applies to your pet.",
     detail:
       "Call your vet as soon as labor looks stalled or the mother seems distressed. Waiting can put both the mother and the young at risk.",
     prevent: [
