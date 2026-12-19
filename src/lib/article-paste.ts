@@ -8,6 +8,7 @@
 //   **Meta description:** ...   bold labels
 //   ---\ntitle: ...\n---   front matter
 //   # Heading               a first H1 becomes the title when there is no Title label
+//   === END OF PASTE BLOCK ===   a whole article file: later notes are not part of the article
 // Author and reviewer lines are ignored on purpose: a reviewer name may only be
 // entered by hand, and only when a real licensed vet reviewed the article.
 import { slugify } from "./slug";
@@ -182,6 +183,9 @@ export function parseArticlePaste(input: string): PasteResult {
   // A whole paste wrapped in one code fence: unwrap it.
   const fenced = /^```[a-zA-Z]*\n([\s\S]*?)\n```$/.exec(text);
   if (fenced && !fenced[1].includes("```")) text = fenced[1].trim();
+  // A whole article file: everything after the "END OF PASTE BLOCK" line is notes, not the article.
+  const endMarker = /^[ \t]*(?:<!--|[=#>\-*_ \t])*end of paste block[ \t]*(?:-->|[=#>\-*_ \t])*$/im.exec(text);
+  if (endMarker) text = text.slice(0, endMarker.index).trim();
 
   if (!text) {
     return { fields, detected, imagePrompts, ignored, warnings: ["Nothing was pasted."] };
