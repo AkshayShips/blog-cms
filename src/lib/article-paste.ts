@@ -8,6 +8,7 @@
 //   **Meta description:** ...   bold labels
 //   ---\ntitle: ...\n---   front matter
 //   # Heading               a first H1 becomes the title when there is no Title label
+//   [IMAGE id | alt: .. | caption: .. | file: .. | prompt: ..]   a picture placeholder, one line, where the picture goes
 //   === END OF PASTE BLOCK ===   a whole article file: later notes are not part of the article
 // Author and reviewer lines are ignored on purpose: a reviewer name may only be
 // entered by hand, and only when a real licensed vet reviewed the article.
@@ -237,6 +238,38 @@ export function parseArticlePaste(input: string): PasteResult {
     break;
   }
   let body = lines.slice(i);
+
+  // Phase A2: picture placeholders written where the picture belongs, one line each:
+  //   [IMAGE inline-1 | alt: ... | caption: ... | file: ... | prompt: ...]
+  // They are taken out of the body and listed with the heading they follow.
+  {
+    const kept: string[] = [];
+    let lastHeading = "";
+    for (const raw of body) {
+      const t = raw.trim();
+      const hm = /^#{1,6}\s+(.+)$/.exec(t);
+      if (hm) lastHeading = hm[1].trim();
+      const im = /^\[IMAGE\s+([^|\]]{1,40}?)\s*\|(.+)\]$/i.exec(t);
+      if (!im) {
+        kept.push(raw);
+        continue;
+      }
+      const parts: Record<string, string> = {};
+      const re = /(?:^|\|)\s*(alt|caption|file|prompt)\s*:\s*/gi;
+      const marks: { key: string; start: number; end: number }[] = [];
+      let mm: RegExpExecArray | null;
+      while ((mm = re.exec(im[2])) !== null) marks.push({ key: mm[1].toLowerCase(), start: mm.index, end: re.lastIndex });
+      marks.forEach((m, k) => {
+        parts[m.key] = im[2].slice(m.end, k + 1 < marks.length ? marks[k + 1].start : undefined).trim().replace(/\|\s*$/, "").trim();
+      });
+      const id = im[1].trim().toLowerCase();
+      const where = id === "cover" ? "top of the article" : lastHeading ? `after “${lastHeading}”` : "top of the article";
+      if (parts.prompt) imagePrompts.push({ id: `${id} (${where})`, prompt: cleanValue(parts.prompt) });
+      else warnings.push(`Image placeholder "${id}" has no prompt.`);
+      if (id === "cover" && parts.alt && !fields.coverImageAlt) mark("coverImageAlt", cleanValue(parts.alt), "label");
+    }
+    body = kept;
+  }
 
   // Phase B: an "Image prompts" section at the end is collected and taken out of the body.
   const sectionAt = body.findIndex((l) => /^#{2,3}\s*(image prompts?|images? and alt text|image ideas)\s*$/i.test(l.trim()));
