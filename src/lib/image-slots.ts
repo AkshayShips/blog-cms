@@ -1,7 +1,7 @@
 // Picture slots inside an article body.
 //
 // A pasted article marks where each picture belongs with one line:
-//   <!-- IMAGE inline-1 | alt: ... | caption: Illustration | file: name.webp | prompt: ... -->
+//   <!-- IMAGE inline-1 | alt: ... | file: name.webp | prompt: ... -->
 // It is an HTML comment, so the public page never shows it (the Markdown
 // renderer ignores raw HTML), but the editor can read it, show the prompt, and
 // swap it for the real picture once an image is uploaded.
@@ -89,7 +89,9 @@ export function updateSlot(content: string, id: string, patch: Partial<Omit<Imag
 /** Markdown for a finished picture: the image, plus a short caption line when there is one. */
 export function imageMarkdown(alt: string, url: string, caption: string): string {
   const safeAlt = alt.replace(/[\[\]\n]/g, " ").replace(/\s+/g, " ").trim();
-  return caption.trim() ? `![${safeAlt}](${url})\n\n*${caption.trim()}*` : `![${safeAlt}](${url})`;
+  // "Illustration" is no longer shown under pictures; any other caption is kept.
+  const cap = caption.trim();
+  return cap && cap.toLowerCase() !== "illustration" ? `![${safeAlt}](${url})\n\n*${cap}*` : `![${safeAlt}](${url})`;
 }
 
 /** Pictures already placed in the article, in order. */
