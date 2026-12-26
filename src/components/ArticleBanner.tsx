@@ -1,7 +1,8 @@
 // The wide banner at the top of every article. It uses the post's cover image
 // (the same file is cropped as the card thumbnail in lists). When a post has no
 // image, the generated cover from /covers/[slug] is used, so no article is
-// ever published without a banner.
+// ever published without a banner. Uploaded covers keep their bottom edge in view
+// (object-bottom) because the title and watermark are drawn there.
 export function ArticleBanner({
   src,
   alt,
@@ -23,7 +24,7 @@ export function ArticleBanner({
           width={1600}
           height={686}
           fetchPriority="high"
-          className="h-full w-full object-cover"
+          className={`h-full w-full object-cover ${src ? "object-bottom" : ""}`}
         />
       </div>
     </figure>

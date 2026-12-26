@@ -8,10 +8,12 @@
 //   **Meta description:** ...   bold labels
 //   ---\ntitle: ...\n---   front matter
 //   # Heading               a first H1 becomes the title when there is no Title label
-//   [IMAGE id | alt: .. | caption: .. | file: .. | prompt: ..]   a picture placeholder, one line, where the picture goes
+//   [IMAGE id | alt: .. | caption: .. | file: .. | prompt: ..]   a picture placeholder, one line, where the picture goes.
+//     It is kept in the body as an HTML comment (see image-slots.ts) so the editor can show the prompt and fill it later.
 //   === END OF PASTE BLOCK ===   a whole article file: later notes are not part of the article
 // Author and reviewer lines are ignored on purpose: a reviewer name may only be
 // entered by hand, and only when a real licensed vet reviewed the article.
+import { serializeSlot, stripImageSlots } from "./image-slots";
 import { slugify } from "./slug";
 
 export type PasteFieldKey =
@@ -241,7 +243,8 @@ export function parseArticlePaste(input: string): PasteResult {
 
   // Phase A2: picture placeholders written where the picture belongs, one line each:
   //   [IMAGE inline-1 | alt: ... | caption: ... | file: ... | prompt: ...]
-  // They are taken out of the body and listed with the heading they follow.
+  // Each one stays in the body as a hidden comment line (so it saves with the post and the editor
+  // can show its prompt and alt text), and is also listed with the heading it follows.
   {
     const kept: string[] = [];
     let lastHeading = "";
@@ -249,7 +252,7 @@ export function parseArticlePaste(input: string): PasteResult {
       const t = raw.trim();
       const hm = /^#{1,6}\s+(.+)$/.exec(t);
       if (hm) lastHeading = hm[1].trim();
-      const im = /^\[IMAGE\s+([^|\]]{1,40}?)\s*\|(.+)\]$/i.exec(t);
+      const im = /^\[IMAGE\s+([^|\]]{1,40}?)\s*\|(.+)\]$/i.exec(t) ?? /^<!--\s*IMAGE\s+([^|>]{1,40}?)\s*\|(.+?)-->$/i.exec(t);
       if (!im) {
         kept.push(raw);
         continue;
@@ -267,6 +270,15 @@ export function parseArticlePaste(input: string): PasteResult {
       if (parts.prompt) imagePrompts.push({ id: `${id} (${where})`, prompt: cleanValue(parts.prompt) });
       else warnings.push(`Image placeholder "${id}" has no prompt.`);
       if (id === "cover" && parts.alt && !fields.coverImageAlt) mark("coverImageAlt", cleanValue(parts.alt), "label");
+      kept.push(
+        serializeSlot({
+          id,
+          alt: cleanValue(parts.alt ?? ""),
+          caption: cleanValue(parts.caption ?? ""),
+          file: cleanValue(parts.file ?? ""),
+          prompt: cleanValue(parts.prompt ?? ""),
+        }),
+      );
     }
     body = kept;
   }
@@ -386,7 +398,7 @@ export function parseArticlePaste(input: string): PasteResult {
     }
   }
   if (!fields.excerpt && content) {
-    const para = content
+    const para = stripImageSlots(content)
       .split(/\n\s*\n/)
       .map((p) => p.trim())
       .find((p) => p && !/^[#>|!\-*+]/.test(p) && !/^\d+[.)]\s/.test(p));
@@ -424,7 +436,7 @@ export function parseArticlePaste(input: string): PasteResult {
     if (w < 2 || w > 6) warnings.push(`Focus keyword has ${w} word${w === 1 ? "" : "s"}. Best is 2 to 6.`);
   }
   if (!fields.coverImageAlt) warnings.push("No cover image alt text found.");
-  if (content && /^#\s/m.test(content)) {
+  if (content && /^#\s/m.test(stripImageSlots(content))) {
     warnings.push("The body still has a level 1 heading (# ). The page title is already the H1; use ## for sections.");
   }
   const hit = LEFTOVERS.find((re) => re.test(text));
@@ -438,4 +450,20 @@ export function parseArticlePaste(input: string): PasteResult {
   }
 
   return { fields, detected, imagePrompts, ignored, warnings };
+}
+
+/**
+ * True when pasted text looks like a whole article file (labelled fields at the top)
+ * rather than an ordinary piece of text. The editor uses this to fill the form
+ * automatically the moment such a paste lands in the body box.
+ */
+export function looksLikeArticlePaste(input: string): boolean {
+  let text = input.replace(/^﻿/, "").replace(/\r\n?/g, "\n").trim();
+  const fenced = /^```[a-zA-Z]*\n([\s\S]*?)\n```$/.exec(text);
+  if (fenced && !fenced[1].includes("```")) text = fenced[1].trim();
+  if (text.length < 300) return false;
+  const head = text.split("\n").slice(0, 25).join("\n");
+  const labels = head.match(/^[ \t]*(?:\*\*)?(title|seo title|meta description|slug|focus keyword|excerpt|category|tags|cover alt text)(?:\*\*)?\s*:/gim) ?? [];
+  const distinct = new Set(labels.map((l) => l.replace(/[*:]/g, "").trim().toLowerCase()));
+  return distinct.size >= 3 || (distinct.has("title") && /^\s*---\s*$/m.test(head));
 }

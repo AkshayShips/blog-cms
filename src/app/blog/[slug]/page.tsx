@@ -1,6 +1,7 @@
 // A single blog post at /blog/[slug].
 // generateStaticParams prebuilds every published post at deploy time. Posts
 // published later are rendered on first visit and then cached.
+import { stripImageSlots } from "@/lib/image-slots";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -134,7 +135,7 @@ export default async function BlogPostPage({
   };
 
   const headings = extractHeadings(post.content);
-  const minutes = Math.max(1, Math.round(post.content.split(/\s+/).length / 220));
+  const minutes = Math.max(1, Math.round(stripImageSlots(post.content).split(/\s+/).length / 220));
   const latest = (await getPublishedPosts()).filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (

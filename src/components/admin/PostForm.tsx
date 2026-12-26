@@ -17,7 +17,19 @@ import {
 import { CopyButton } from "@/components/admin/CopyButton";
 import { SeoPanel } from "@/components/admin/SeoPanel";
 import { SerpPreview } from "@/components/admin/SerpPreview";
-import { parseArticlePaste, type PasteFieldKey, type PasteResult } from "@/lib/article-paste";
+import { looksLikeArticlePaste, parseArticlePaste, type PasteFieldKey, type PasteResult } from "@/lib/article-paste";
+import { composeCover } from "@/lib/cover-compose";
+import {
+  imageMarkdown,
+  parseImageSlots,
+  parseMarkdownImages,
+  replaceSlot,
+  setImageAlt,
+  slotPositions,
+  slotsForPreview,
+  updateSlot,
+} from "@/lib/image-slots";
+import { SITE_NAME } from "@/lib/site";
 import { scorePost } from "@/lib/seo/score";
 import { slugify } from "@/lib/slug";
 import { createClient } from "@/lib/supabase/client";
@@ -45,6 +57,27 @@ const IMAGE_TYPES: Record<string, string> = {
   "image/webp": "webp",
   "image/gif": "gif",
 };
+
+// An alt text box that keeps what you type (including trailing spaces) and reports each change.
+function AltField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+  const [v, setV] = useState(value);
+  return (
+    <label className="block text-sm">
+      <span className="font-medium">{label}</span>
+      <input
+        value={v}
+        maxLength={200}
+        onChange={(e) => {
+          setV(e.target.value);
+          onChange(e.target.value);
+        }}
+        className={`${inputClass} mt-1`}
+        placeholder="Describe the picture in one sentence"
+      />
+      {v.trim() === "" && <span className="mt-1 block text-xs text-emergency">Alt text is empty. Add a short description.</span>}
+    </label>
+  );
+}
 
 function Meter({ value, min, max, label }: { value: number; min: number; max: number; label: string }) {
   const tone = value === 0 ? "text-muted" : value >= min && value <= max ? "text-sage" : "text-foreground";
@@ -77,7 +110,8 @@ export function PostForm({
   const [uploading, setUploading] = useState(false);
   const [saving, startSaving] = useTransition();
   const contentRef = useRef<HTMLTextAreaElement>(null);
-  const [pasteText, setPasteText] = useState("");
+  const [pasteVersion, setPasteVersion] = useState(0);
+  const [coverOverlay, setCoverOverlay] = useState(true);
   const [pasteResult, setPasteResult] = useState<
     (PasteResult & { notes: string[] }) | null
   >(null);
@@ -88,14 +122,18 @@ export function PostForm({
     [form, origin],
   );
 
+  const slots = useMemo(() => parseImageSlots(form.content), [form.content]);
+  const positions = useMemo(() => slotPositions(form.content), [form.content]);
+  const placed = useMemo(() => parseMarkdownImages(form.content), [form.content]);
+
   function set<K extends keyof PostFormInitial>(key: K, value: PostFormInitial[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
   }
 
   // Reads a whole pasted article and fills the matching fields. Nothing is saved
   // until the author presses Save draft or Publish.
-  function applyPaste() {
-    const result = parseArticlePaste(pasteText);
+  function applyPaste(pasted: string) {
+    const result = parseArticlePaste(pasted);
     const notes: string[] = [];
     const f = { ...result.fields };
 
@@ -130,10 +168,19 @@ export function PostForm({
       return;
     }
     setForm((prev) => ({ ...prev, ...f }));
+    setPasteVersion((v) => v + 1);
     if (f.slug) setSlugTouched(true);
     setPreview(false);
     setMessage(null);
     setPasteResult({ ...result, notes });
+  }
+
+  // Pasting a whole article file into the body fills every field and keeps the picture slots.
+  function onBodyPaste(e: React.ClipboardEvent<HTMLTextAreaElement>) {
+    const text = e.clipboardData.getData("text");
+    if (!looksLikeArticlePaste(text)) return;
+    e.preventDefault();
+    applyPaste(text);
   }
 
   function onTitleChange(title: string) {
@@ -174,10 +221,48 @@ export function PostForm({
     return supabase.storage.from("blog-images").getPublicUrl(path).data.publicUrl;
   }
 
+  // The cover gets the article title and a small white watermark drawn on it (when the box is ticked).
+  async function prepareCover(file: File): Promise<File | null> {
+    if (!coverOverlay) return file;
+    if (!form.title.trim()) {
+      setMessage({ kind: "error", text: "Fill in the title first, so it can be added to the cover." });
+      return null;
+    }
+    try {
+      return await composeCover(file, form.title, SITE_NAME);
+    } catch (err) {
+      setMessage({ kind: "error", text: err instanceof Error ? err.message : "Could not add the title to the cover." });
+      return null;
+    }
+  }
+
   async function onCoverFile(file: File | undefined) {
     if (!file) return;
-    const url = await uploadImage(file);
+    const ready = await prepareCover(file);
+    if (!ready) return;
+    const url = await uploadImage(ready);
     if (url) set("coverImageUrl", url);
+  }
+
+  // Fills one picture slot from the Pictures box: the cover goes to the banner, other pictures replace their slot in the text.
+  async function onSlotFile(slot: { id: string; alt: string; caption: string }, file: File | undefined) {
+    if (!file) return;
+    if (slot.id === "cover") {
+      const ready = await prepareCover(file);
+      if (!ready) return;
+      const url = await uploadImage(ready);
+      if (!url) return;
+      setForm((prev) => ({
+        ...prev,
+        coverImageUrl: url,
+        coverImageAlt: prev.coverImageAlt || slot.alt,
+        content: replaceSlot(prev.content, "cover", ""),
+      }));
+      return;
+    }
+    const url = await uploadImage(file);
+    if (!url) return;
+    setForm((prev) => ({ ...prev, content: replaceSlot(prev.content, slot.id, imageMarkdown(slot.alt, url, slot.caption)) }));
   }
 
   async function onInlineImage(file: File | undefined) {
@@ -195,6 +280,13 @@ export function PostForm({
 
   function submit(status: "draft" | "published") {
     setMessage(null);
+    if (
+      status === "published" &&
+      slots.length > 0 &&
+      !window.confirm(`${slots.length} picture${slots.length === 1 ? " is" : "s are"} still empty. Publish without ${slots.length === 1 ? "it" : "them"}?`)
+    ) {
+      return;
+    }
     if (
       status === "published" &&
       seo.score < 70 &&
@@ -230,96 +322,42 @@ export function PostForm({
       className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_23rem]"
     >
       <div className="min-w-0 space-y-6">
-      <details
-        open={!initial.id}
-        className="rounded-2xl border border-line bg-mist p-4"
-      >
-        <summary className="cursor-pointer text-sm font-semibold">
-          Paste a full article
-          <span className="ml-2 font-normal text-muted">fills the title, meta description, slug and body for you</span>
-        </summary>
-        <div className="mt-3 space-y-3">
-          <textarea
-            id="pasteArticle"
-            aria-label="Paste the full article here"
-            value={pasteText}
-            onChange={(e) => setPasteText(e.target.value)}
-            rows={8}
-            className={`${inputClass} font-mono leading-relaxed`}
-            placeholder={"Title: …\nMeta description: …\nSlug: …\nFocus keyword: …\n---\nArticle text in Markdown…"}
-          />
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={applyPaste}
-              disabled={!pasteText.trim()}
-              className={primaryBtn}
-            >
-              Fill the form
-            </button>
-            {pasteText && (
-              <button
-                type="button"
-                onClick={() => {
-                  setPasteText("");
-                  setPasteResult(null);
-                }}
-                className="text-sm text-muted hover:text-foreground"
-              >
-                Clear
-              </button>
-            )}
-            <p className={`${hintClass} m-0`}>
-              Labels such as “Title:”, “Meta description:” and “Slug:” are recognised. A first # heading becomes the title. Author and reviewer lines are ignored.
-            </p>
-          </div>
-
-          {pasteResult && (
-            <div className="space-y-3 rounded-xl border border-line bg-surface p-3 text-sm" role="status">
-              {pasteResult.detected.length > 0 ? (
-                <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
-                  {pasteResult.detected.map((d) => (
-                    <li key={d.field} className="flex gap-2">
-                      <span className="text-sage" aria-hidden="true">✓</span>
-                      <span>
-                        {FIELD_NAMES[d.field]}
-                        <span className="text-muted">
-                          {" "}
-                          {d.field === "content" ? "(the rest of the text)" : d.source === "label" ? "(from its label)" : `(${d.source})`}
-                        </span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-emergency">Nothing could be recognised. Add a “Title:” line and a blank line before the article.</p>
-              )}
-              {[...pasteResult.notes, ...pasteResult.warnings].length > 0 && (
-                <ul className="list-disc space-y-1 pl-5 text-foreground/85">
-                  {[...pasteResult.notes, ...pasteResult.warnings].map((w) => (
-                    <li key={w}>{w}</li>
-                  ))}
-                </ul>
-              )}
-              {pasteResult.imagePrompts.length > 0 && (
-                <div>
-                  <p className="font-medium">Image prompts found (not saved with the post)</p>
-                  <ul className="mt-1 space-y-2">
-                    {pasteResult.imagePrompts.map((p, idx) => (
-                      <li key={`${p.id}-${idx}`} className="rounded-xl bg-sunken p-2.5">
-                        <p className="text-xs font-medium uppercase tracking-wide text-muted">{p.id}</p>
-                        <p className="mt-0.5">{p.prompt}</p>
-                        <p className="mt-1 text-xs"><CopyButton text={p.prompt} label="Copy prompt" /></p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              <p className={hintClass}>Review each field below, then press Save draft. Nothing is saved yet.</p>
-            </div>
+      {pasteResult && (
+        <div className="space-y-3 rounded-2xl border border-line bg-mist p-4 text-sm" role="status">
+          {pasteResult.detected.length > 0 ? (
+            <>
+              <p className="font-semibold">Article read. These fields were filled for you:</p>
+              <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+                {pasteResult.detected.map((d) => (
+                  <li key={d.field} className="flex gap-2">
+                    <span className="text-sage" aria-hidden="true">✓</span>
+                    <span>{FIELD_NAMES[d.field]}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="text-emergency">Nothing could be recognised. Paste the whole article file, starting with the “Title:” line.</p>
           )}
+          {[...pasteResult.notes, ...pasteResult.warnings].length > 0 && (
+            <ul className="list-disc space-y-1 pl-5 text-foreground/85">
+              {[...pasteResult.notes, ...pasteResult.warnings].map((w) => (
+                <li key={w}>{w}</li>
+              ))}
+            </ul>
+          )}
+          {pasteResult.imagePrompts.length > 0 && (
+            <p>
+              <strong>{pasteResult.imagePrompts.length} pictures to add.</strong> Their prompts are in the Pictures box
+              below the article text: copy a prompt, make the image, upload it there.
+            </p>
+          )}
+          <p className={hintClass}>Check each field, then press Save draft. Nothing is saved yet.</p>
+          <button type="button" onClick={() => setPasteResult(null)} className="text-sm text-muted hover:text-foreground">
+            Dismiss
+          </button>
         </div>
-      </details>
+      )}
 
       <div>
         <label htmlFor="title" className={labelClass}>
@@ -402,7 +440,7 @@ export function PostForm({
         {preview ? (
           <div className="min-h-[24rem] rounded-xl border border-line p-4">
             {form.content.trim() ? (
-              <Markdown>{form.content}</Markdown>
+              <Markdown>{slotsForPreview(form.content)}</Markdown>
             ) : (
               <p className="text-muted">Nothing to preview yet.</p>
             )}
@@ -413,12 +451,108 @@ export function PostForm({
             ref={contentRef}
             value={form.content}
             onChange={(e) => set("content", e.target.value)}
+            onPaste={onBodyPaste}
             rows={22}
             className={`${inputClass} font-mono leading-relaxed`}
-            placeholder={"# Heading\n\nWrite your post in Markdown…"}
+            placeholder={"Paste the whole article file here. The title, slug, category, tags, focus keyword, meta description, excerpt, cover alt text and picture prompts fill themselves.\n\nOr write in Markdown…"}
           />
         )}
       </div>
+
+      {(slots.length > 0 || placed.length > 0) && (
+        <section className="space-y-4" aria-labelledby="pictures-heading">
+          <div>
+            <h2 id="pictures-heading" className="text-sm font-semibold">
+              Pictures
+              {slots.length > 0 && <span className="ml-2 font-normal text-muted">{slots.length} still to add</span>}
+            </h2>
+            <p className={hintClass}>
+              For each empty slot: copy the prompt, make the image, then upload it here. It goes into the article where the slot is. Every picture needs alt text.
+            </p>
+          </div>
+          {slots.map((slot) => (
+            <div key={`${slot.id}-${pasteVersion}`} className="space-y-3 rounded-2xl border-2 border-amber bg-sun-soft p-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <p className="text-sm font-semibold">
+                  {slot.id === "cover" ? "Cover banner and thumbnail" : `Picture “${slot.id}”`}
+                  <span className="ml-2 font-normal text-muted">
+                    {slot.id === "cover"
+                      ? "top of the article"
+                      : positions[slot.id]
+                        ? `after “${positions[slot.id]}”`
+                        : "near the top"}
+                  </span>
+                </p>
+                {slot.file && <p className="text-xs text-muted">Save as {slot.file}</p>}
+              </div>
+              <div className="rounded-xl bg-surface p-3 text-sm leading-relaxed">
+                <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted">Image prompt</p>
+                <p>{slot.prompt || "No prompt was given for this picture."}</p>
+                {slot.prompt && (
+                  <p className="mt-2 text-sm">
+                    <CopyButton text={slot.prompt} label="Copy prompt" />
+                  </p>
+                )}
+              </div>
+              <AltField
+                label="Alt text"
+                value={slot.alt}
+                onChange={(v) => {
+                  setForm((prev) => ({
+                    ...prev,
+                    content: updateSlot(prev.content, slot.id, { alt: v }),
+                    coverImageAlt: slot.id === "cover" ? v : prev.coverImageAlt,
+                  }));
+                }}
+              />
+              {slot.id === "cover" && (
+                <label className="flex items-start gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={coverOverlay}
+                    onChange={(e) => setCoverOverlay(e.target.checked)}
+                    className="mt-1"
+                  />
+                  <span>
+                    Add the article title and a small white “{SITE_NAME}” watermark (bottom right) when I upload.
+                    <span className="block text-xs text-muted">Untick if the picture already has them.</span>
+                  </span>
+                </label>
+              )}
+              <label className={`${secondaryBtn} inline-block cursor-pointer`}>
+                {uploading ? "Uploading…" : "Upload this picture"}
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp,image/gif"
+                  className="sr-only"
+                  disabled={uploading}
+                  onChange={(e) => {
+                    void onSlotFile(slot, e.target.files?.[0]);
+                    e.target.value = "";
+                  }}
+                />
+              </label>
+            </div>
+          ))}
+          {placed.length > 0 && (
+            <ul className="space-y-3">
+              {placed.map((img, i) => (
+                <li key={`${img.url}-${i}-${pasteVersion}`} className="flex gap-3 rounded-2xl border border-line p-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={img.url} alt="" className="h-16 w-28 shrink-0 rounded-lg border border-line object-cover" />
+                  <div className="min-w-0 flex-1">
+                    <AltField
+                      label={`Picture ${i + 1} alt text`}
+                      value={img.alt}
+                      onChange={(v) => setForm((prev) => ({ ...prev, content: setImageAlt(prev.content, i, v) }))}
+                    />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
 
       <div>
         <label htmlFor="excerpt" className={labelClass}>
@@ -501,6 +635,18 @@ export function PostForm({
             />
           </label>
         </div>
+        <label className="mt-3 flex items-start gap-2 text-sm">
+          <input
+            type="checkbox"
+            checked={coverOverlay}
+            onChange={(e) => setCoverOverlay(e.target.checked)}
+            className="mt-1"
+          />
+          <span>
+            Add the article title and a small white “{SITE_NAME}” watermark (bottom right) to a cover I upload.
+            <span className="block text-xs text-muted">Untick if the picture already has them.</span>
+          </span>
+        </label>
         <label htmlFor="coverAlt" className={`${labelClass} mt-3`}>
           Banner image alt text
         </label>
@@ -520,7 +666,7 @@ export function PostForm({
               <img
                 src={form.coverImageUrl || (form.slug ? `/covers/${form.slug}` : "")}
                 alt=""
-                className="h-full w-full object-cover"
+                className={`h-full w-full object-cover ${form.coverImageUrl ? "object-bottom" : ""}`}
               />
             </div>
           </div>
@@ -531,7 +677,7 @@ export function PostForm({
               <img
                 src={form.coverImageUrl || (form.slug ? `/covers/${form.slug}` : "")}
                 alt=""
-                className="h-full w-full object-cover"
+                className={`h-full w-full object-cover ${form.coverImageUrl ? "object-bottom" : ""}`}
               />
             </div>
           </div>

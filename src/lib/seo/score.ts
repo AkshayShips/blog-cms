@@ -15,6 +15,8 @@
 // A 100/100 means "nothing left to fix on the page". It cannot promise a #1
 // ranking: competition, backlinks and site authority matter too.
 
+import { stripImageSlots } from "@/lib/image-slots";
+
 export type CheckStatus = "pass" | "warn" | "fail";
 export type CheckGroup = "Keyword and snippet" | "Content" | "Links and images" | "Trust and structure";
 
@@ -143,7 +145,9 @@ function make(
   return { id, group, label, max, earned, status, detail, fix: ratio >= 1 ? "" : fix };
 }
 
-export function scorePost(input: SeoInput): SeoResult {
+export function scorePost(rawInput: SeoInput): SeoResult {
+  // Hidden picture-slot comments are not part of what readers see.
+  const input: SeoInput = { ...rawInput, content: stripImageSlots(rawInput.content) };
   const kw = input.focusKeyword.trim();
   const kwTokens = tokens(kw).filter((t) => !STOP.has(t));
   const effTitle = (input.seoTitle.trim() || input.title.trim());
