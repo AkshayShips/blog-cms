@@ -66,6 +66,7 @@ export default async function BlogPostPage({
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) notFound();
+  const publishedSlugs = await getPublishedSlugs();
 
   const tags = post.post_tags
     .map((link) => link.tags)
@@ -212,7 +213,7 @@ export default async function BlogPostPage({
           <p className="mb-6 rounded-xl bg-sunken px-3.5 py-2.5 text-sm text-muted">{disclosure}</p>
         )}
 
-        <Markdown>{post.content}</Markdown>
+        <Markdown publishedSlugs={publishedSlugs}>{post.content}</Markdown>
 
         <AdSlot className="my-10" />
 

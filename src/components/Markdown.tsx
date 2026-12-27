@@ -39,7 +39,15 @@ function textOf(node: ReactNode): string {
   return "";
 }
 
-export function Markdown({ children }: { children: string }) {
+export function Markdown({
+  children,
+  publishedSlugs,
+}: {
+  children: string;
+  /** When given, links to /blog/<slug> pages that are not published yet show as plain text. */
+  publishedSlugs?: string[];
+}) {
+  const live = publishedSlugs ? new Set(publishedSlugs) : null;
   return (
     <div className="post-content">
       <ReactMarkdown
@@ -49,7 +57,10 @@ export function Markdown({ children }: { children: string }) {
           h3: ({ children: c }) => <h3 id={slugify(textOf(c))}>{c}</h3>,
           // Affiliate links (/go/...) are marked sponsored, as Google requires.
           a: ({ href, children: c }) =>
-            href?.startsWith("/go/") ? (
+            live && href && /^\/blog\/[^/#?]+\/?$/.test(href) && !live.has(href.replace(/^\/blog\//, "").replace(/\/$/, "")) ? (
+              // Planned article that is not live yet: no dead link until it is published.
+              <span>{c}</span>
+            ) : href?.startsWith("/go/") ? (
               <a href={href} rel="sponsored nofollow noopener" target="_blank">{c}</a>
             ) : (
               <a href={href}>{c}</a>
