@@ -158,6 +158,13 @@ details > summary::-webkit-details-marker {
 .banner-in {
   animation: banner-in 0.8s ease-out both;
 }
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.card-in {
+  animation: card-in 0.35s ease-out both;
+}
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -165,7 +172,8 @@ details > summary::-webkit-details-marker {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-in,
-  .banner-in {
+  .banner-in,
+  .card-in {
     animation: none;
   }
   * {
