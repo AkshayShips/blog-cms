@@ -75,13 +75,18 @@ Admin layout
 - Table of contents: `ArticleToc`. Sticky rail from `lg` (accent marker slides to the section being read, "% read" bar), collapsible card below `lg`, thin `amber` reading-progress bar at the top of the viewport. All motion stops under `prefers-reduced-motion`.
 - Latest guides: three `PostCard`s, newest first, excluding the current post, with an "All guides" pill link.
 
-## Shop
+## Shop (its own look: "the supply counter")
 
-`ShopList` only. The one place where cards move on hover.
-- **Category tiles**: a pastel tile with a lucide icon and a count. Selected = `border-accent` with a 2px ring. Tones: honey, sky, mint, peach, teal, lime (never rose or emergency).
-- **Product card**: a pastel icon header in its category tone, a save (heart) button, a "Before you buy" disclosure, then the buy button. Hover lifts the card 4px, darkens its border and tilts the icon.
-- **Saved products** stay in the viewer's browser (localStorage). Say so next to the list.
-- Cards fade in (`.card-in`). Lift, tilt and fade all stop under `prefers-reduced-motion`.
+`/shop` deliberately does **not** use the pastel tiles, pill buttons or rounded cards used elsewhere.
+Its tokens (`globals.css`, scoped to `.shop`): `cobalt` #1d2fbf, `butter` #ffd23f, `navy` #0d1240,
+`shelf` #eef0fa, white. Cobalt and butter appear only here.
+
+- **Type**: `.sign` = Big Shoulders Display, 800, for headlines, shelf names and product names. Body stays Geist.
+- **Masthead**: full-width cobalt, left-aligned huge headline, white search box.
+- **Aisle index**: sticky left column from `lg`; a sideways-scrolling row below it.
+- **Shelves**: products grouped under their aisle name in the default order.
+- **Product tag** (`.tag`): cut top corners and a punched hole; swings slightly on hover (off for reduced motion).
+- Radius is `rounded-md` throughout. Saved products stay in the browser; say so next to the list.
 
 ## Mascots
 

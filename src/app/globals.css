@@ -38,6 +38,10 @@
 }
 
 @theme inline {
+  --color-cobalt: #1d2fbf;
+  --color-butter: #ffd23f;
+  --color-navy: #0d1240;
+  --color-shelf: #eef0fa;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
@@ -70,6 +74,26 @@
   --font-sans: var(--font-geist);
   --font-display: var(--font-bricolage);
     --shadow-elev: var(--elev);
+}
+
+/* Shop: see DESIGN.md "Shop". */
+.shop { background: #eef0fa; color: #0d1240; }
+.shop .sign {
+  font-family: "Big Shoulders Display Variable", "Arial Narrow", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 0.98;
+}
+.shop :focus-visible { outline-color: #1d2fbf; }
+.shop .shop-mast :focus-visible { outline-color: #ffd23f; }
+.shop .tag {
+  clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%, 0 22px);
+  transform-origin: 50% 14px;
+}
+.shop .tag-hole { width: 14px; height: 14px; border-radius: 999px; background: #eef0fa; box-shadow: inset 0 0 0 2px #1d2fbf; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .shop .tag { transition: rotate 0.25s ease-out; }
+  .shop .tag:hover { rotate: -1.2deg; }
 }
 
 /* Soft single-hue glow used behind the hero. */
@@ -158,13 +182,6 @@ details > summary::-webkit-details-marker {
 .banner-in {
   animation: banner-in 0.8s ease-out both;
 }
-@keyframes card-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: none; }
-}
-.card-in {
-  animation: card-in 0.35s ease-out both;
-}
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -172,8 +189,7 @@ details > summary::-webkit-details-marker {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-in,
-  .banner-in,
-  .card-in {
+  .banner-in {
     animation: none;
   }
   * {
