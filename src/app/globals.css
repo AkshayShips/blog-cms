@@ -205,9 +205,15 @@ details > summary::-webkit-details-marker {
   margin-top: 1.75em;
 }
 .post-content a {
-  color: var(--accent);
+  color: var(--sage);
+  font-weight: 500;
   text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--sage) 40%, transparent);
   text-underline-offset: 3px;
+}
+.post-content a:hover {
+  color: var(--forest);
+  text-decoration-color: currentColor;
 }
 .post-content h2,
 .post-content h3 {
