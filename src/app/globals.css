@@ -96,6 +96,21 @@
   .shop .tag:hover { rotate: -1.2deg; }
 }
 
+/* The room (ShopRoom.tsx). */
+.shop .room { background: #dfe4fb; }
+.shop .room-floor { background: #b9c2f2; }
+.shop .room-thing[aria-pressed="true"] { background: #fff; }
+@media (min-width: 48rem) {
+  .shop .room { height: 34rem; }
+  .shop .room-spot { position: absolute; left: var(--x); top: var(--y); width: 12%; }
+}
+@keyframes shop-wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -9deg; } 75% { rotate: 8deg; } }
+@keyframes shop-bump { 50% { scale: 1.06; } }
+@media (prefers-reduced-motion: no-preference) {
+  .shop .room-thing:hover svg, .shop .room-thing:focus-visible svg, .shop .room-thing[aria-pressed="true"] svg { animation: shop-wiggle 0.6s ease-in-out; }
+  .shop .kit-bump { animation: shop-bump 0.35s ease-out; }
+}
+
 /* Soft single-hue glow used behind the hero. */
 .hero-glow {
   background:

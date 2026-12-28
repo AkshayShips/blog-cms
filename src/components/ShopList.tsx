@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useSyncExternalStore, type ReactNode } from "react";
-import { Heart, Plus, Search } from "lucide-react";
+import { Check, Copy, Plus, Search, X } from "lucide-react";
+import { AisleArt, ShopRoom } from "@/components/ShopRoom";
 import { amazonUrl } from "@/lib/shop/amazon";
 import type { Product } from "@/lib/shop/products";
 
@@ -56,7 +57,6 @@ export function ShopList({ products, note }: { products: Product[]; note: ReactN
   const [category, setCategory] = useState("All");
   const [tier, setTier] = useState(0);
   const [sort, setSort] = useState("aisle");
-  const [savedOnly, setSavedOnly] = useState(false);
   const saved = parse(useSyncExternalStore(subscribe, read, () => "[]")).filter((id) =>
     products.some((p) => p.id === id),
   );
@@ -67,7 +67,6 @@ export function ShopList({ products, note }: { products: Product[]; note: ReactN
     (p) =>
       (pet === "all" || p.pet === pet || p.pet === "both") &&
       (!tier || p.tier === tier) &&
-      (!savedOnly || saved.includes(p.id)) &&
       (!q || `${p.name} ${p.about} ${p.category}`.toLowerCase().includes(q)),
   );
   const shown = pool.filter((p) => category === "All" || p.category === category);
@@ -80,41 +79,41 @@ export function ShopList({ products, note }: { products: Product[]; note: ReactN
     sort === "aisle"
       ? aisles.map((c): [string, Product[]] => [c, shown.filter((p) => p.category === c)]).filter(([, l]) => l.length)
       : [["All matching products", shown]];
-  const filtered = q || pet !== "all" || category !== "All" || tier || savedOnly;
+  const filtered = q || pet !== "all" || category !== "All" || tier;
   const clear = () => {
     setQuery("");
     setPet("all");
     setCategory("All");
     setTier(0);
-    setSavedOnly(false);
+  };
+
+  const counts = Object.fromEntries(aisles.map((c) => [c, pool.filter((p) => p.category === c).length]));
+  const pickFromRoom = (c: string) => {
+    setCategory(category === c ? "All" : c);
+    if (category !== c) requestAnimationFrame(() => document.getElementById("shelves")?.scrollIntoView());
   };
 
   return (
     <>
       <div className="shop-mast bg-cobalt text-white">
-        <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-10 lg:grid-cols-2 lg:items-end lg:gap-12 lg:py-14">
-          <h1 className="sign text-[clamp(3.5rem,11vw,7.5rem)]">
-            The pet supply
-            <br />
-            counter
-          </h1>
-          <div>
-          <p className="max-w-xl text-lg">
-            {products.length} things for dogs and cats, what each one does, and what to check before you buy it on Amazon.
-          </p>
-          <div className="relative mt-5 max-w-2xl">
-            <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-cobalt" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Try “toothbrush” or “harness”"
-              aria-label="Search products"
-              className="min-h-14 w-full rounded-md bg-white pl-12 pr-4 text-navy"
-            />
+        <div className="mx-auto w-full max-w-6xl px-4 py-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h1 className="sign text-[clamp(2.75rem,7vw,5rem)]">What does your pet need?</h1>
+            <div className="relative w-full max-w-sm">
+              <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-cobalt" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && document.getElementById("shelves")?.scrollIntoView()}
+                placeholder="Or search: “harness”"
+                aria-label="Search products"
+                className="min-h-12 w-full rounded-md bg-white pl-12 pr-4 text-navy"
+              />
+            </div>
           </div>
-          <div className="mt-5">{note}</div>
-          </div>
+          <ShopRoom pet={pet} active={category} counts={counts} onPet={setPet} onPick={pickFromRoom} />
+          <div className="mt-6">{note}</div>
         </div>
       </div>
 
@@ -144,7 +143,7 @@ export function ShopList({ products, note }: { products: Product[]; note: ReactN
           </div>
         </aside>
 
-        <div className="min-w-0">
+        <div id="shelves" className="min-w-0 scroll-mt-20">
           <div className="flex flex-wrap items-center gap-3">
             <p role="status" className="mr-auto text-sm">
               {shown.length === 1 ? "1 product" : `${shown.length} products`}
@@ -154,15 +153,6 @@ export function ShopList({ products, note }: { products: Product[]; note: ReactN
                 Clear filters
               </button>
             ) : null}
-            <button
-              type="button"
-              aria-pressed={savedOnly}
-              onClick={() => setSavedOnly(!savedOnly)}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-md border-2 border-navy px-3 text-sm font-semibold ${savedOnly ? "bg-butter" : "bg-white"}`}
-            >
-              <Heart aria-hidden="true" className="size-4" fill={savedOnly ? "currentColor" : "none"} />
-              Saved ({saved.length})
-            </button>
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value)}
@@ -175,18 +165,18 @@ export function ShopList({ products, note }: { products: Product[]; note: ReactN
               <option value="high">Premium first</option>
             </select>
           </div>
-          {savedOnly ? <p className="mt-2 text-sm">Saved products stay in this browser only.</p> : null}
 
           {shown.length === 0 ? (
             <p className="mt-6 rounded-md bg-white p-8 font-semibold">
-              {savedOnly && saved.length === 0
-                ? "Nothing saved yet. Tap a heart to keep a product here."
-                : "No products match. Try another word or clear the filters."}
+              No products match. Try another word or clear the filters.
             </p>
           ) : (
             shelves.map(([name, list]) => (
               <section key={name} className="mt-8">
-                <h2 className="sign border-b-4 border-navy pb-2 text-4xl sm:text-5xl">{name}</h2>
+                <h2 className="sign flex items-end gap-3 border-b-4 border-navy pb-2 text-4xl sm:text-5xl">
+                  <AisleArt name={name} className="size-14 shrink-0" />
+                  {name}
+                </h2>
                 <ul className="mt-5 grid gap-4 sm:grid-cols-2">
                   {list.map((p) => (
                     <ProductTag key={p.id} p={p} saved={saved.includes(p.id)} />
@@ -197,7 +187,55 @@ export function ShopList({ products, note }: { products: Product[]; note: ReactN
           )}
         </div>
       </div>
+      <Kit items={saved.map((id) => products.find((p) => p.id === id)!)} />
     </>
+  );
+}
+
+function Kit({ items }: { items: Product[] }) {
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState("");
+  if (!items.length) return null;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(items.map((p) => `${p.name}: ${amazonUrl(p.name)}`).join("\n"));
+      setCopied("Copied");
+    } catch {
+      setCopied("Copy blocked by your browser");
+    }
+  };
+  return (
+    <div className="sticky bottom-0 z-20 px-3 pb-3">
+      <div className="mx-auto max-w-2xl overflow-hidden rounded-md border-2 border-navy bg-white">
+        <button key={items.length} type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="kit-bump flex min-h-14 w-full items-center justify-between gap-3 bg-butter px-4 text-left font-semibold">
+          <span>My kit: {items.length === 1 ? "1 thing" : `${items.length} things`}</span>
+          <span className="underline">{open ? "Close" : "View list"}</span>
+        </button>
+        {open ? (
+          <div className="p-3">
+            <ul className="max-h-[40vh] divide-y divide-line overflow-y-auto">
+              {items.map((p) => (
+                <li key={p.id} className="flex items-center gap-2 py-1">
+                  <AisleArt name={p.category} className="size-9 shrink-0" />
+                  <a href={amazonUrl(p.name)} target="_blank" rel="sponsored nofollow noopener" className="min-w-0 flex-1 text-sm font-semibold underline">
+                    {p.name}
+                  </a>
+                  <button type="button" aria-label={`Remove ${p.name}`} onClick={() => toggleSaved(p.id)} className="flex size-11 shrink-0 items-center justify-center rounded-md hover:bg-shelf">
+                    <X aria-hidden="true" className="size-4" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-2 flex flex-wrap items-center gap-3">
+              <button type="button" onClick={copy} className="inline-flex min-h-11 items-center gap-2 rounded-md bg-cobalt px-4 text-sm font-semibold text-white">
+                <Copy aria-hidden="true" className="size-4" /> Copy list with links
+              </button>
+              <p role="status" className="text-sm">{copied || "Your kit stays in this browser only."}</p>
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </div>
   );
 }
 
@@ -205,18 +243,8 @@ function ProductTag({ p, saved }: { p: Product; saved: boolean }) {
   return (
     <li className="tag flex flex-col bg-white p-5">
       <span aria-hidden="true" className="tag-hole mx-auto block" />
-      <div className="mt-3 flex items-start justify-between gap-3">
-        <h3 className="sign text-[1.75rem]">{p.name}</h3>
-        <button
-          type="button"
-          aria-pressed={saved}
-          aria-label={`Save ${p.name}`}
-          onClick={() => toggleSaved(p.id)}
-          className={`flex size-11 shrink-0 items-center justify-center rounded-md transition-transform active:scale-90 ${saved ? "bg-butter" : "bg-shelf hover:bg-butter"}`}
-        >
-          <Heart aria-hidden="true" className="size-5" fill={saved ? "currentColor" : "none"} />
-        </button>
-      </div>
+      <AisleArt name={p.category} className="mx-auto mt-2 size-24" />
+      <h3 className="sign mt-3 text-[1.75rem]">{p.name}</h3>
       <p className="mt-2 text-sm font-semibold text-cobalt">
         {PET[p.pet]}, {TIER[p.tier].toLowerCase()}
       </p>
@@ -229,6 +257,16 @@ function ProductTag({ p, saved }: { p: Product; saved: boolean }) {
           </summary>
           <p className="pb-3 text-[0.95rem]">{p.check}</p>
         </details>
+        <button
+          type="button"
+          aria-pressed={saved}
+          onClick={() => toggleSaved(p.id)}
+          className={`mb-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-md border-2 border-navy font-semibold active:scale-[0.98] ${saved ? "bg-butter" : "bg-white hover:bg-shelf"}`}
+        >
+          {saved ? <Check aria-hidden="true" className="size-4" /> : <Plus aria-hidden="true" className="size-4" />}
+          {saved ? "In my kit" : "Add to my kit"}
+          <span className="sr-only">: {p.name}</span>
+        </button>
         <a
           href={amazonUrl(p.name)}
           target="_blank"

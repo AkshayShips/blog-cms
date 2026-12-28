@@ -82,7 +82,9 @@ Its tokens (`globals.css`, scoped to `.shop`): `cobalt` #1d2fbf, `butter` #ffd23
 `shelf` #eef0fa, white. Cobalt and butter appear only here.
 
 - **Type**: `.sign` = Big Shoulders Display, 800, for headlines, shelf names and product names. Body stays Geist.
-- **Masthead**: full-width cobalt, left-aligned huge headline, white search box.
+- **Masthead**: full-width cobalt, headline, search, then the **room** (`ShopRoom`): one original drawing per aisle, placed like a real room from `md`, a grid below it. Tapping a thing opens its shelf. Biscuit or Miso stands in the middle and changes pose.
+- **Aisle drawings** (`AisleArt`): flat, navy outline, cobalt, butter, white. Reused on shelf headings, product tags and the kit.
+- **My kit**: a butter bar stuck to the bottom once something is added; lists, removes and copies links. Stays in the browser.
 - **Aisle index**: sticky left column from `lg`; a sideways-scrolling row below it.
 - **Shelves**: products grouped under their aisle name in the default order.
 - **Product tag** (`.tag`): cut top corners and a punched hole; swings slightly on hover (off for reduced motion).
