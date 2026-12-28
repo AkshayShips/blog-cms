@@ -3,10 +3,10 @@
 // The Shop "room": one original drawing per aisle. Tapping a thing opens its shelf.
 import { Biscuit, Miso, type Pose } from "@/components/Mascot";
 
-const INK = "#0d1240";
-const BLUE = "#1d2fbf";
-const YELLOW = "#ffd23f";
-const SHELF = "#eef0fa";
+const INK = "var(--foreground)";
+const BLUE = "var(--forest)";
+const YELLOW = "var(--mint)";
+const SHELF = "var(--mist)";
 
 const ART: Record<string, React.ReactNode> = {
   "Food": (
@@ -101,7 +101,7 @@ const ART: Record<string, React.ReactNode> = {
 
 export function AisleArt({ name, className }: { name: string; className?: string }) {
   return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false" stroke={INK} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false" stroke={INK} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       {ART[name]}
     </svg>
   );
@@ -142,14 +142,14 @@ export function ShopRoom({
   const label = active === "All" ? "Tap something in the room" : `${SPOT[active]?.[2] ?? active}: ${counts[active] ?? 0} picks below`;
 
   return (
-    <div className="room relative mt-6 rounded-md">
-      <div aria-hidden="true" className="room-floor absolute inset-x-0 bottom-0 h-[30%] rounded-b-md" />
+    <div className="room relative mt-8 overflow-hidden rounded-3xl border border-line">
+      <div aria-hidden="true" className="room-floor absolute inset-x-0 bottom-0 h-[30%]" />
       <div className="relative flex flex-col items-center pt-4 md:absolute md:inset-x-0 md:bottom-[9%] md:pt-0">
-        <p role="status" className="max-w-[18rem] rounded-md bg-white px-4 py-2 text-center text-sm font-semibold text-navy">{label}</p>
+        <p role="status" className="max-w-[18rem] rounded-full border border-line bg-surface px-5 py-2 text-center text-sm font-semibold">{label}</p>
         <Animal key={`${pet}-${pose}`} pose={pose} className="mt-2 w-40 md:w-60 lg:w-72" />
-        <div className="mt-2 flex overflow-hidden rounded-md border-2 border-navy bg-white text-navy">
+        <div className="mt-2 flex gap-1 rounded-full border border-edge bg-surface p-1">
           {[["dog", "I have a dog"], ["cat", "I have a cat"]].map(([v, text]) => (
-            <button key={v} type="button" aria-pressed={pet === v} onClick={() => onPet(pet === v ? "all" : v)} className={`min-h-11 px-4 text-sm font-semibold ${pet === v ? "bg-navy text-white" : "hover:bg-shelf"}`}>
+            <button key={v} type="button" aria-pressed={pet === v} onClick={() => onPet(pet === v ? "all" : v)} className={`min-h-11 rounded-full px-4 text-sm font-semibold ${pet === v ? "bg-accent text-on-accent" : "hover:bg-sunken"}`}>
               {text}
             </button>
           ))}
@@ -158,9 +158,9 @@ export function ShopRoom({
       <ul className="relative grid grid-cols-3 gap-2 p-3 sm:grid-cols-4 md:static md:block md:p-0">
         {Object.entries(SPOT).map(([name, [x, y, short]]) => (
           <li key={name} className="room-spot" style={{ "--x": `${x}%`, "--y": `${y}%` } as React.CSSProperties}>
-            <button type="button" aria-pressed={active === name} aria-label={`${name}, ${counts[name] ?? 0} products`} onClick={() => onPick(name)} className="room-thing group flex w-full flex-col items-center gap-1 rounded-md p-1">
-              <AisleArt name={name} className="size-16 lg:size-20" />
-              <span className={`rounded-md px-2 py-0.5 text-center text-xs font-semibold leading-tight ${active === name ? "bg-butter text-navy" : "bg-navy text-white"}`}>{short}</span>
+            <button type="button" aria-pressed={active === name} aria-label={`${name}, ${counts[name] ?? 0} products`} onClick={() => onPick(name)} className="room-thing group flex w-full flex-col items-center gap-2 rounded-2xl border border-transparent p-2">
+              <AisleArt name={name} className="size-14 lg:size-[4.25rem]" />
+              <span className={`rounded-full border px-2.5 py-1 text-center text-xs font-semibold leading-tight ${active === name ? "border-accent bg-accent text-on-accent" : "border-line bg-surface"}`}>{short}</span>
             </button>
           </li>
         ))}

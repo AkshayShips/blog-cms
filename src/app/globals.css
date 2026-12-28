@@ -38,10 +38,6 @@
 }
 
 @theme inline {
-  --color-cobalt: #1d2fbf;
-  --color-butter: #ffd23f;
-  --color-navy: #0d1240;
-  --color-shelf: #eef0fa;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
@@ -76,39 +72,17 @@
     --shadow-elev: var(--elev);
 }
 
-/* Shop: see DESIGN.md "Shop". */
-.shop { background: #eef0fa; color: #0d1240; }
-.shop .sign {
-  font-family: "Big Shoulders Display Variable", "Arial Narrow", sans-serif;
-  font-weight: 800;
-  letter-spacing: 0;
-  line-height: 0.98;
-}
-.shop :focus-visible { outline-color: #1d2fbf; }
-.shop .shop-mast :focus-visible { outline-color: #ffd23f; }
-.shop .tag {
-  clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%, 0 22px);
-  transform-origin: 50% 14px;
-}
-.shop .tag-hole { width: 14px; height: 14px; border-radius: 999px; background: #eef0fa; box-shadow: inset 0 0 0 2px #1d2fbf; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .shop .tag { transition: rotate 0.25s ease-out; }
-  .shop .tag:hover { rotate: -1.2deg; }
-}
-
-/* The room (ShopRoom.tsx). */
-.shop .room { background: #dfe4fb; }
-.shop .room-floor { background: #b9c2f2; }
-.shop .room-thing[aria-pressed="true"] { background: #fff; }
+/* Shop room (ShopRoom.tsx). See DESIGN.md "Shop". */
+.shop .room { background: var(--mist); }
+.shop .room-floor { background: color-mix(in srgb, var(--mint) 35%, var(--mist)); }
+.shop .room-thing:hover, .shop .room-thing[aria-pressed="true"] { background: var(--surface); border-color: var(--line); }
 @media (min-width: 48rem) {
   .shop .room { height: 34rem; }
   .shop .room-spot { position: absolute; left: var(--x); top: var(--y); width: 12%; }
 }
-@keyframes shop-wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -9deg; } 75% { rotate: 8deg; } }
-@keyframes shop-bump { 50% { scale: 1.06; } }
+@keyframes shop-wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -5deg; } 75% { rotate: 4deg; } }
 @media (prefers-reduced-motion: no-preference) {
-  .shop .room-thing:hover svg, .shop .room-thing:focus-visible svg, .shop .room-thing[aria-pressed="true"] svg { animation: shop-wiggle 0.6s ease-in-out; }
-  .shop .kit-bump { animation: shop-bump 0.35s ease-out; }
+  .shop .room-thing:hover svg, .shop .room-thing:focus-visible svg, .shop .room-thing[aria-pressed="true"] svg { animation: shop-wiggle 0.5s ease-in-out; }
 }
 
 /* Soft single-hue glow used behind the hero. */

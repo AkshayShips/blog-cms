@@ -75,20 +75,15 @@ Admin layout
 - Table of contents: `ArticleToc`. Sticky rail from `lg` (accent marker slides to the section being read, "% read" bar), collapsible card below `lg`, thin `amber` reading-progress bar at the top of the viewport. All motion stops under `prefers-reduced-motion`.
 - Latest guides: three `PostCard`s, newest first, excluding the current post, with an "All guides" pill link.
 
-## Shop (its own look: "the supply counter")
+## Shop
 
-`/shop` deliberately does **not** use the pastel tiles, pill buttons or rounded cards used elsewhere.
-Its tokens (`globals.css`, scoped to `.shop`): `cobalt` #1d2fbf, `butter` #ffd23f, `navy` #0d1240,
-`shelf` #eef0fa, white. Cobalt and butter appear only here.
+Uses the site's own tokens, fonts, radii and pill buttons. No Shop-only colours or fonts.
 
-- **Type**: `.sign` = Big Shoulders Display, 800, for headlines, shelf names and product names. Body stays Geist.
-- **Masthead**: full-width cobalt, headline, search, then the **room** (`ShopRoom`): one original drawing per aisle, placed like a real room from `md`, a grid below it. Tapping a thing opens its shelf. Biscuit or Miso stands in the middle and changes pose.
-- **Aisle drawings** (`AisleArt`): flat, navy outline, cobalt, butter, white. Reused on shelf headings, product tags and the kit.
-- **My kit**: a butter bar stuck to the bottom once something is added; lists, removes and copies links. Stays in the browser.
+- **Heading + search**, then the **room** (`ShopRoom`): a `bg-mist` panel with one drawing per aisle, placed like a room from `md`, a grid below it. Tapping a drawing opens its shelf. Biscuit or Miso stands in the middle and changes pose.
+- **Aisle drawings** (`AisleArt`): flat, ink outline, forest, mint, mist, white. Reused on shelf headings, product cards and the kit.
+- **Product card**: drawing on a `bg-mist` square, name, pet and price range, "Before you buy", buy button, then "Add to my kit". Hover darkens the border only.
+- **My kit**: a forest bar stuck to the bottom once something is added; lists, removes and copies links. Stays in the browser.
 - **Aisle index**: sticky left column from `lg`; a sideways-scrolling row below it.
-- **Shelves**: products grouped under their aisle name in the default order.
-- **Product tag** (`.tag`): cut top corners and a punched hole; swings slightly on hover (off for reduced motion).
-- Radius is `rounded-md` throughout. Saved products stay in the browser; say so next to the list.
 
 ## Mascots
 

@@ -45,11 +45,11 @@ function toggleSaved(id: string) {
   listeners.forEach((fn) => fn());
 }
 
-const row = "flex min-h-11 shrink-0 items-center justify-between gap-3 whitespace-nowrap rounded-md px-3 text-left text-[0.95rem] lg:whitespace-normal";
-const pick = (on: boolean) => `${row} ${on ? "bg-cobalt font-semibold text-white" : "hover:bg-white"}`;
+const row = "flex min-h-11 shrink-0 items-center justify-between gap-3 whitespace-nowrap rounded-xl px-3 text-left text-[0.95rem] lg:whitespace-normal";
+const pick = (on: boolean) => `${row} ${on ? "bg-mist font-semibold text-forest" : "hover:bg-sunken"}`;
 const seg = (on: boolean) =>
-  `min-h-11 flex-1 px-3 text-sm font-semibold ${on ? "bg-navy text-white" : "bg-white hover:bg-shelf"}`;
-const segBox = "flex divide-x-2 divide-navy overflow-hidden rounded-md border-2 border-navy";
+  `min-h-11 flex-1 rounded-full px-3 text-sm font-semibold ${on ? "bg-accent text-on-accent" : "hover:bg-sunken"}`;
+const segBox = "flex gap-1 rounded-full border border-edge bg-surface p-1";
 
 export function ShopList({ products, note }: { products: Product[]; note: ReactNode }) {
   const [query, setQuery] = useState("");
@@ -95,20 +95,25 @@ export function ShopList({ products, note }: { products: Product[]; note: ReactN
 
   return (
     <>
-      <div className="shop-mast bg-cobalt text-white">
-        <div className="mx-auto w-full max-w-6xl px-4 py-8">
+      <div>
+        <div className="mx-auto w-full max-w-6xl px-4 pt-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h1 className="sign text-[clamp(2.75rem,7vw,5rem)]">What does your pet need?</h1>
+            <div>
+              <h1 className="font-display text-[clamp(2.25rem,5vw,3.25rem)] font-bold leading-[1.1] tracking-tight">
+                What does your pet need?
+              </h1>
+              <p className="mt-2 text-lg text-muted">Pick something in the room, or search {products.length} products.</p>
+            </div>
             <div className="relative w-full max-w-sm">
-              <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-cobalt" />
+              <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && document.getElementById("shelves")?.scrollIntoView()}
-                placeholder="Or search: “harness”"
+                placeholder="Search products"
                 aria-label="Search products"
-                className="min-h-12 w-full rounded-md bg-white pl-12 pr-4 text-navy"
+                className="min-h-11 w-full rounded-xl border border-edge bg-surface pl-11 pr-4"
               />
             </div>
           </div>
@@ -157,7 +162,7 @@ export function ShopList({ products, note }: { products: Product[]; note: ReactN
               value={sort}
               onChange={(e) => setSort(e.target.value)}
               aria-label="Sort products"
-              className="min-h-11 rounded-md border-2 border-navy bg-white px-2 text-sm font-semibold"
+              className="min-h-11 rounded-xl border border-edge bg-surface px-3 text-sm font-medium"
             >
               <option value="aisle">By aisle</option>
               <option value="name">Name: A to Z</option>
@@ -167,17 +172,17 @@ export function ShopList({ products, note }: { products: Product[]; note: ReactN
           </div>
 
           {shown.length === 0 ? (
-            <p className="mt-6 rounded-md bg-white p-8 font-semibold">
+            <p className="mt-6 rounded-3xl bg-mist p-8 font-semibold">
               No products match. Try another word or clear the filters.
             </p>
           ) : (
             shelves.map(([name, list]) => (
               <section key={name} className="mt-8">
-                <h2 className="sign flex items-end gap-3 border-b-4 border-navy pb-2 text-4xl sm:text-5xl">
-                  <AisleArt name={name} className="size-14 shrink-0" />
+                <h2 className="flex items-center gap-3 border-b border-line pb-3 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+                  <AisleArt name={name} className="size-10 shrink-0" />
                   {name}
                 </h2>
-                <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+                <ul className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                   {list.map((p) => (
                     <ProductTag key={p.id} p={p} saved={saved.includes(p.id)} />
                   ))}
@@ -206,8 +211,8 @@ function Kit({ items }: { items: Product[] }) {
   };
   return (
     <div className="sticky bottom-0 z-20 px-3 pb-3">
-      <div className="mx-auto max-w-2xl overflow-hidden rounded-md border-2 border-navy bg-white">
-        <button key={items.length} type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="kit-bump flex min-h-14 w-full items-center justify-between gap-3 bg-butter px-4 text-left font-semibold">
+      <div className="mx-auto max-w-2xl overflow-hidden rounded-2xl border border-line bg-surface shadow-elev">
+        <button key={items.length} type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="kit-bump flex min-h-14 w-full items-center justify-between gap-3 bg-forest px-5 text-left font-semibold text-on-forest">
           <span>My kit: {items.length === 1 ? "1 thing" : `${items.length} things`}</span>
           <span className="underline">{open ? "Close" : "View list"}</span>
         </button>
@@ -220,14 +225,14 @@ function Kit({ items }: { items: Product[] }) {
                   <a href={amazonUrl(p.name)} target="_blank" rel="sponsored nofollow noopener" className="min-w-0 flex-1 text-sm font-semibold underline">
                     {p.name}
                   </a>
-                  <button type="button" aria-label={`Remove ${p.name}`} onClick={() => toggleSaved(p.id)} className="flex size-11 shrink-0 items-center justify-center rounded-md hover:bg-shelf">
+                  <button type="button" aria-label={`Remove ${p.name}`} onClick={() => toggleSaved(p.id)} className="flex size-11 shrink-0 items-center justify-center rounded-md hover:bg-sunken">
                     <X aria-hidden="true" className="size-4" />
                   </button>
                 </li>
               ))}
             </ul>
             <div className="mt-2 flex flex-wrap items-center gap-3">
-              <button type="button" onClick={copy} className="inline-flex min-h-11 items-center gap-2 rounded-md bg-cobalt px-4 text-sm font-semibold text-white">
+              <button type="button" onClick={copy} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-on-accent">
                 <Copy aria-hidden="true" className="size-4" /> Copy list with links
               </button>
               <p role="status" className="text-sm">{copied || "Your kit stays in this browser only."}</p>
@@ -241,41 +246,42 @@ function Kit({ items }: { items: Product[] }) {
 
 function ProductTag({ p, saved }: { p: Product; saved: boolean }) {
   return (
-    <li className="tag flex flex-col bg-white p-5">
-      <span aria-hidden="true" className="tag-hole mx-auto block" />
-      <AisleArt name={p.category} className="mx-auto mt-2 size-24" />
-      <h3 className="sign mt-3 text-[1.75rem]">{p.name}</h3>
-      <p className="mt-2 text-sm font-semibold text-cobalt">
+    <li className="flex flex-col rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-edge focus-within:border-edge">
+      <div className="flex size-16 items-center justify-center rounded-2xl bg-mist">
+        <AisleArt name={p.category} className="size-11" />
+      </div>
+      <h3 className="mt-4 font-display text-xl font-bold tracking-tight">{p.name}</h3>
+      <p className="mt-1 text-sm font-semibold text-forest">
         {PET[p.pet]}, {TIER[p.tier].toLowerCase()}
       </p>
-      <p className="mt-2 text-[0.95rem]">{p.about}</p>
+      <p className="mt-2 text-[0.95rem] text-muted">{p.about}</p>
       <div className="mt-auto pt-4">
-        <details className="group border-t-2 border-dashed border-cobalt">
+        <details className="group border-t border-line">
           <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-2 text-sm font-semibold">
             Before you buy
             <Plus aria-hidden="true" className="size-4 transition-transform group-open:rotate-45" />
           </summary>
           <p className="pb-3 text-[0.95rem]">{p.check}</p>
         </details>
+        <a
+          href={amazonUrl(p.name)}
+          target="_blank"
+          rel="sponsored nofollow noopener"
+          className="flex min-h-11 items-center justify-center rounded-full bg-accent px-5 font-semibold text-on-accent hover:brightness-110"
+        >
+          Buy on Amazon
+          <span className="sr-only">: {p.name} (opens in a new tab)</span>
+        </a>
         <button
           type="button"
           aria-pressed={saved}
           onClick={() => toggleSaved(p.id)}
-          className={`mb-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-md border-2 border-navy font-semibold active:scale-[0.98] ${saved ? "bg-butter" : "bg-white hover:bg-shelf"}`}
+          className={`mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-full border font-semibold ${saved ? "border-forest bg-mist text-forest" : "border-edge bg-surface hover:bg-sunken"}`}
         >
           {saved ? <Check aria-hidden="true" className="size-4" /> : <Plus aria-hidden="true" className="size-4" />}
           {saved ? "In my kit" : "Add to my kit"}
           <span className="sr-only">: {p.name}</span>
         </button>
-        <a
-          href={amazonUrl(p.name)}
-          target="_blank"
-          rel="sponsored nofollow noopener"
-          className="flex min-h-12 items-center justify-center rounded-md bg-cobalt px-5 font-semibold text-white hover:bg-navy"
-        >
-          Buy on Amazon
-          <span className="sr-only">: {p.name} (opens in a new tab)</span>
-        </a>
       </div>
     </li>
   );
