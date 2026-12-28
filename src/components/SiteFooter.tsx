@@ -10,6 +10,7 @@ const cols: { title: string; links: [string, string][] }[] = [
       ["Dog health", "/dogs"],
       ["Cat health", "/cats"],
       ["All guides", "/blog"],
+      ["Shop", "/shop"],
     ],
   },
   {

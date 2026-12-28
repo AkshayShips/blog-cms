@@ -20,8 +20,8 @@ export default function AffiliateDisclosurePage() {
 
       <h2>How to recognise an affiliate link</h2>
       <p>
-        Affiliate links on this site go through a short <code>/go/</code> address on our own domain, which then sends
-        you to the seller. Any guide that contains one carries a notice near the top. Some programs ask us to use
+        Affiliate links are either the Amazon buttons on our <Link href="/shop">Shop page</Link> or a short{" "}
+        <code>/go/</code> address on our own domain, which then sends you to the seller. Any guide that contains one carries a notice near the top. Some programs ask us to use
         specific wording. For example, retailers&rsquo; programs may require a statement of the kind &ldquo;As an Associate we
         earn from qualifying purchases.&rdquo; Where a program requires it, the statement appears next to the links.
       </p>
@@ -50,8 +50,8 @@ export default function AffiliateDisclosurePage() {
 
       <h2>Questions</h2>
       <p>
-        Not sure whether a link is an affiliate link? Hover over it: affiliate links start with{" "}
-        <code>/go/</code>. You can also <Link href="/contact">ask us</Link>. Remember that no product replaces a visit
+        Not sure whether a link is an affiliate link? Shop buttons and links starting with{" "}
+        <code>/go/</code> may earn us a commission. You can also <Link href="/contact">ask us</Link>. Remember that no product replaces a visit
         to your vet.
       </p>
     </LegalPage>

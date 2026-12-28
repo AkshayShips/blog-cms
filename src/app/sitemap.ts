@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "resources",
     "dogs",
     "cats",
+    "shop",
     "resources/toxic-foods",
     "resources/emergency-signs",
     "about",
