@@ -289,3 +289,28 @@ details > summary::-webkit-details-marker {
   padding: 0.5em 0.75em;
   text-align: left;
 }
+
+/* Editor formatting that also shows on the live article. */
+.post-content .ta-center { text-align: center; }
+.post-content .ta-right { text-align: right; }
+.post-content .tc-forest { color: var(--forest); }
+.post-content .tc-sage { color: var(--sage); }
+.post-content .tc-muted { color: var(--muted); }
+.post-content .tc-emergency { color: var(--emergency); }
+.post-content mark { background: var(--sun); color: var(--foreground); padding: 0 0.15em; border-radius: 0.2rem; }
+.post-content u { text-underline-offset: 3px; }
+.post-content img[src$="#small"], .post-content img[src$="#medium"] { display: block; margin-inline: auto; }
+.post-content img[src$="#small"] { width: 40%; min-width: 12rem; }
+.post-content img[src$="#medium"] { width: 70%; min-width: 14rem; }
+
+/* Visual editor only (admin). */
+.editor-body { outline: none; min-height: 28rem; padding: 1.25rem; overflow-wrap: break-word; }
+.editor-body > * + * { margin-top: 1.25em; }
+.editor-body li > p + ul, .editor-body li > p + ol { margin-top: 0.4em; }
+.editor-body p.is-editor-empty:first-child::before { content: attr(data-placeholder); float: left; height: 0; pointer-events: none; color: var(--muted); }
+.editor-body ul[data-type="taskList"] { list-style: none; padding-left: 0.25em; }
+.editor-body ul[data-type="taskList"] li { display: flex; gap: 0.6em; }
+.editor-body th, .editor-body td { vertical-align: top; min-width: 5rem; }
+.editor-body .selectedCell { background: var(--sky-soft); }
+.editor-body img.ProseMirror-selectednode, .editor-body .editor-slot.ProseMirror-selectednode, .editor-body hr.ProseMirror-selectednode { outline: 3px solid var(--amber); }
+.editor-body .editor-slot { border: 2px dashed var(--amber); background: var(--sun-soft); border-radius: 1rem; padding: 0.9rem 1rem; font-size: 0.875rem; line-height: 1.5; }

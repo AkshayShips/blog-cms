@@ -120,6 +120,10 @@ function links(md: string): { text: string; href: string }[] {
   const re = /(!?)\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(md))) if (!m[1]) out.push({ text: m[2], href: m[3] });
+  // Links with "new tab" or "nofollow" are saved as HTML.
+  for (const h of md.matchAll(/<a\s[^>]*?href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+    out.push({ text: h[2].replace(/<[^>]+>/g, ""), href: h[1] });
+  }
   return out;
 }
 

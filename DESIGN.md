@@ -68,6 +68,12 @@ Admin layout
 - Left sidebar (`AdminSidebar`) grouped Write / Grow / Earn. Each page: `<main className="mx-auto w-full max-w-5xl px-4 py-8">`, `h1` `font-display text-3xl`, one muted intro sentence, then `<Flash>`.
 - Forms use `<form action={serverAction}>` and redirect with `back()` from `src/lib/admin-flash.ts`.
 
+## Article editor (admin)
+
+The writing area uses `.post-content`, so it looks like the live article. Authors can colour text only with
+`tc-forest`, `tc-sage`, `tc-muted` and `tc-emergency` (warnings only); highlight is `sun`. The toolbar is a
+`sunken` bar with 36px icon buttons; the active one is `accent` on `on-accent`.
+
 ## Article page
 
 - Order: breadcrumb, header (category pill, h1, byline, reading time, dates, trust note), **banner**, contents, article, disclaimer, tags, **Latest guides**.

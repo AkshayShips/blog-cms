@@ -3,10 +3,9 @@
 // Images upload straight from the browser to the Supabase "blog-images" bucket
 // (so large files don't pass through a server action). The bucket's security
 // rules only allow admins to upload.
-import { useMemo, useRef, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { savePost, type SavePostInput } from "@/app/admin/actions";
-import { Markdown } from "@/components/Markdown";
 import {
   hintClass,
   inputClass,
@@ -15,9 +14,10 @@ import {
   secondaryBtn,
 } from "@/components/admin/ui";
 import { CopyButton } from "@/components/admin/CopyButton";
+import { RichEditor } from "@/components/admin/editor/RichEditor";
 import { SeoPanel } from "@/components/admin/SeoPanel";
 import { SerpPreview } from "@/components/admin/SerpPreview";
-import { looksLikeArticlePaste, parseArticlePaste, type PasteFieldKey, type PasteResult } from "@/lib/article-paste";
+import { parseArticlePaste, type PasteFieldKey, type PasteResult } from "@/lib/article-paste";
 import { composeCover } from "@/lib/cover-compose";
 import {
   imageMarkdown,
@@ -26,7 +26,6 @@ import {
   replaceSlot,
   setImageAlt,
   slotPositions,
-  slotsForPreview,
   updateSlot,
 } from "@/lib/image-slots";
 import { SITE_NAME } from "@/lib/site";
@@ -103,13 +102,43 @@ export function PostForm({
   const [form, setForm] = useState<PostFormInitial>(initial);
   // Auto-fill the slug from the title until the author edits the slug by hand.
   const [slugTouched, setSlugTouched] = useState(Boolean(initial.id));
-  const [preview, setPreview] = useState(false);
   const [message, setMessage] = useState<
     { kind: "ok" | "error"; text: string } | null
   >(null);
   const [uploading, setUploading] = useState(false);
   const [saving, startSaving] = useTransition();
-  const contentRef = useRef<HTMLTextAreaElement>(null);
+  // Autosave on this device, so a closed tab does not lose work (like WordPress).
+  const draftKey = `post-draft:${initial.id ?? "new"}`;
+  const [recovered, setRecovered] = useState<PostFormInitial | null>(null);
+  const savedSnapshot = useRef(JSON.stringify(initial));
+  const dropDraft = () => {
+    try {
+      localStorage.removeItem(draftKey);
+    } catch {}
+  };
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(draftKey);
+      // Read after mounting: localStorage does not exist during server rendering.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (raw && raw !== savedSnapshot.current) setRecovered(JSON.parse(raw));
+    } catch {}
+  }, [draftKey]);
+  useEffect(() => {
+    const snapshot = JSON.stringify(form);
+    if (snapshot === savedSnapshot.current) return;
+    const timer = setTimeout(() => {
+      try {
+        localStorage.setItem(draftKey, snapshot);
+      } catch {}
+    }, 800);
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("beforeunload", warn);
+    };
+  }, [form, draftKey]);
   const [pasteVersion, setPasteVersion] = useState(0);
   const [coverOverlay, setCoverOverlay] = useState(true);
   const [pasteResult, setPasteResult] = useState<
@@ -170,17 +199,8 @@ export function PostForm({
     setForm((prev) => ({ ...prev, ...f }));
     setPasteVersion((v) => v + 1);
     if (f.slug) setSlugTouched(true);
-    setPreview(false);
     setMessage(null);
     setPasteResult({ ...result, notes });
-  }
-
-  // Pasting a whole article file into the body fills every field and keeps the picture slots.
-  function onBodyPaste(e: React.ClipboardEvent<HTMLTextAreaElement>) {
-    const text = e.clipboardData.getData("text");
-    if (!looksLikeArticlePaste(text)) return;
-    e.preventDefault();
-    applyPaste(text);
   }
 
   function onTitleChange(title: string) {
@@ -265,19 +285,6 @@ export function PostForm({
     setForm((prev) => ({ ...prev, content: replaceSlot(prev.content, slot.id, imageMarkdown(slot.alt, url, slot.caption)) }));
   }
 
-  async function onInlineImage(file: File | undefined) {
-    if (!file) return;
-    const url = await uploadImage(file);
-    if (!url) return;
-
-    const alt = file.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
-    const snippet = `![${alt}](${url})`;
-    const el = contentRef.current;
-    const start = el?.selectionStart ?? form.content.length;
-    const end = el?.selectionEnd ?? form.content.length;
-    set("content", form.content.slice(0, start) + snippet + form.content.slice(end));
-  }
-
   function submit(status: "draft" | "published") {
     setMessage(null);
     if (
@@ -300,6 +307,9 @@ export function PostForm({
         setMessage({ kind: "error", text: result.error });
         return;
       }
+      savedSnapshot.current = JSON.stringify({ ...form, status, id: result.id });
+      dropDraft();
+      setRecovered(null);
       setForm((prev) => ({ ...prev, status, id: result.id }));
       setMessage({
         kind: "ok",
@@ -411,51 +421,21 @@ export function PostForm({
       </div>
 
       <div>
-        <div className="mb-1 flex items-center justify-between">
-          <label htmlFor="content" className="text-sm font-medium">
-            Content (Markdown) <span className="font-normal text-muted">· {seo.stats.words} words</span>
-          </label>
-          <div className="flex items-center gap-3 text-sm">
-            <label className="cursor-pointer text-muted hover:text-foreground">
-              Insert image
-              <input
-                type="file"
-                accept="image/png,image/jpeg,image/webp,image/gif"
-                className="sr-only"
-                onChange={(e) => {
-                  void onInlineImage(e.target.files?.[0]);
-                  e.target.value = "";
-                }}
-              />
-            </label>
-            <button
-              type="button"
-              onClick={() => setPreview((p) => !p)}
-              className="text-muted hover:text-foreground"
-            >
-              {preview ? "Edit" : "Preview"}
-            </button>
-          </div>
-        </div>
-        {preview ? (
-          <div className="min-h-[24rem] rounded-xl border border-line p-4">
-            {form.content.trim() ? (
-              <Markdown>{slotsForPreview(form.content)}</Markdown>
-            ) : (
-              <p className="text-muted">Nothing to preview yet.</p>
-            )}
-          </div>
-        ) : (
-          <textarea
-            id="content"
-            ref={contentRef}
-            value={form.content}
-            onChange={(e) => set("content", e.target.value)}
-            onPaste={onBodyPaste}
-            rows={22}
-            className={`${inputClass} font-mono leading-relaxed`}
-            placeholder={"Paste the whole article file here. The title, slug, category, tags, focus keyword, meta description, excerpt, cover alt text and picture prompts fill themselves.\n\nOr write in Markdown…"}
-          />
+        <p className="mb-1 text-sm font-medium">
+          Article <span className="font-normal text-muted">· {seo.stats.words} words for SEO</span>
+        </p>
+        <RichEditor
+          value={form.content}
+          onChange={(md) => set("content", md)}
+          onArticlePaste={applyPaste}
+          uploadImage={uploadImage}
+        />
+        {recovered !== null && (
+          <p className="mt-2 flex flex-wrap items-center gap-3 rounded-xl bg-sun-soft px-3.5 py-2.5 text-sm">
+            An unsaved version of this article was found on this device.
+            <button type="button" className="font-semibold underline" onClick={() => { setForm(recovered); setRecovered(null); }}>Restore it</button>
+            <button type="button" className="text-muted underline" onClick={() => { setRecovered(null); dropDraft(); }}>Discard</button>
+          </p>
         )}
       </div>
 

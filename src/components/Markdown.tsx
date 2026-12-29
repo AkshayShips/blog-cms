@@ -1,10 +1,25 @@
-// Renders a post's markdown as HTML. Raw HTML inside the markdown is NOT
-// rendered (react-markdown's safe default), so post content can't inject
-// scripts. remark-gfm adds tables, strikethrough and task lists.
+// Renders a post's markdown as HTML. Only the few HTML tags the editor writes
+// (underline, highlight, text colour, centred text, new-tab links) get through
+// the sanitiser below, so post content can't inject scripts or styles. remark-gfm adds tables, strikethrough and task lists.
 // H2/H3 headings get ids so the article's table of contents can link to them.
 import type { ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
+import rehypeRaw from "rehype-raw";
+import rehypeSanitize, { defaultSchema, type Options } from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
+
+const attrs = defaultSchema.attributes ?? {};
+const schema: Options = {
+  ...defaultSchema,
+  clobberPrefix: "",
+  tagNames: [...(defaultSchema.tagNames ?? []), "u", "mark"],
+  attributes: {
+    ...attrs,
+    a: [...(attrs.a ?? []).filter((x) => !(Array.isArray(x) && x[0] === "className")), "target", "rel"],
+    p: [["className", "ta-center", "ta-right"]],
+    span: [["className", "tc-forest", "tc-sage", "tc-muted", "tc-emergency"]],
+  },
+};
 
 export function slugify(text: string): string {
   return text
@@ -23,7 +38,7 @@ export function extractHeadings(md: string): { id: string; text: string }[] {
     if (fenced) continue;
     const m = /^##\s+(.+?)\s*#*\s*$/.exec(line);
     if (m) {
-      const text = m[1].replace(/[*_`]/g, "");
+      const text = m[1].replace(/<[^>]+>|\\(?=[*_`[\]\\#])|[*_`]/g, "");
       out.push({ id: slugify(text), text });
     }
   }
@@ -52,18 +67,19 @@ export function Markdown({
     <div className="post-content">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
+        rehypePlugins={[rehypeRaw, [rehypeSanitize, schema]]}
         components={{
           h2: ({ children: c }) => <h2 id={slugify(textOf(c))}>{c}</h2>,
           h3: ({ children: c }) => <h3 id={slugify(textOf(c))}>{c}</h3>,
           // Affiliate links (/go/...) are marked sponsored, as Google requires.
-          a: ({ href, children: c }) =>
+          a: ({ href, children: c, target, rel }) =>
             live && href && /^\/blog\/[^/#?]+\/?$/.test(href) && !live.has(href.replace(/^\/blog\//, "").replace(/\/$/, "")) ? (
               // Planned article that is not live yet: no dead link until it is published.
               <span>{c}</span>
             ) : href?.startsWith("/go/") ? (
               <a href={href} rel="sponsored nofollow noopener" target="_blank">{c}</a>
             ) : (
-              <a href={href}>{c}</a>
+              <a href={href} target={target} rel={rel}>{c}</a>
             ),
         }}
       >
