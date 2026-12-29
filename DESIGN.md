@@ -52,7 +52,7 @@ Rules
 - Buttons: primary = `bg-accent text-on-accent` pill, `font-semibold`; secondary = white pill with `border-edge`.
 - One soft elevation (`shadow-elev`) only on the hero app window. Elsewhere borders only.
 - Page width `max-w-6xl`, gutter `px-4`, section gap `mt-20`.
-- Motion: one hero entrance, mascot idle (breathe, blink, ear), eye tracking on fine pointers. Hover = colour change. All stops under `prefers-reduced-motion`.
+- Motion: one hero entrance, mascot idle (breathe, blink, ear), eye tracking on fine pointers. Hover = colour change (the Shop room is the exception, see Shop). All stops under `prefers-reduced-motion`.
 
 ## Components
 
@@ -79,8 +79,12 @@ Admin layout
 
 Uses the site's own tokens, fonts, radii and pill buttons. No Shop-only colours or fonts.
 
-- **Heading + search**, then the **room** (`ShopRoom`): a `bg-mist` panel with one drawing per aisle, placed like a room from `md`, a grid below it. Tapping a drawing opens its shelf. Biscuit or Miso stands in the middle and changes pose.
-- **Aisle drawings** (`AisleArt`): flat, ink outline, forest, mint, mist, white. Reused on shelf headings, product cards and the kit.
+- **Heading + search**, then the **room** (`ShopRoom`), one illustrated scene.
+  - Scene (from `md`): 1200 x 680 units. Wall, window with curtains, skirting, wooden floor, rug under the pet. Left = **Care** (shelf, hooks, cabinet, spray), right = **Food** (counter, mat) and **Play and rest** (bed, toys, litter). The pet and dog/cat switch are in the middle.
+  - Phones (below `md`): pet on its rug, then three tidy zone grids. Never a shrunken desktop room.
+  - Every object is a `<button>` with a label pill, at least 44px, visible focus ring.
+- **Aisle drawings** (`ShopArt`, `AisleArt`): one family. 2.5-unit ink outline, light from upper left (white highlight, soft shade on the right), drawn at true relative scale in scene units, soft contact shadow in the room. Fills come from tokens only; wall and wood are `color-mix` of tokens. Reused on shelf headings, product cards and the kit.
+- **Room motion** (transform and opacity only, all off under `prefers-reduced-motion`): objects settle once on load (under 1s); at rest only the pet breathes and blinks and the curtains sway; hover or focus lifts an object and plays its own action; tapping turns the pet toward it, then scrolls to the shelf; dog/cat crossfades Biscuit and Miso.
 - **Product card**: drawing on a `bg-mist` square, name, pet and price range, "Before you buy", buy button, then "Add to my kit". Hover darkens the border only.
 - **My kit**: a forest bar stuck to the bottom once something is added; lists, removes and copies links. Stays in the browser.
 - **Aisle index**: sticky left column from `lg`; a sideways-scrolling row below it.

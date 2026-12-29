@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Check, Copy, Plus, Search, X } from "lucide-react";
-import { AisleArt, ShopRoom } from "@/components/ShopRoom";
+import { AisleArt } from "@/components/ShopArt";
+import { ShopRoom } from "@/components/ShopRoom";
 import { amazonUrl } from "@/lib/shop/amazon";
 import type { Product } from "@/lib/shop/products";
 
@@ -88,9 +89,14 @@ export function ShopList({ products, note }: { products: Product[]; note: ReactN
   };
 
   const counts = Object.fromEntries(aisles.map((c) => [c, pool.filter((p) => p.category === c).length]));
+  const scrollTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const pickFromRoom = (c: string) => {
+    clearTimeout(scrollTimer.current);
     setCategory(category === c ? "All" : c);
-    if (category !== c) requestAnimationFrame(() => document.getElementById("shelves")?.scrollIntoView());
+    if (category === c) return;
+    // Give the pet a moment to look and react before moving down the page.
+    const wait = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650;
+    scrollTimer.current = setTimeout(() => document.getElementById("shelves")?.scrollIntoView(), wait);
   };
 
   return (

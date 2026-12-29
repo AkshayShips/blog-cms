@@ -1,127 +1,110 @@
 "use client";
 
-// The Shop "room": one original drawing per aisle. Tapping a thing opens its shelf.
+// The Shop "room": an illustrated scene where each object opens its shelf. See DESIGN.md "Shop".
+import { useState } from "react";
 import { Biscuit, Miso, type Pose } from "@/components/Mascot";
+import { ART } from "@/components/ShopArt";
 
-const INK = "var(--foreground)";
-const BLUE = "var(--forest)";
-const YELLOW = "var(--mint)";
-const SHELF = "var(--mist)";
+const W = 1200;
+const H = 680;
 
-const ART: Record<string, React.ReactNode> = {
-  "Food": (
-    <>
-      <path d="M16 14h32l4 44H12z" fill={YELLOW} />
-      <path d="M18 6h28v8H18z" fill={BLUE} />
-      <path d="M24 32a4 4 0 1 1 4 4h8a4 4 0 1 1 4-4 4 4 0 1 1-4 8h-8a4 4 0 1 1-4-8z" fill="#fff" />
-    </>
-  ),
-  "Treats and chews": (
-    <>
-      <rect x="14" y="18" width="36" height="40" rx="8" fill="#fff" />
-      <rect x="18" y="8" width="28" height="10" rx="3" fill={BLUE} />
-      <circle cx="26" cy="46" r="7" fill={YELLOW} />
-      <circle cx="39" cy="42" r="7" fill={YELLOW} />
-      <circle cx="32" cy="32" r="7" fill={YELLOW} />
-    </>
-  ),
-  "Dental care": (
-    <>
-      <path d="M8 50l34-34 6 6-34 34z" fill={BLUE} />
-      <path d="M40 14l8-8 10 10-8 8z" fill="#fff" />
-      <path d="M46 4l3 3M52 8l3 3M58 14l3 3" fill="none" />
-      <circle cx="44" cy="48" r="9" fill={YELLOW} />
-    </>
-  ),
-  "Grooming": (
-    <>
-      <rect x="10" y="14" width="44" height="18" rx="9" fill={YELLOW} />
-      <path d="M16 32v10M24 32v10M32 32v10M40 32v10M48 32v10" fill="none" />
-      <rect x="26" y="44" width="12" height="16" rx="6" fill={BLUE} />
-    </>
-  ),
-  "Ear, eye and paw care": (
-    <>
-      <rect x="18" y="26" width="28" height="34" rx="7" fill="#fff" />
-      <path d="M26 14h12v12H26z" fill={BLUE} />
-      <path d="M28 4h8v10h-8z" fill={YELLOW} />
-      <path d="M32 34c6 8 8 11 8 14a8 8 0 0 1-16 0c0-3 2-6 8-14z" fill={YELLOW} />
-    </>
-  ),
-  "Flea, tick and parasite control": (
-    <>
-      <circle cx="27" cy="27" r="20" fill="#fff" />
-      <path d="M41 41l17 17" fill="none" strokeWidth="7" />
-      <ellipse cx="27" cy="29" rx="7" ry="9" fill={BLUE} />
-      <path d="M20 24l-6-4M34 24l6-4M20 31h-7M34 31h7M22 37l-5 5M32 37l5 5" fill="none" />
-    </>
-  ),
-  "First aid and health": (
-    <>
-      <path d="M22 18v-8h20v8" fill="none" />
-      <rect x="6" y="18" width="52" height="40" rx="7" fill={YELLOW} />
-      <path d="M27 27h10v8h8v10h-8v8H27v-8h-8V35h8z" fill={BLUE} />
-    </>
-  ),
-  "Feeding and water": (
-    <>
-      <path d="M32 6c8 10 10 13 10 17a10 10 0 0 1-20 0c0-4 2-7 10-17z" fill="#fff" />
-      <path d="M12 38h40l8 20H4z" fill={BLUE} />
-      <ellipse cx="32" cy="38" rx="20" ry="5" fill={SHELF} />
-    </>
-  ),
-  "Litter and clean-up": (
-    <>
-      <path d="M4 36h56l-6 22H10z" fill={BLUE} />
-      <path d="M8 36c8-8 14 0 22-4s18-6 26 4z" fill={YELLOW} />
-      <path d="M34 20L50 4l8 8-16 16z" fill="#fff" />
-    </>
-  ),
-  "Walking and travel": (
-    <>
-      <path d="M32 6c-12 0-12 18 0 18s12-18 0-18zM32 24c0 10-18 8-18 20" fill="none" strokeWidth="5" />
-      <circle cx="26" cy="50" r="12" fill="none" strokeWidth="6" />
-      <circle cx="41" cy="55" r="6" fill={YELLOW} />
-    </>
-  ),
-  "Toys and enrichment": (
-    <>
-      <circle cx="26" cy="34" r="22" fill={YELLOW} />
-      <path d="M8 22c14 4 22 18 20 34M16 14c16 2 28 16 30 30" fill="none" />
-      <circle cx="49" cy="49" r="11" fill={BLUE} />
-    </>
-  ),
-  "Beds and comfort": (
-    <>
-      <path d="M4 34c0-16 56-16 56 0v14c0 14-56 14-56 0z" fill={BLUE} />
-      <ellipse cx="32" cy="37" rx="21" ry="10" fill={YELLOW} />
-    </>
-  ),
-};
+/** x, y: top-left of the drawing in scene units. `on` adds a contact shadow. */
+type Spot = { name: string; label: string; x: number; y: number; on?: "floor" | "shelf" };
 
-export function AisleArt({ name, className }: { name: string; className?: string }) {
+const ZONES: { title: string; spots: Spot[] }[] = [
+  {
+    title: "Care",
+    spots: [
+      { name: "Dental care", label: "Teeth", x: 72, y: 46, on: "shelf" },
+      { name: "Ear, eye and paw care", label: "Ears, eyes, paws", x: 238, y: 54, on: "shelf" },
+      { name: "Grooming", label: "Brush", x: 72, y: 230 },
+      { name: "Walking and travel", label: "Walks", x: 262, y: 222 },
+      { name: "First aid and health", label: "First aid", x: 64, y: 472, on: "shelf" },
+      { name: "Flea, tick and parasite control", label: "Fleas and ticks", x: 278, y: 458, on: "floor" },
+    ],
+  },
+  {
+    title: "Food",
+    spots: [
+      { name: "Food", label: "Food", x: 866, y: 116, on: "shelf" },
+      { name: "Treats and chews", label: "Treats", x: 1048, y: 144, on: "shelf" },
+      { name: "Feeding and water", label: "Bowls", x: 816, y: 438, on: "floor" },
+    ],
+  },
+  {
+    title: "Play and rest",
+    spots: [
+      { name: "Toys and enrichment", label: "Toys", x: 1038, y: 410, on: "floor" },
+      { name: "Beds and comfort", label: "Beds", x: 802, y: 558, on: "floor" },
+      { name: "Litter and clean-up", label: "Litter", x: 1024, y: 548, on: "floor" },
+    ],
+  },
+];
+const ALL = ZONES.flatMap((z) => z.spots);
+
+const pct = (v: number, of: number) => `${(v / of) * 100}%`;
+const place = (x: number, y: number, w: number) =>
+  ({ "--x": pct(x, W), "--y": pct(y, H), "--w": pct(w, W) }) as React.CSSProperties;
+
+function Curtain({ x, flip }: { x: number; flip?: boolean }) {
   return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false" stroke={INK} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      {ART[name]}
-    </svg>
+    <g transform={`translate(${x} 34)${flip ? " scale(-1 1)" : ""}`}>
+      <g className="curtain">
+        <path d="M0 0h58c-4 60-30 90-26 130c2 40 16 70 20 108H0z" fill="var(--mint)" />
+        <path d="M16 4c0 80-10 150-4 230M38 4c-4 50-20 90-14 130" fill="none" opacity=".35" />
+        <path d="M10 126h26v12H10z" fill="var(--forest)" />
+      </g>
+    </g>
   );
 }
 
-// Where each thing sits in the room from md up (percent of the room).
-const SPOT: Record<string, [number, number, string]> = {
-  "Grooming": [2, 6, "Brush"],
-  "Dental care": [17, 2, "Teeth"],
-  "Walking and travel": [76, 2, "Walks"],
-  "Ear, eye and paw care": [87, 14, "Ears, eyes, paws"],
-  "First aid and health": [13, 36, "First aid"],
-  "Flea, tick and parasite control": [79, 38, "Fleas and ticks"],
-  "Treats and chews": [1, 46, "Treats"],
-  "Food": [11, 68, "Food"],
-  "Feeding and water": [26, 73, "Bowls"],
-  "Toys and enrichment": [63, 73, "Toys"],
-  "Beds and comfort": [76, 68, "Beds"],
-  "Litter and clean-up": [87, 48, "Litter"],
-};
+/** Wall, window, furniture, floor and rug. Decorative. */
+function Backdrop() {
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 hidden size-full md:block" aria-hidden="true" focusable="false" stroke="var(--foreground)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <rect width={W} height="420" fill="var(--wall)" stroke="none" />
+      {/* floor boards */}
+      <rect y="420" width={W} height="260" fill="var(--wood)" stroke="none" />
+      <g stroke="var(--wood-line)" strokeWidth="2">
+        <path d="M0 462H1200M0 512H1200M0 570H1200M0 636H1200" />
+        <path d="M150 420v42M520 420v42M930 420v42M330 462v50M760 462v50M1090 462v50M120 512v58M560 512v58M990 512v58M270 570v66M720 570v66M1150 570v66M430 636v44M880 636v44" />
+      </g>
+      <rect y="406" width={W} height="16" fill="var(--surface)" />
+      {/* window */}
+      <rect x="482" y="44" width="236" height="200" rx="14" fill="var(--surface)" />
+      <rect x="496" y="58" width="208" height="172" rx="6" fill="var(--sky)" />
+      <path d="M496 196c40-34 78-20 104-6c34-30 74-30 104-8v48H496z" fill="var(--mint)" />
+      <circle cx="660" cy="100" r="18" fill="var(--honey)" />
+      <path d="M600 58v172M496 138h208" stroke="var(--surface)" strokeWidth="9" />
+      <rect x="470" y="240" width="260" height="14" rx="6" fill="var(--surface)" />
+      <path d="M444 32h312" strokeWidth="7" />
+      <Curtain x={450} />
+      <Curtain x={750} flip />
+      {/* light from the window on the floor */}
+      <path d="M500 424h200l90 150H410z" fill="var(--surface)" opacity=".25" stroke="none" />
+      {/* wall shelf */}
+      <rect x="44" y="166" width="300" height="14" rx="5" fill="var(--wood-dark)" />
+      <path d="M50 180v18l18-18M338 180v18l-18-18" fill="none" />
+      {/* hook rail */}
+      <rect x="44" y="214" width="340" height="14" rx="7" fill="var(--wood-dark)" />
+      <path d="M117 222v10M312 222v10" strokeWidth="6" />
+      {/* first aid cabinet */}
+      <rect x="36" y="446" width="168" height="170" rx="12" fill="var(--wood-dark)" />
+      <rect x="50" y="460" width="140" height="104" rx="6" fill="var(--wood)" />
+      <path d="M50 578h140" />
+      <path d="M108 597h24" strokeWidth="6" />
+      <path d="M52 616v16M188 616v16" strokeWidth="9" />
+      {/* kitchen counter */}
+      <rect x="832" y="270" width="340" height="140" fill="var(--surface)" />
+      <path d="M1002 270v140" />
+      <path d="M970 340h16M1018 340h16" strokeWidth="6" />
+      <rect x="820" y="256" width="364" height="18" rx="6" fill="var(--wood-dark)" />
+      {/* rug */}
+      <ellipse cx="600" cy="560" rx="200" ry="58" fill="var(--forest)" />
+      <ellipse cx="600" cy="560" rx="172" ry="45" fill="none" stroke="var(--mint)" strokeWidth="6" strokeDasharray="3 12" />
+    </svg>
+  );
+}
 
 export function ShopRoom({
   pet,
@@ -136,35 +119,79 @@ export function ShopRoom({
   onPet: (pet: string) => void;
   onPick: (aisle: string) => void;
 }) {
+  const [taps, setTaps] = useState(0);
   const cat = pet === "cat";
-  const Animal = cat ? Miso : Biscuit;
-  const pose: Pose = active === "First aid and health" ? "alert" : active === "Beds and comfort" ? "sleep" : active === "All" ? "idle" : "wave";
-  const label = active === "All" ? "Tap something in the room" : `${SPOT[active]?.[2] ?? active}: ${counts[active] ?? 0} picks below`;
+  const target = ALL.find((s) => s.name === active);
+  const pose: Pose = active === "First aid and health" ? "alert" : active === "Beds and comfort" ? "sleep" : target ? "wave" : "idle";
+  // Turn toward the chosen object: -1 (far left) to 1 (far right).
+  const dx = target ? (target.x + ART[target.name].w / 2 - W / 2) / (W / 2) : 0;
+  const dy = target ? (target.y - 360) / (H / 2) : 0;
+  const look: [number, number] | undefined = target ? [dx * 6, dy * 4] : undefined;
+  const label = target ? `${target.label}: ${counts[active] ?? 0} picks below` : "Tap something in the room";
 
   return (
     <div className="room relative mt-8 overflow-hidden rounded-3xl border border-line">
-      <div aria-hidden="true" className="room-floor absolute inset-x-0 bottom-0 h-[30%]" />
-      <div className="relative flex flex-col items-center pt-4 md:absolute md:inset-x-0 md:bottom-[9%] md:pt-0">
-        <p role="status" className="max-w-[18rem] rounded-full border border-line bg-surface px-5 py-2 text-center text-sm font-semibold">{label}</p>
-        <Animal key={`${pet}-${pose}`} pose={pose} className="mt-2 w-40 md:w-60 lg:w-72" />
-        <div className="mt-2 flex gap-1 rounded-full border border-edge bg-surface p-1">
+      <Backdrop />
+
+      {/* pet */}
+      <div className="relative flex flex-col items-center px-3 pt-4 md:static md:p-0">
+        <p role="status" className="room-status rounded-full border border-line bg-surface px-5 py-2 text-center text-sm font-semibold">{label}</p>
+        <div className="room-pet">
+          <div aria-hidden="true" className="absolute inset-x-[4%] -bottom-[14%] h-[26%] rounded-[50%] bg-forest md:hidden" />
+          <div className="pet-turn relative" style={{ translate: `${dx * 10}px 0`, rotate: `${dx * 6}deg` }}>
+            <div key={taps} className={taps ? "pet-react" : undefined}>
+              <Biscuit pose={cat ? "idle" : pose} look={cat ? undefined : look} className={`pet-fade w-full overflow-visible ${cat ? "opacity-0" : "opacity-100"}`} />
+              <Miso pose={cat ? pose : "idle"} look={cat ? look : undefined} className={`pet-fade absolute inset-0 w-full overflow-visible ${cat ? "opacity-100" : "opacity-0"}`} />
+            </div>
+          </div>
+        </div>
+        <div className="room-switch relative flex gap-1 rounded-full border border-edge bg-surface p-1">
           {[["dog", "I have a dog"], ["cat", "I have a cat"]].map(([v, text]) => (
-            <button key={v} type="button" aria-pressed={pet === v} onClick={() => onPet(pet === v ? "all" : v)} className={`min-h-11 rounded-full px-4 text-sm font-semibold ${pet === v ? "bg-accent text-on-accent" : "hover:bg-sunken"}`}>
+            <button key={v} type="button" aria-pressed={pet === v} onClick={() => onPet(pet === v ? "all" : v)} className={`min-h-11 whitespace-nowrap rounded-full px-4 text-sm font-semibold ${pet === v ? "bg-accent text-on-accent" : "hover:bg-sunken"}`}>
               {text}
             </button>
           ))}
         </div>
       </div>
-      <ul className="relative grid grid-cols-3 gap-2 p-3 sm:grid-cols-4 md:static md:block md:p-0">
-        {Object.entries(SPOT).map(([name, [x, y, short]]) => (
-          <li key={name} className="room-spot" style={{ "--x": `${x}%`, "--y": `${y}%` } as React.CSSProperties}>
-            <button type="button" aria-pressed={active === name} aria-label={`${name}, ${counts[name] ?? 0} products`} onClick={() => onPick(name)} className="room-thing group flex w-full flex-col items-center gap-2 rounded-2xl border border-transparent p-2">
-              <AisleArt name={name} className="size-14 lg:size-[4.25rem]" />
-              <span className={`rounded-full border px-2.5 py-1 text-center text-xs font-semibold leading-tight ${active === name ? "border-accent bg-accent text-on-accent" : "border-line bg-surface"}`}>{short}</span>
-            </button>
-          </li>
+
+      {/* objects */}
+      <div className="relative space-y-4 p-3 md:static md:space-y-0 md:p-0">
+        {ZONES.map((zone, z) => (
+          <div key={zone.title}>
+            <h2 className="room-zone mb-2 font-display text-lg font-bold md:sr-only">{zone.title}</h2>
+            <ul className="grid grid-cols-3 gap-2 md:block">
+              {zone.spots.map((s) => {
+                const d = ART[s.name];
+                const i = ZONES.slice(0, z).reduce((n, x) => n + x.spots.length, 0) + zone.spots.indexOf(s);
+                return (
+                  <li key={s.name} className="room-spot flex" style={{ ...place(s.x, s.y, d.w), "--i": i } as React.CSSProperties}>
+                    <button
+                      type="button"
+                      aria-pressed={active === s.name}
+                      aria-label={`${s.name}, ${counts[s.name] ?? 0} products`}
+                      onClick={() => {
+                        setTaps((n) => n + 1);
+                        onPick(s.name);
+                      }}
+                      className="room-thing flex w-full flex-col items-center justify-end gap-2 rounded-2xl p-1"
+                    >
+                      <span className="room-art relative block">
+                        {s.on && <span aria-hidden="true" className="room-shadow" />}
+                        <svg viewBox={`0 0 ${d.w} ${d.h}`} className="relative block size-full overflow-visible" aria-hidden="true" focusable="false" stroke="var(--foreground)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                          {d.art}
+                        </svg>
+                      </span>
+                      <span className={`room-label rounded-full border px-2.5 py-0.5 text-center text-xs font-semibold leading-tight ${active === s.name ? "border-accent bg-accent text-on-accent" : "border-line bg-surface"}`}>
+                        {s.label}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }

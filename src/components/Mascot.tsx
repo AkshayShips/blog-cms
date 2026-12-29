@@ -48,13 +48,17 @@ function Zzz() {
   );
 }
 
-export function Biscuit({ pose = "idle", className }: { pose?: Pose; className?: string }) {
+type Props = { pose?: Pose; className?: string; look?: [number, number] };
+const gaze = (look?: [number, number]) =>
+  look ? ({ "--ex": `${look[0]}px`, "--ey": `${look[1]}px` } as React.CSSProperties) : undefined;
+
+export function Biscuit({ pose = "idle", className, look }: Props) {
   const ref = useRef<SVGSVGElement>(null);
   useEyeTracking(ref, pose !== "sleep");
   const awake = pose !== "sleep";
   const r = pose === "alert" ? 9 : 7;
   return (
-    <svg ref={ref} viewBox="0 0 240 230" className={className} aria-hidden="true" focusable="false">
+    <svg ref={ref} style={gaze(look)} viewBox="0 0 240 230" className={className} aria-hidden="true" focusable="false">
       <g className="m-breathe">
         {/* shoulders */}
         <ellipse cx="120" cy="214" rx="80" ry="54" fill="#f6b84b" />
@@ -115,12 +119,12 @@ export function Biscuit({ pose = "idle", className }: { pose?: Pose; className?:
   );
 }
 
-export function Miso({ pose = "idle", className }: { pose?: Pose; className?: string }) {
+export function Miso({ pose = "idle", className, look }: Props) {
   const ref = useRef<SVGSVGElement>(null);
   useEyeTracking(ref, pose !== "sleep");
   const awake = pose !== "sleep";
   return (
-    <svg ref={ref} viewBox="0 0 240 230" className={className} aria-hidden="true" focusable="false">
+    <svg ref={ref} style={gaze(look)} viewBox="0 0 240 230" className={className} aria-hidden="true" focusable="false">
       <g className="m-breathe">
         <ellipse cx="120" cy="214" rx="78" ry="54" fill="#9fb2c3" />
         <ellipse cx="120" cy="224" rx="30" ry="36" fill="#e3ebf2" />
