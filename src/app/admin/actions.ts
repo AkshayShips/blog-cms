@@ -4,6 +4,7 @@
 // again, so a forged request from a non-admin is rejected twice.
 import { updateTag } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
+import { syncPublishedImages } from "@/lib/media-library";
 import { pingIndexNow } from "@/lib/seo/indexnow";
 import { slugify } from "@/lib/slug";
 
@@ -206,6 +207,10 @@ export async function savePost(input: SavePostInput): Promise<SaveResult> {
     if (error) return { error: `Saved, but tags failed: ${error.message}` };
   }
 
+  // List the pictures of published articles on the Media page. A problem here
+  // must not report a saved post as failed.
+  await syncPublishedImages(supabase).catch((e) => console.error("Media sync failed", e));
+
   // Make the public site show the change right away.
   updateTag("posts");
   updateTag("categories");
@@ -232,6 +237,8 @@ export async function deletePost(id: string): Promise<{ error?: string }> {
 
   const { error } = await ctx.supabase.from("posts").delete().eq("id", id);
   if (error) return { error: `Could not delete: ${error.message}` };
+
+  await syncPublishedImages(ctx.supabase).catch((e) => console.error("Media sync failed", e));
 
   updateTag("posts");
   return {};
