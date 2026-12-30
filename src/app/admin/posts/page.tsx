@@ -3,6 +3,7 @@
 // Row Level Security lets drafts through.
 import Link from "next/link";
 import { DeleteButton } from "@/components/admin/DeleteButton";
+import { ImportDrafts } from "@/components/admin/ImportDrafts";
 import { scoreTone } from "@/lib/seo/tone";
 import { primaryBtn } from "@/components/admin/ui";
 import { formatDate } from "@/lib/format";
@@ -84,6 +85,8 @@ export default async function AdminPosts() {
           </div>
         ))}
       </dl>
+
+      <ImportDrafts />
 
       {auditIssues.length > 0 && (
         <Link
