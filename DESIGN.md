@@ -40,6 +40,13 @@ Rules
 - Faded text like `text-foreground/60` is not allowed: use `text-muted`. `/80`, `/85` ok for body copy on tints; `text-foreground/10` ok for giant decorative icons.
 - The Google search preview in the post editor imitates Google's colours. It is the only exception.
 
+## Topic colours
+
+Each category has one colour, set only in `src/lib/categories.ts` and used by `CategoryPill`, the home topic tiles
+and the category page header: Emergencies `emergency-soft` (it is danger content), Food `honey`, Digestive `peach`,
+Dental `sky`, Parasites `lime`, Puppy and vaccines `teal`, Skin `rose`, Senior `sand` (#e6d8bd). A topic with no
+guides uses the same colour, paler, with a "Coming soon" label.
+
 ## Typography
 
 - Headings: **Bricolage Grotesque** (`font-display`), 700, tracking -0.03em.

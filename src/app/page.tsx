@@ -7,7 +7,6 @@ import {
   Activity,
   ArrowRight,
   Bone,
-  Brain,
   Bug,
   ClipboardCheck,
   Heart,
@@ -19,16 +18,17 @@ import {
   Syringe,
   TriangleAlert,
   Utensils,
-  Baby,
 } from "lucide-react";
 import { Biscuit, Miso } from "@/components/Mascot";
 import { HeroChecker } from "@/components/HeroChecker";
+import { CategoryPill } from "@/components/CategoryPill";
+import { groupTopics, topicStyle } from "@/lib/categories";
 import { CoverArt } from "@/components/CoverArt";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { Faq, type FaqItem } from "@/components/Faq";
 import { SetupNotice } from "@/components/SetupNotice";
 import { formatDate } from "@/lib/format";
-import { getPublishedPosts, isSupabaseConfigured } from "@/lib/posts";
+import { getCategories, getPublishedPosts, isSupabaseConfigured } from "@/lib/posts";
 import { POISON_LINES, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -37,17 +37,16 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const TOPICS = [
-  { slug: "vaccines-and-prevention", label: "Vaccines and prevention", icon: Syringe, blurb: "Core shots, boosters and checkups" },
-  { slug: "nutrition", label: "Nutrition and feeding", icon: Utensils, blurb: "What, how much and how often" },
-  { slug: "parasites", label: "Fleas, ticks and worms", icon: Bug, blurb: "Spot them, treat them, stop them returning" },
-  { slug: "dental-care", label: "Dental care", icon: Smile, blurb: "Brushing, bad breath and cleanings" },
-  { slug: "skin-and-allergies", label: "Skin and allergies", icon: Activity, blurb: "Itching, hot spots and coat health" },
-  { slug: "behavior-and-training", label: "Behavior and training", icon: Brain, blurb: "Habits, stress and everyday manners" },
-  { slug: "puppy-and-kitten-care", label: "Puppy and kitten care", icon: Baby, blurb: "The first year, week by week" },
-  { slug: "senior-care", label: "Senior pet care", icon: Heart, blurb: "Comfort and checks for older pets" },
-  { slug: "emergencies", label: "Emergencies and poisons", icon: TriangleAlert, blurb: "Know the signs and act fast" },
-] as const;
+const TOPIC_ICONS: Record<string, typeof Syringe> = {
+  "Emergencies & Poisons": TriangleAlert,
+  "Food & Nutrition": Utensils,
+  "Digestive Health": Activity,
+  "Dental & Grooming": Smile,
+  "Fleas, Ticks & Worms": Bug,
+  "Puppy, Kitten & Vaccines": Syringe,
+  "Skin, Ears & Allergies": Sparkles,
+  "Senior & Chronic Care": Heart,
+};
 
 const FAQ: FaqItem[] = [
   {
@@ -264,8 +263,8 @@ async function HomeContent() {
     );
   }
 
-  const posts = await getPublishedPosts();
-  const withPosts = new Set(posts.map((p) => p.categories?.slug).filter(Boolean));
+  const [posts, categories] = await Promise.all([getPublishedPosts(), getCategories()]);
+  const topics = groupTopics(categories, posts);
   const [featured, ...rest] = posts;
 
   return (
@@ -284,9 +283,7 @@ async function HomeContent() {
             </div>
             <div>
               {featured.categories && (
-                <Link href={`/category/${featured.categories.slug}`} className="relative z-10 rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent">
-                  {featured.categories.name}
-                </Link>
+                <CategoryPill category={featured.categories} className="relative z-10" />
               )}
               <h3 className="mt-4 text-[clamp(1.875rem,3.5vw,2.75rem)] font-medium leading-[1.12]">
                 <Link href={`/blog/${featured.slug}`} className="after:absolute after:inset-0 group-hover:underline decoration-1 underline-offset-4">
@@ -315,7 +312,7 @@ async function HomeContent() {
                     )}
                   </div>
                   <div>
-                    {post.categories && <p className="text-sm text-accent">{post.categories.name}</p>}
+                    {post.categories && <CategoryPill category={post.categories} link={false} />}
                     <h3 className="mt-1 font-display text-2xl font-medium leading-snug">
                       <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0 group-hover:underline decoration-1 underline-offset-4">
                         {post.title}
@@ -336,26 +333,31 @@ async function HomeContent() {
 
       <section aria-labelledby="topics-heading" className="mt-20">
         <h2 id="topics-heading" className="text-3xl sm:text-4xl">Browse by topic</h2>
-        <ul className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-          {TOPICS.map(({ slug, label, icon: Icon, blurb }) => {
-            const live = withPosts.has(slug);
+        <p className="mt-2 text-muted">Each topic opens up as soon as its first guide is published.</p>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {topics.map(({ name, primary, count }) => {
+            const style = topicStyle(name);
+            const Icon = TOPIC_ICONS[name] ?? Bone;
             const inner = (
               <>
-                <Icon className={`mt-1 h-5 w-5 shrink-0 ${live ? "text-accent" : "text-muted"}`} strokeWidth={1.5} aria-hidden="true" />
-                <span className="min-w-0">
-                  <span className={`block font-display text-xl ${live ? "group-hover:underline decoration-1 underline-offset-4" : "text-muted"}`}>{label}</span>
-                  <span className="block text-sm text-muted">{live ? blurb : "Guides coming soon"}</span>
+                <Icon className="h-6 w-6 text-foreground" strokeWidth={1.75} aria-hidden="true" />
+                <span className="mt-4 block font-display text-xl font-bold leading-snug">{name}</span>
+                <span className="mt-1 block text-sm text-foreground/85">{style.blurb}</span>
+                <span className="mt-auto pt-4">
+                  <span className="inline-block rounded-full bg-surface px-3 py-1 text-sm font-semibold">
+                    {count === 0 ? "Coming soon" : `${count} ${count === 1 ? "guide" : "guides"}`}
+                  </span>
                 </span>
               </>
             );
             return (
-              <li key={slug} className="border-t border-line">
-                {live ? (
-                  <Link href={`/category/${slug}`} className="group flex min-h-11 gap-3 py-4">
+              <li key={name}>
+                {count > 0 ? (
+                  <Link href={`/category/${primary.slug}`} className={`flex h-full flex-col rounded-3xl border border-transparent p-5 hover:border-accent ${style.solid}`}>
                     {inner}
                   </Link>
                 ) : (
-                  <div className="flex gap-3 py-4">{inner}</div>
+                  <div className={`flex h-full flex-col rounded-3xl p-5 ${style.soft}`}>{inner}</div>
                 )}
               </li>
             );
