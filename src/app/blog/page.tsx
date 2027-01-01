@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { groupTopics, topicStyle } from "@/lib/categories";
 import { PostCard } from "@/components/PostCard";
 import { getCategories, getPublishedPosts, isSupabaseConfigured } from "@/lib/posts";
 import { SITE_NAME } from "@/lib/site";
@@ -14,7 +15,7 @@ export default async function BlogIndexPage() {
   const [posts, categories] = isSupabaseConfigured()
     ? await Promise.all([getPublishedPosts(), getCategories()])
     : [[], []];
-  const live = categories.filter((c) => posts.some((p) => p.categories?.slug === c.slug));
+  const live = groupTopics(categories, posts).filter((t) => t.count > 0);
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-12">
@@ -27,13 +28,13 @@ export default async function BlogIndexPage() {
       </p>
       {live.length > 0 && (
         <ul className="mt-6 flex flex-wrap gap-2">
-          {live.map((c) => (
-            <li key={c.id}>
+          {live.map(({ name, primary, count }) => (
+            <li key={name}>
               <Link
-                href={`/category/${c.slug}`}
-                className="inline-flex min-h-11 items-center rounded-full bg-mist px-4 text-sm font-medium text-foreground hover:bg-mint"
+                href={`/category/${primary.slug}`}
+                className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium text-foreground hover:brightness-95 ${topicStyle(name).solid}`}
               >
-                {c.name}
+                {name} <span className="rounded-full bg-surface px-2 text-xs font-semibold">{count}</span>
               </Link>
             </li>
           ))}

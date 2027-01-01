@@ -1,6 +1,7 @@
 // One post card. The whole card is clickable through the title link's overlay;
 // the category link sits above that overlay so it stays separately clickable.
 import Link from "next/link";
+import { CategoryPill } from "@/components/CategoryPill";
 import { CoverArt } from "@/components/CoverArt";
 import { formatDate } from "@/lib/format";
 import type { PostSummary } from "@/lib/types";
@@ -23,12 +24,7 @@ export function PostCard({ post }: { post: PostSummary }) {
       </div>
       <div className="flex flex-1 flex-col p-5">
         {post.categories && (
-          <Link
-            href={`/category/${post.categories.slug}`}
-            className="relative z-10 w-fit rounded-full bg-mint px-3 py-1 text-sm font-medium text-foreground hover:brightness-95"
-          >
-            {post.categories.name}
-          </Link>
+          <CategoryPill category={post.categories} className="relative z-10" />
         )}
         <h3 className="mt-3 font-display text-2xl font-medium leading-snug">
           <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0 group-hover:underline decoration-1 underline-offset-4">

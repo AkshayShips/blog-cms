@@ -31,6 +31,7 @@
   --teal: #a4dcd5;
   --rose: #f4bcd9;
   --lime: #d0e5a2;
+  --sand: #e6d8bd;
   --emergency: #b3261e;
   --emergency-soft: #fde8e4;
   color-scheme: light;
@@ -65,6 +66,7 @@
   --color-teal: var(--teal);
   --color-rose: var(--rose);
   --color-lime: var(--lime);
+  --color-sand: var(--sand);
   --color-emergency: var(--emergency);
   --color-emergency-soft: var(--emergency-soft);
   --font-sans: var(--font-geist);

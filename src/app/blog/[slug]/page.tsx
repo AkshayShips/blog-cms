@@ -1,6 +1,7 @@
 // A single blog post at /blog/[slug].
 // generateStaticParams prebuilds every published post at deploy time. Posts
 // published later are rendered on first visit and then cached.
+import { CategoryPill } from "@/components/CategoryPill";
 import { stripImageSlots } from "@/lib/image-slots";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -158,12 +159,7 @@ export default async function BlogPostPage({
       </nav>
       <header className="max-w-3xl">
         {post.categories && (
-        <Link
-            href={`/category/${post.categories.slug}`}
-            className="rounded-full bg-mint px-3 py-1 text-sm font-medium text-foreground hover:brightness-95"
-          >
-            {post.categories.name}
-        </Link>
+        <CategoryPill category={post.categories} />
         )}
       <h1 className="mt-4 text-[clamp(2.25rem,5vw,3.5rem)] font-medium leading-[1.1] tracking-tight">
           {post.title}
