@@ -3,6 +3,9 @@
 import { ADSENSE_CLIENT } from "@/lib/site";
 
 export async function GET() {
+  // Journey keeps its own ads.txt up to date, so send buyers to that file.
+  const journey = process.env.JOURNEY_ADS_TXT_URL;
+  if (journey) return Response.redirect(journey, 301);
   if (!ADSENSE_CLIENT) {
     return new Response("# ads.txt is not configured yet.\n", { status: 404 });
   }

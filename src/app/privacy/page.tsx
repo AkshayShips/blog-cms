@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/LegalPage";
-import { SITE_NAME } from "@/lib/site";
+import { ADS_PROVIDER, GA_ID, GROW_SITE_ID, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -11,11 +11,15 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" updated="December 13, 2026">
+    <LegalPage title="Privacy policy" updated="January 2, 2027">
       <p>
         This policy explains what information {SITE_NAME} (&ldquo;we&rdquo;) collects when you visit this website, why,
         who we share it with, and the choices you have. We keep data collection small: you do not need an account to
         read the site, and we do not sell your personal information.
+      </p>
+      <p>
+        {SITE_NAME} is run by Akshay Singh, an individual based in India, who is responsible for the information
+        described here. You can reach him through the <Link href="/contact">contact page</Link>.
       </p>
 
       <h2>Information we collect</h2>
@@ -37,11 +41,31 @@ export default function PrivacyPage() {
           <strong>Site-owner accounts.</strong> Visitors cannot create accounts. Sign-in exists only for the site owner
           and uses Supabase for authentication and data storage.
         </li>
+        {GA_ID && (
+          <li>
+            <strong>Analytics.</strong> We use Google Analytics 4 to count visits and see which guides are read. It
+            uses cookies and collects data such as pages viewed, approximate location, device and browser. Google
+            explains its handling{" "}
+            <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">here</a>.
+          </li>
+        )}
+        {GROW_SITE_ID && (
+          <li>
+            <strong>Grow.</strong> Grow, a service from Mediavine, adds features such as saving and sharing pages. It
+            uses cookies or similar storage and records how you use the site. If you sign up to Grow, it also receives
+            the details you give it, and its own{" "}
+            <a href="https://grow.me/privacy-policy" rel="noopener noreferrer">privacy policy</a> applies.
+          </li>
+        )}
         <li>
-          <strong>Ad and analytics data.</strong> Advertising partners may collect data through cookies and similar
-          technology, described below and in our <Link href="/cookie-policy">cookie policy</Link>.
+          <strong>Storage in your browser.</strong> Your cookie choice and the products you add to your Shop kit are
+          saved on your own device and are not sent to us.
         </li>
       </ul>
+      <p>
+        In the UK, the European Economic Area and Switzerland, analytics and Grow stay off unless you accept them. You
+        can change your choice with &ldquo;Cookie settings&rdquo; at the bottom of any page.
+      </p>
 
       <h2>How we use it</h2>
       <ul>
@@ -49,7 +73,7 @@ export default function PrivacyPage() {
         <li>To understand which guides are read, so we can improve them.</li>
         <li>To answer messages and handle correction and privacy requests.</li>
         <li>To send the newsletter, if you asked for it.</li>
-        <li>To show advertising that helps pay for the site.</li>
+        {ADS_PROVIDER && <li>To show advertising that helps pay for the site.</li>}
       </ul>
       <p>
         If you are in the UK or European Economic Area, our legal bases are our legitimate interest in running and
@@ -58,10 +82,17 @@ export default function PrivacyPage() {
       </p>
 
       <h2>Cookies, advertising and partners</h2>
+      {!ADS_PROVIDER && (
+        <p>
+          The site does not show ads today, so no advertising partner collects data through it. We will update this
+          policy before ads start.
+        </p>
+      )}
+      {ADS_PROVIDER && (
+        <>
       <p>
         Cookies are small text files placed on your device. First-party cookies are set by this site. Third-party
-        cookies, tags and pixels are set by other companies, such as advertising partners. We may show ads served by
-        Google AdSense or other advertising partners. Third-party vendors, including Google, use cookies to serve ads
+        cookies, tags and pixels are set by other companies, such as advertising partners. Ads here are served by {ADS_PROVIDER} and its partners. Third-party vendors, including Google, use cookies to serve ads
         based on your previous visits to this and other websites. Google&rsquo;s use of advertising cookies lets it and its
         partners serve ads to you based on your visit to this site and other sites on the internet.
       </p>
@@ -91,6 +122,8 @@ export default function PrivacyPage() {
           .
         </li>
       </ul>
+        </>
+      )}
 
       <h2>Affiliate links</h2>
       <p>
@@ -102,7 +135,7 @@ export default function PrivacyPage() {
       <h2>Who we share data with</h2>
       <ul>
         <li>Hosting and database providers that run the site (Vercel and Supabase).</li>
-        <li>Advertising partners, as described above.</li>
+        <li>Analytics, Grow and advertising providers, where described above.</li>
         <li>Email service providers, if and when we send the newsletter.</li>
         <li>Authorities, where the law requires it.</li>
       </ul>

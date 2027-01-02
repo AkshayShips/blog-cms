@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default async function ContactPage() {
   const CONTACT_EMAIL = (await getSettings()).site.contactEmail || ENV_EMAIL;
   return (
-    <LegalPage title="Contact" updated="December 13, 2026">
+    <LegalPage title="Contact" updated="January 2, 2027">
       <p>
         Email is the best way to reach {SITE_NAME}. A real person reads every message.
       </p>

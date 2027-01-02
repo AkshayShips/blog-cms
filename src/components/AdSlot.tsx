@@ -3,7 +3,7 @@
 // and NEXT_PUBLIC_ADSENSE_SLOT are set, so the site stays ad-free until approval.
 // The reserved min-height stops the page from jumping when an ad loads.
 import { useEffect, useRef } from "react";
-import { ADSENSE_CLIENT, ADSENSE_SLOT } from "@/lib/site";
+import { ADS_PROVIDER, ADSENSE_CLIENT, ADSENSE_SLOT } from "@/lib/site";
 
 declare global {
   interface Window {
@@ -13,7 +13,7 @@ declare global {
 
 export function AdSlot({ className = "" }: { className?: string }) {
   const pushed = useRef(false);
-  const enabled = Boolean(ADSENSE_CLIENT && ADSENSE_SLOT);
+  const enabled = Boolean(ADS_PROVIDER === "Google AdSense" && ADSENSE_SLOT);
 
   useEffect(() => {
     if (!enabled || pushed.current) return;

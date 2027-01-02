@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of use" updated="December 13, 2026">
+    <LegalPage title="Terms of use" updated="January 2, 2027">
       <p>
         These terms apply when you visit or use {SITE_NAME}. By using the site you agree to them. If you do not agree,
         please do not use the site.
@@ -57,7 +57,7 @@ export default function TermsPage() {
 
       <h2>Advertising, affiliate links and third parties</h2>
       <p>
-        The site shows advertising and contains some affiliate links. We explain both on the{" "}
+        The site may show advertising and contain affiliate links. We explain both on the{" "}
         <Link href="/advertising-policy">advertising policy</Link> and{" "}
         <Link href="/affiliate-disclosure">affiliate disclosure</Link> pages. Advertisers, other websites and products
         we link to are separate from us. We do not control them, and a link or an ad is not an endorsement. Any

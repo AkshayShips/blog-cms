@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PawPrint } from "lucide-react";
+import { CookieSettings } from "@/components/Tracking";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { SITE_NAME } from "@/lib/site";
 
@@ -81,7 +82,8 @@ export function SiteFooter() {
       <div className="border-t border-line">
         <p className="mx-auto w-full max-w-6xl px-4 py-5 text-xs leading-relaxed text-muted">
           {SITE_NAME} provides general information for pet owners and is not a substitute for professional veterinary
-          advice, diagnosis or treatment. If your pet is unwell, contact your veterinarian. This site may show ads.
+          advice, diagnosis or treatment. If your pet is unwell, contact your veterinarian. This site may show ads.{" "}
+          <CookieSettings />
         </p>
       </div>
     </footer>

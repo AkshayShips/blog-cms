@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/LegalPage";
-import { SITE_NAME } from "@/lib/site";
+import { ADS_PROVIDER, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <LegalPage title={`About ${SITE_NAME}`} updated="December 13, 2026">
+    <LegalPage title={`About ${SITE_NAME}`} updated="January 2, 2027">
       <p>
         {SITE_NAME} is an independent website about the health and everyday care of dogs and cats. It exists for one
         reason: when your pet is off their food at 9pm, or you are staring at a vaccine card you do not understand, you
@@ -106,8 +106,8 @@ export default function AboutPage() {
 
       <h2>How the site pays for itself</h2>
       <p>
-        {SITE_NAME} is free to read. It is funded by display advertising and by affiliate commissions on some product
-        links. Neither buys influence over what we write. The rules are on our{" "}
+        {SITE_NAME} is free to read. {ADS_PROVIDER ? "It is funded by display advertising and may earn" : "It does not show display ads yet. It plans to fund itself with advertising and may earn"}{" "}
+        affiliate commissions on some product links. Neither buys influence over what we write. The rules are on our{" "}
         <Link href="/advertising-policy">advertising policy</Link> and{" "}
         <Link href="/affiliate-disclosure">affiliate disclosure</Link> pages. Nobody pays to have a guide written,
         changed or removed.

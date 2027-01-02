@@ -2,7 +2,7 @@ import { saveSettings } from "./actions";
 import { Flash } from "@/components/admin/Flash";
 import { hintClass, inputClass, labelClass, primaryBtn } from "@/components/admin/ui";
 import { DEFAULT_DISCLOSURE } from "@/lib/settings";
-import { ADSENSE_CLIENT, ADSENSE_SLOT, siteUrl } from "@/lib/site";
+import { ADSENSE_CLIENT, ADSENSE_SLOT, GA_ID, GROW_SITE_ID, JOURNEY_SCRIPT_URL, siteUrl } from "@/lib/site";
 import { indexNowKey } from "@/lib/seo/indexnow";
 import { createClient } from "@/lib/supabase/server";
 
@@ -16,6 +16,9 @@ export default async function SettingsPage(props: PageProps<"/admin/settings">) 
     ["Site address (NEXT_PUBLIC_SITE_URL)", !siteUrl().includes("localhost"), siteUrl()],
     ["AdSense publisher ID (NEXT_PUBLIC_ADSENSE_CLIENT)", Boolean(ADSENSE_CLIENT), ADSENSE_CLIENT || "not set"],
     ["AdSense ad unit (NEXT_PUBLIC_ADSENSE_SLOT)", Boolean(ADSENSE_SLOT), ADSENSE_SLOT || "not set"],
+    ["Google Analytics (NEXT_PUBLIC_GA_ID)", Boolean(GA_ID), GA_ID || "not set"],
+    ["Grow (NEXT_PUBLIC_GROW_SITE_ID)", Boolean(GROW_SITE_ID), GROW_SITE_ID ? "set" : "not set"],
+    ["Journey ads (NEXT_PUBLIC_JOURNEY_SCRIPT_URL)", Boolean(JOURNEY_SCRIPT_URL), JOURNEY_SCRIPT_URL ? "set" : "only after approval"],
     ["IndexNow key (INDEXNOW_KEY)", Boolean(indexNowKey()), indexNowKey() ? "set" : "not set"],
   ];
 
