@@ -54,7 +54,7 @@ export default function PrivacyPage() {
             <strong>Grow.</strong> Grow, a service from Mediavine, adds features such as saving and sharing pages. It
             uses cookies or similar storage and records how you use the site. If you sign up to Grow, it also receives
             the details you give it, and its own{" "}
-            <a href="https://grow.me/privacy-policy" rel="noopener noreferrer">privacy policy</a> applies.
+            <a href="https://mediavine.com/privacy-policy/" rel="noopener noreferrer">privacy policy</a> applies.
           </li>
         )}
         <li>
