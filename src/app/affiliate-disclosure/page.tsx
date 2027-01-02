@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/LegalPage";
+import { AMAZON_TAG } from "@/lib/shop/amazon";
 import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function AffiliateDisclosurePage() {
   return (
-    <LegalPage title="Affiliate disclosure" updated="December 13, 2026">
+    <LegalPage title="Affiliate disclosure" updated="January 2, 2027">
       <p>
         Some links on {SITE_NAME} are affiliate links. If you click one and buy something, the seller may pay us a
         commission. The price you pay is the same, and you are under no obligation to use our links. This page
@@ -20,7 +21,8 @@ export default function AffiliateDisclosurePage() {
 
       <h2>How to recognise an affiliate link</h2>
       <p>
-        Affiliate links are either the Amazon buttons on our <Link href="/shop">Shop page</Link> or a short{" "}
+        {AMAZON_TAG ? "Affiliate links are either the Amazon buttons" : "The Amazon buttons"} on our <Link href="/shop">Shop page</Link>
+        {AMAZON_TAG ? " or a short " : " are ordinary links today and earn us nothing. Affiliate links use a short "}
         <code>/go/</code> address on our own domain, which then sends you to the seller. Any guide that contains one carries a notice near the top. Some programs ask us to use
         specific wording. For example, retailers&rsquo; programs may require a statement of the kind &ldquo;As an Associate we
         earn from qualifying purchases.&rdquo; Where a program requires it, the statement appears next to the links.
@@ -50,7 +52,7 @@ export default function AffiliateDisclosurePage() {
 
       <h2>Questions</h2>
       <p>
-        Not sure whether a link is an affiliate link? Shop buttons and links starting with{" "}
+        Not sure whether a link is an affiliate link? {AMAZON_TAG ? "Shop buttons and links" : "Links"} starting with{" "}
         <code>/go/</code> may earn us a commission. You can also <Link href="/contact">ask us</Link>. Remember that no product replaces a visit
         to your vet.
       </p>

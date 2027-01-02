@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/LegalPage";
-import { SITE_NAME } from "@/lib/site";
+import { ADS_PROVIDER, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Advertising Policy",
@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 
 export default function AdvertisingPolicyPage() {
   return (
-    <LegalPage title="Advertising policy" updated="December 13, 2026">
+    <LegalPage title="Advertising policy" updated="January 2, 2027">
       <p>
-        {SITE_NAME} is free to read. Running it costs money, and it is paid for by display advertising and
+        {SITE_NAME} is free to read. Running it costs money, and it is paid for, or planned to be paid for, by display advertising and
         affiliate commissions. This page explains how each works and the rules we follow so that money never decides
         what a guide says.
       </p>
@@ -21,7 +21,8 @@ export default function AdvertisingPolicyPage() {
       <h2>How the site earns money</h2>
       <ul>
         <li>
-          <strong>Display ads.</strong> Ads on the site may be served by Google AdSense or other advertising partners.
+          <strong>Display ads.</strong>{" "}
+          {ADS_PROVIDER ? `Ads on the site are served by ${ADS_PROVIDER} and its partners.` : "The site does not show display ads yet. When it does, they will be served by an ad service such as Journey by Mediavine or Google AdSense."}
           Partners choose which ads to show, often based on the page or on your browsing history. We do not choose
           individual advertisers, and an ad is not an endorsement. How ad cookies work is explained in the{" "}
           <Link href="/cookie-policy">cookie policy</Link> and <Link href="/privacy">privacy policy</Link>.

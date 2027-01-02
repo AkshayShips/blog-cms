@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/LegalPage";
-import { SITE_NAME } from "@/lib/site";
+import { ADS_PROVIDER, GA_ID, GROW_SITE_ID, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function CookiePolicyPage() {
   return (
-    <LegalPage title="Cookie policy" updated="December 13, 2026">
+    <LegalPage title="Cookie policy" updated="January 2, 2027">
       <p>
         Cookies are small text files that a website stores in your browser. Similar technologies, such as pixels and
         local storage, do the same kind of job. This page lists what {SITE_NAME} and its partners use them for and how
@@ -30,6 +30,22 @@ export default function CookiePolicyPage() {
           <strong>Strictly necessary.</strong> Needed for the site to work, for example keeping the site owner signed in
           to the admin area. Visitors do not get an account cookie.
         </li>
+        {GA_ID && (
+          <li>
+            <strong>Analytics.</strong> Google Analytics sets cookies named <code>_ga</code> and{" "}
+            <code>_ga_</code> followed by an ID, which tell visits apart. They can last up to two years.
+          </li>
+        )}
+        {GROW_SITE_ID && (
+          <li>
+            <strong>Features.</strong> Grow, from Mediavine, uses cookies or browser storage to remember saved pages
+            and your sign-in.
+          </li>
+        )}
+        <li>
+          <strong>Preferences.</strong> Your cookie choice and Shop kit are kept in your browser&rsquo;s local storage.
+        </li>
+        {ADS_PROVIDER && (
         <li>
           <strong>Advertising.</strong> Google and other partners may set cookies to show ads, limit how often you see
           one, measure results and, if you have not opted out, personalise ads using your earlier visits. Read{" "}
@@ -38,6 +54,7 @@ export default function CookiePolicyPage() {
           </a>
           .
         </li>
+        )}
         <li>
           <strong>Affiliate.</strong> When you click an affiliate link, the seller may set a cookie to record the
           referral so a commission can be paid. See the <Link href="/affiliate-disclosure">affiliate disclosure</Link>.
@@ -47,8 +64,8 @@ export default function CookiePolicyPage() {
       <h2>Your choices</h2>
       <ul>
         <li>
-          Visitors in the UK, the European Economic Area and Switzerland should be asked for consent before advertising
-          cookies are used. You can change or withdraw consent at any time.
+          In the UK, the European Economic Area and Switzerland, optional cookies stay off unless you accept them. Use
+          &ldquo;Cookie settings&rdquo; at the bottom of any page to change your choice.
         </li>
         <li>
           Turn off personalised ads in{" "}
